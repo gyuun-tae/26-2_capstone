@@ -120,7 +120,9 @@ async def run_one(item: dict) -> dict:
             "top1_score": round(hits[0]["score"], 3) if hits else None, "top_docs": docs, "downloads": downloads,
             "port_mis": port_mis, "contacts": contacts, "options": [o.label for o in result.options], "uncited_lines": len(uncited_lines(text)),
             "violations": found, "contacts_from_evidence": len(contacts) - len(unverified), "unsupported_numbers": numbers,
-            "first_token_s": round(first or total, 2), "total_s": round(total, 2), "timings": result.timings, "checks": checks, "answer": text.strip(), "trace": result.trace}
+            "first_token_s": round(first or total, 2), "total_s": round(total, 2), "timings": result.timings, "checks": checks, "answer": text.strip(), "trace": result.trace,
+            # 화면에 보인 출처(본문 [n]과 같은 순서). 환각 판정(evaluation/dev_answers.py → judge_pack.py)이 근거 글을 찾는 데 쓴다
+            "source_chunks": [s.chunk_id for s in result.sources]}
 
 
 def summarize(rows: list[dict]) -> dict:
