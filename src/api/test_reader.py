@@ -51,12 +51,35 @@ for budget in (300, 700, 1200, 2500):
     got = reader.expand([hit(A[1]), hit(B[0])], {"YGPA-001": A, "YGPA-002": B}, budget)
     assert sum(min(len(x["chunk"]["text"]), 3000) for x in got) <= max(budget, 700), budget
     assert {"A1", "B0"} <= set(ids(got))
+# 예산별로 고른 조각을 그대로 못 박는다: 다음 → 이전을 번갈아 (1000: 남은 300에 다음 A2만, 1200: A2 다음 B 통째)
+assert ids(reader.expand([hit(A[1]), hit(B[0])], {"YGPA-001": A, "YGPA-002": B}, 1000)) == ["A1", "A2", "B0"]
+assert ids(reader.expand([hit(A[1]), hit(B[0])], {"YGPA-001": A, "YGPA-002": B}, 1200)) == ["A1", "A2", "B0", "B1"]
+D = [ch(f"D{i}", "YGPA-003", 100) for i in range(6)]
+assert ids(reader.expand([hit(D[2])], {"YGPA-003": D}, 400)) == ["D1", "D2", "D3", "D4"]  # 다음 D3 → 이전 D1 → 다음 D4
 # 11. 문서 안 순서값: 법령은 조문 키, 위치 값이 있으면 위치, 그 밖은 청크 ID를 만든 순번
 law = lambda key, part=1: {"chunk_id": "x", "doc_id": "LAW-001", "source_locator": {"kind": "law_api", "article_key": key, "part": part}}
 assert reader.order_key(law("0009001")) < reader.order_key(law("0010001")) < reader.order_key(law("0010002")) < reader.order_key(law("0010002", 2))
 pos = lambda block, start: {"chunk_id": "x", "doc_id": "YGPA-030", "source_locator": {"kind": "attachment_composite", "source_refs": [{"block_index": block, "char_start": start}]}}
 assert reader.order_key(pos(5, 0)) < reader.order_key(pos(5, 40)) < reader.order_key(pos(21, 0))
 assert reader.order_key({"chunk_id": "z", "doc_id": "YGPA-001", "seq": 2}) < reader.order_key({"chunk_id": "a", "doc_id": "YGPA-001", "seq": 3})
+# 법령 별표·서식 키(annex-…E, form-…F)와 모르는 모양도 오류 없이: 조문(번호순) → 별표 → 서식 → 그 밖
+keys = ["form-000100F", "엉뚱한 키", "annex-000400E", "3", "annex-000100", "0002"]
+got = [loc["source_locator"]["article_key"] for loc in sorted((law(k) for k in keys), key=reader.order_key)]
+assert got == ["0002", "3", "annex-000100", "annex-000400E", "form-000100F", "엉뚱한 키"], got
+assert reader.order_key(law("3", part="둘째")) and reader.order_key(law(None)) and reader.order_key(law(""))
+# 표 행 조각은 글자 위치가 같다 → 행 번호로 순서를 정한다
+row = lambda cid, r: {"chunk_id": cid, "doc_id": "YGPA-030", "source_locator": {"kind": "table_rows", "char_start": 120, "row_start": r}}
+assert [c["chunk_id"] for c in sorted([row("z", 1), row("a", 7), row("m", 3)], key=reader.order_key)] == ["z", "m", "a"]
+# 청크당 글자 상한은 prompt.CHUNK_CHARS·RAG_CHUNK_CHARS를 따른다 (따로 적은 값 없음)
+assert not hasattr(reader, "LIMIT")
+from unittest.mock import patch  # noqa: E402
+import asyncio  # noqa: E402
+from app import search  # noqa: E402
+with patch.object(search, "doc_chunks", lambda docs, q="": {"YGPA-001": A}), patch.object(reader, "budget", lambda: 300):
+    assert ids(asyncio.run(reader.read([hit(A[1])], "질문"))) == ["A1"]  # 기본 상한 3000: 근거 하나로 예산을 넘음
+    with patch.dict(os.environ, {"RAG_CHUNK_CHARS": "100"}):
+        assert ids(asyncio.run(reader.read([hit(A[1])], "질문"))) == ["A0", "A1", "A2"]  # 조각마다 100자로 셈
+    assert ids(asyncio.run(reader.read([hit(A[1])], "질문", limit=100))) == ["A0", "A1", "A2"]
 
 # 12. 실제 색인이 있을 때만: 법령·홈페이지·게시판 문서에서 순서가 원문과 맞는지 (눈으로 확인한 문서)
 index = Path(__file__).resolve().parents[2] / "data/index/bge-m3-dense-afcb8083efbe/chunks.jsonl"
@@ -66,16 +89,26 @@ if index.exists():
     for c in rows:
         if not c.get("parent_chunk_id"):
             docs.setdefault(c["doc_id"], []).append(c)
-    # 법령: 조문 번호가 오름차순
-    nums = [int(c["source_locator"]["article_key"]) for c in sorted(docs["LAW-001"], key=reader.order_key) if c.get("chunk_kind") == "article"]
-    assert nums == sorted(nums) and len(nums) > 50
+    # 모든 부모 청크에서 순서값을 오류 없이 만들고, 모든 문서에서 넓히기가 오류 없이 끝난다 (각 문서의 첫 청크를 근거로)
+    for c in rows:
+        if not c.get("parent_chunk_id"):
+            reader.order_key(c)
+    for doc, chunks in docs.items():
+        got = reader.expand([hit(chunks[0])], {doc: chunks}, reader.READ_CHARS)
+        assert chunks[0]["chunk_id"] in ids(got), doc
+    # 법령: 조문 번호가 오름차순 (아래는 눈으로 확인한 문서. 색인에 없으면 건너뛴다)
+    if "LAW-001" in docs:
+        nums = [int(c["source_locator"]["article_key"]) for c in sorted(docs["LAW-001"], key=reader.order_key) if c.get("chunk_kind") == "article"]
+        assert nums == sorted(nums) and len(nums) > 50
     # 첨부 규정: 조 번호가 오름차순 (제1조, 제2조, ...)
     import re
-    jo = [int(m.group(1)) for c in sorted(docs["YGPA-030"], key=reader.order_key) if (m := re.match(r"제(\d+)조", c["section_titles"][0]))]
-    assert jo == sorted(jo) and jo[:2] == [1, 2]
+    if "YGPA-030" in docs:
+        jo = [int(m.group(1)) for c in sorted(docs["YGPA-030"], key=reader.order_key) if (m := re.match(r"제(\d+)조", c["section_titles"][0]))]
+        assert jo == sorted(jo) and jo[:2] == [1, 2]
     # 홈페이지·게시판 글: 청크 ID를 만든 순번이 1, 2, 3 ...으로 되살아나고, 본문이 이어지는 순서다
-    web = sorted(docs["MOF-3877"], key=reader.order_key)
-    assert [reader.order_key(c)[1] for c in web] == [1, 2, 3]
+    if "MOF-3877" in docs:
+        web = sorted(docs["MOF-3877"], key=reader.order_key)
+        assert [reader.order_key(c)[1] for c in web] == [1, 2, 3]
     long_posts = [v for k, v in docs.items() if k.startswith("YGPA-B") and len(v) > 1]
     assert long_posts
     for v in long_posts[:20]:

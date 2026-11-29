@@ -7,13 +7,15 @@
 import asyncio
 import hashlib
 import os
+import re
 from functools import lru_cache
 
 from app import prompt, search
 
 READ_CHARS = 12000  # 근거 전체 글자 예산 기본값 (RAG_READ_CHARS로 조정)
-LIMIT = 3000  # 청크당 글자 상한 (prompt.CHUNK_CHARS와 같은 값)
 MAX_SEQ = 500  # 청크 ID를 만든 순번을 되살릴 때 시도할 최대 순번
+NUMBER = re.compile(r"\d+", re.ASCII)
+SPECIAL = re.compile(r"(annex|form)-(\d+)", re.ASCII)  # 법령 별표(annex-000400E)·서식(form-000100F) 키
 
 
 def enabled() -> bool:
@@ -35,21 +37,41 @@ def _made_seq(version: str, doc_id: str, chunk_id: str) -> int | None:
     return None
 
 
+def _article(key) -> tuple:
+    """법령 조문 키를 견줄 값으로. 조문(숫자, 번호순) → 별표(annex-…, 번호순) → 서식(form-…, 번호순) → 그 밖(키 글자순).
+    어떤 모양이어도 오류를 내지 않는다 (마지막 칸의 키 글자로 같은 번호끼리도 늘 같은 순서)"""
+    s = str(key).strip()
+    if NUMBER.fullmatch(s):
+        return (0, int(s), s)
+    if m := SPECIAL.match(s):
+        return (1 if m.group(1) == "annex" else 2, int(m.group(2)), s)
+    return (3, 0, s)
+
+
+def _int(value, default: int = 0) -> int:
+    """숫자로 읽을 수 없으면 default (순서값은 오류를 내면 안 된다)"""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
+
+
 def order_key(chunk: dict) -> tuple:
     """문서 안 원문 순서 (같은 문서 안에서만 견준다). (종류, 값, 값, 청크 ID):
-    seq(시험용) → 법령 조문 키·항 → 첨부 원문 블록·글자 위치 → 글자 위치 → 쪽 번호 → ID를 만든 순번 → 그 밖"""
+    seq(시험용) → 법령 조문 키·항 → 첨부 원문 블록·글자 위치 → 글자 위치·표 행 번호 → 쪽 번호 → ID를 만든 순번 → 그 밖"""
     cid = chunk["chunk_id"]
     loc = chunk.get("source_locator")
     loc = loc if isinstance(loc, dict) else {}
     if "seq" in chunk:
         return (0, chunk["seq"], 0, cid)
     if loc.get("article_key") is not None:
-        return (1, int(loc["article_key"]), int(loc.get("part") or 1), cid)
+        return (1, _article(loc["article_key"]), _int(loc.get("part") or 1, 1), cid)
     refs = loc.get("source_refs")
     if refs and refs[0].get("block_index") is not None:
         return (2, refs[0]["block_index"], refs[0].get("char_start") or 0, cid)
     if loc.get("char_start") is not None:
-        return (3, loc["char_start"], 0, cid)
+        # 표 행 조각은 표 전체의 글자 위치를 함께 쓴다 → 같은 위치면 행 번호로
+        return (3, loc["char_start"], _int(loc.get("row_start")), cid)
     if loc.get("page_number") is not None:
         return (4, loc["page_number"], 0, cid)
     n = _made_seq(chunk.get("chunking_version", ""), chunk["doc_id"], cid)
@@ -58,7 +80,7 @@ def order_key(chunk: dict) -> tuple:
     return (9, 0, 0, cid)
 
 
-def expand(hits: list[dict], docs: dict[str, list[dict]], budget: int, limit: int = LIMIT) -> list[dict]:
+def expand(hits: list[dict], docs: dict[str, list[dict]], budget: int, limit: int = prompt.CHUNK_CHARS) -> list[dict]:
     """근거(hits)에 같은 문서의 이웃 조각을 예산 안에서 더한다. 순수 함수.
     docs: 문서 번호 → 그 문서의 조각들 (순서 무관). 결과는 문서별로 묶고(처음 나온 순서), 문서 안은 원문 순서.
     더한 근거는 {"chunk": c, "score": 0.0, "added": True}"""
@@ -131,8 +153,10 @@ def expand(hits: list[dict], docs: dict[str, list[dict]], budget: int, limit: in
     return [chosen[c["chunk_id"]] for doc in order for c in lines[doc] if c["chunk_id"] in chosen]
 
 
-async def read(hits: list[dict], question: str) -> list[dict]:
-    """근거에 같은 문서의 이웃 조각을 더해 돌려준다 (RAG_READ=doc일 때 rag_real이 부른다)"""
+async def read(hits: list[dict], question: str, limit: int | None = None) -> list[dict]:
+    """근거에 같은 문서의 이웃 조각을 더해 돌려준다 (RAG_READ=doc일 때 rag_real이 부른다).
+    limit: 청크당 글자 상한 (기본 RAG_CHUNK_CHARS, prompt.evidence와 같은 값)"""
+    limit = limit or int(os.getenv("RAG_CHUNK_CHARS", prompt.CHUNK_CHARS))
     doc_ids = list(dict.fromkeys(h["chunk"]["doc_id"] for h in hits))
     docs = await asyncio.to_thread(search.doc_chunks, doc_ids, question)
-    return expand(hits, docs, budget())
+    return expand(hits, docs, budget(), limit)
