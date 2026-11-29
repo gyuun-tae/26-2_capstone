@@ -62,7 +62,7 @@ QUOTE_RULE = """
 QUOTE_REMINDER = " · 쓴 근거 번호마다 quotes에 원문 구절"
 ANSWER_EXAMPLE = '@@META {"type": "answer", "options": [], "actions": [], "forms": []}'
 QUOTE_EXAMPLE = ('@@META {"type": "answer", "options": [], "actions": [], "forms": [], '
-                 '"quotes": {"2": "신분증을 가지고 안내데스크에서", "3": "회원증을 발급"}}')
+                 '"quotes": {"2": "신분증을 가지고 안내데스크에서", "3": "신분증을 확인받고 회원증을 받습니다"}}')
 SHORT_QUESTION = 15  # 이보다 짧은 질문(예: 되묻기에 고른 선택지)은 앞 질문과 합쳐서 본다
 UNKNOWN_PHRASE = "답을 확정하기 어렵습니다"  # 지시문 5번 문구. 본문이 이 문구면 정리 줄과 상관없이 unknown
 # 지시문 5번 문구 대신 "[근거]에 … 포함되어 있지 않습니다"처럼 쓰는 경우 (u02). 짧은 답에서만 본다.
@@ -200,7 +200,7 @@ def build_messages(messages, hits: list[dict], follow_up: bool = False, language
         last_month = (today.replace(day=1) - timedelta(days=1))
         alert += (f"\n(오늘은 {today.isoformat()}입니다. 질문의 '작년·지난해'는 {today.year - 1}년, '올해·금년'은 {today.year}년, "
                   f"'지난달'은 {last_month.year}년 {last_month.month}월입니다. 근거 표에서 그 연도·월의 값을 쓰세요)")
-    reminder = REMINDER[:-1] + QUOTE_REMINDER + ")" if quote else REMINDER
+    reminder = REMINDER[:-1] + QUOTE_REMINDER + ")" if quote else REMINDER  # REMINDER가 ")"로 끝나야 한다 (test_quotes.py에서 확인)
     question = f"[근거]\n{evidence(hits)}\n\n[질문]\n{asked}\n{alert}\n{reminder}{language}"
     return [{"role": "system", "content": system_prompt(quote)}, *history, {"role": "user", "content": question}]
 
@@ -257,12 +257,14 @@ def merge_pairs(pairs: list[tuple]) -> dict:
 
 
 def parse_quotes(raw) -> dict[int, list[str]]:
-    """정리 줄의 quotes. 값이 글이든 목록이든, 키가 글이든 수든 받고 글이 아닌 값은 버린다"""
+    """정리 줄의 quotes. 값이 글이든 목록이든, 키가 글이든 수든("1"·"[1]"도) 받고 글이 아닌 값은 버린다"""
     if not isinstance(raw, dict):
         return {}
     out = {}
     for key, value in raw.items():
-        is_num = (isinstance(key, int) and not isinstance(key, bool)) or (isinstance(key, str) and key.strip().isdigit())
+        if isinstance(key, str):  # "[1]"처럼 근거 번호 모양 그대로 적는 경우
+            key = key.strip().strip("[]").strip()
+        is_num = (isinstance(key, int) and not isinstance(key, bool)) or (isinstance(key, str) and key.isascii() and key.isdigit())
         items = [value] if isinstance(value, str) else value if isinstance(value, list) else []
         items = [q.strip() for q in items if isinstance(q, str) and q.strip()]
         if is_num and items:
