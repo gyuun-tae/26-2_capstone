@@ -23,10 +23,11 @@ import statistics
 import time
 
 import try_real  # noqa: F401  (.env를 읽고 앱 모듈을 불러온다)
-from app import rag_real, rerank, search
+from app import rag_real, reader, rerank, search
 from app.actions import PORT_MIS
 from app.prompt import CONTACT, uncited_lines, violations
 from app.schemas import Message
+from eval_summary import trace_summary
 
 ROOT = Path(__file__).resolve().parents[2]
 DATASET = ROOT / "evaluation/datasets/dev_questions_v1.jsonl"
@@ -49,8 +50,8 @@ def unsupported_numbers(text: str, evidence: str) -> list[str]:
 
 
 async def run_one(item: dict) -> dict:
-    hits = []
-    original, original_rerank = search.search, rerank.rerank
+    hits, reads = [], []
+    original, original_rerank, original_read = search.search, rerank.rerank, reader.read
     k = int(os.getenv("RAG_K", rag_real.K))
 
     # 조립 코드가 실제로 쓴 근거를 기록 (unknown이면 sources가 비므로). 재정렬을 켜면 검색은 후보를 넉넉히 받으므로
@@ -64,7 +65,12 @@ async def run_one(item: dict) -> dict:
         hits[:] = await original_rerank(query, pool, n)
         return list(hits)
 
-    search.search, rerank.rerank = recording, recording_rerank
+    # 읽기(RAG_READ=doc)를 켜면 모델이 읽은 근거는 hits보다 넓다. 숫자·연락처·번호 점검은 모델이 읽은 근거로 한다
+    async def recording_read(found, question, limit=None):
+        reads[:] = await original_read(found, question, limit)
+        return list(reads)
+
+    search.search, rerank.rerank, reader.read = recording, recording_rerank, recording_read
     try:
         messages = [Message(**m) for m in item.get("history", [])] + [Message(role="user", content=item["question"])]
         start, first, pieces = time.perf_counter(), None, []
@@ -74,15 +80,17 @@ async def run_one(item: dict) -> dict:
             pieces.append(piece)
         total = time.perf_counter() - start
     finally:
-        search.search, rerank.rerank = original, original_rerank
+        search.search, rerank.rerank, reader.read = original, original_rerank, original_read
 
     text = "".join(pieces)
-    docs = [h["chunk"]["doc_id"] for h in hits]
-    evidence = "\n".join(h["chunk"]["text"] + " " + h["chunk"]["title"] for h in hits)
+    docs = [h["chunk"]["doc_id"] for h in hits]  # 검색 점검은 재정렬 상위 k개 그대로
+    seen = reads or hits  # 모델이 읽은 근거 (읽기를 끄거나 실패하면 hits)
+    evidence = "\n".join(h["chunk"]["text"] + " " + h["chunk"]["title"] for h in seen)
     numbers = unsupported_numbers(text, evidence) if result.answer_type == "answer" else []
     contacts = CONTACT.findall(text)
     unverified = [c for c in contacts if c.rstrip(".,") not in evidence]
-    found = violations(text, len(hits)) if result.answer_type == "answer" else []
+    # 번호 상한: 화면 출처 수 (구절 대조로 다시 매겼으면 그 수), 출처가 없으면 읽은 근거 수
+    found = violations(text, len(result.sources) or len(seen)) if result.answer_type == "answer" else []
     if "url_or_phone" in found and not unverified:  # 근거에 글자 그대로 있는 연락처는 위반으로 세지 않는다
         found.remove("url_or_phone")
     downloads = [result.sources[a.source_ref - 1].doc_id for a in result.actions if a.type == "download"]
@@ -113,18 +121,6 @@ async def run_one(item: dict) -> dict:
             "port_mis": port_mis, "contacts": contacts, "options": [o.label for o in result.options], "uncited_lines": len(uncited_lines(text)),
             "violations": found, "contacts_from_evidence": len(contacts) - len(unverified), "unsupported_numbers": numbers,
             "first_token_s": round(first or total, 2), "total_s": round(total, 2), "timings": result.timings, "checks": checks, "answer": text.strip(), "trace": result.trace}
-
-
-def trace_summary(rows: list[dict]) -> dict:
-    """구절 확인·시간 요약: format_fail 수, 뺀 줄 수, 확인 불가 수, 평균 total_s. trace가 비어 있어도 된다"""
-    quotes = [(r.get("trace") or {}).get("quotes") or {} for r in rows]
-    totals = [r["total_s"] for r in rows if r.get("total_s") is not None]
-    return {
-        "format_fail": sum(1 for q in quotes if q.get("format_fail")),
-        "dropped_lines": sum(q.get("dropped_unverified", 0) + q.get("dropped_uncited", 0) for q in quotes),
-        "unknown": sum(1 for r in rows if r["answer_type"] == "unknown"),
-        "total_s_mean": round(statistics.mean(totals), 2) if totals else None,
-    }
 
 
 def summarize(rows: list[dict]) -> dict:

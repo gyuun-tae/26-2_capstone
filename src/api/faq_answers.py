@@ -1,8 +1,10 @@
 """FAQ 최종 평가용: 질문을 V1·V2 설정으로 실제 RAG에 넣고 답변만 모은다. 채점하지 않고 정답도 읽지 않는다.
 
-실행: uv run python faq_answers.py --version v1|v2 [--index <색인>] [--only F01,F02]
+실행: uv run python faq_answers.py --version v1|v2|base|read|quote|readquote|base_nogate [--index <색인>] [--only F01,F02]
 입력: evaluation/private/ygpa_faq/faq_questions.jsonl (FAQ CSV의 질문 열만 뽑은 것)
 결과: evaluation/private/ygpa_faq/answers_<버전>_<날짜>.jsonl — 한 줄씩 바로 추가하고, 다시 실행하면 이미 있는 id는 건너뛴다.
+이어서 실행할 때는 첫 줄(meta)의 색인·설정이 이번 실행과 같아야 한다(다르면 멈춘다). 끝에 error가 있는 줄을 알려 준다 —
+그 줄은 지우고 다시 실행한 뒤에 판정한다.
 FAQ는 Git·색인 밖(evaluation/private, docs/contracts/evaluation_boundary.md)에만 둔다. 대화 로그는 남기지 않는다.
 
 채점은 evaluation/score_faq.py로 평가팀이 한다(골든셋은 평가팀만 보관). 채점용으로 청크 ID도 남긴다.
@@ -97,11 +99,15 @@ async def main():
         items = [i for i in items if i["id"] in args.only.split(",")]
     out = FAQ / f"answers_{args.version}_{args.date}.jsonl"
     done = set()
+    env = effective_env(args.version)
     if out.exists():
-        done = {json.loads(line).get("id") for line in out.read_text(encoding="utf-8").splitlines()}
+        lines = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines() if line.strip()]
+        head = next((x for x in lines if x.get("meta")), {})
+        check_resume(out, head, args.index, env)
+        done = {x.get("id") for x in lines if not x.get("meta")}
     else:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-        meta = {"meta": True, "version": args.version, "index_version": args.index, "env": VERSIONS[args.version],
+        meta = {"meta": True, "version": args.version, "index_version": args.index, "env": env,
                 "commit": commit, "run_at": datetime.now(timezone.utc).isoformat()}
         out.write_text(json.dumps(meta, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -114,6 +120,29 @@ async def main():
         print(f"{r['id']} {r['answer_type']:<7} 첫 {r['first_token_s']}초 전체 {r['total_s']}초"
               + (f" 오류 {r['error']}" if r["error"] else "") + f" | {r['question']}", flush=True)
     print("저장:", out.relative_to(ROOT))
+    rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines() if line.strip()]
+    failed = [x["id"] for x in rows if not x.get("meta") and x.get("error")]
+    if failed:
+        print(f"오류(error)가 있는 줄 {len(failed)}개: {', '.join(map(str, failed))} — 판정 전에 이 줄을 파일에서 지우고 다시 실행하세요.")
+
+
+def effective_env(version: str) -> dict:
+    """결과 머리에 남길 설정: 구성 값 + 실제로 쓰는 글자 예산·청크 상한·근거 수 (기본값이면 기본값을 적는다)"""
+    from app import prompt, rag_real, reader
+
+    return {**VERSIONS[version],
+            "RAG_READ_CHARS": os.getenv("RAG_READ_CHARS", str(reader.READ_CHARS)),
+            "RAG_CHUNK_CHARS": os.getenv("RAG_CHUNK_CHARS", str(prompt.CHUNK_CHARS)),
+            "RAG_K": os.getenv("RAG_K", str(rag_real.K))}
+
+
+def check_resume(out: Path, head: dict, index: str, env: dict):
+    """이어서 실행: 이미 있는 파일의 색인·설정이 이번 실행과 다르면 멈춘다 (잘못된 색인으로 만든 줄을 건너뛰지 않게)"""
+    if head.get("index_version") != index or head.get("env") != env:
+        raise SystemExit(f"{out.name}의 첫 줄 설정이 이번 실행과 다릅니다.\n"
+                         f"  파일: 색인 {head.get('index_version')}, 설정 {head.get('env')}\n"
+                         f"  이번: 색인 {index}, 설정 {env}\n"
+                         "같은 설정으로 다시 실행하거나, --date로 다른 파일 이름을 쓰거나, 이 파일을 옮긴 뒤 실행하세요.")
 
 
 if __name__ == "__main__":
