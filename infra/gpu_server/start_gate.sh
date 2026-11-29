@@ -9,7 +9,8 @@ cd ~/llm-serve
 [ -f .api_key ] || { echo ".api_key가 없습니다. start_qwen.sh를 먼저 실행하세요."; exit 1; }
 MODEL=${GATE_MODEL:-Qwen/Qwen3-14B-AWQ}
 
-tmux kill-session -t gate 2>/dev/null || true
+# "=gate": 이름이 정확히 gate인 세션만 끈다. "=" 없이 쓰면 gate 세션이 없을 때 tmux가 이름이 gate로 시작하는 gateway(관문)를 꺼 버린다
+tmux kill-session -t =gate 2>/dev/null || true
 sleep 3  # 이전 판정 모델이 GPU 메모리를 내려놓을 때까지
 # VLLM_USE_FLASHINFER_SAMPLER=0: start_qwen.sh와 같은 이유 (FlashInfer가 RTX 5090을 잘못 판정)
 tmux new -d -s gate "cd ~/llm-serve && source .venv/bin/activate && \
