@@ -66,6 +66,17 @@ ANSWER_EXAMPLE = '@@META {"type": "answer", "options": [], "actions": [], "forms
 QUOTE_EXAMPLE = ('@@META {"type": "answer", "options": [], "actions": [], "forms": [], '
                  '"quotes": {"2": "회원증은 신분증 지참 후 안내데스크에서 발급", "3": "신분증 확인 후 회원증 교부"}}')
 # 예시 구절은 일부러 예시 답의 문장과 다른 말투(문서 말투)로 적었다: 답 문장과 같으면 모델이 근거가 아니라 자기 답을 옮긴다
+# 조건·범위 지키기 (RAG_SCOPE_RULE). 개발 묶음 환각 판정에서 가장 많은 유형이 "일부에만 해당하는 내용을 전부처럼 씀"이다
+# (기준 27건 중 12건 — docs/handoff/39_dev_judge.md). 구절 대조는 구절이 근거에 있는지만 봐서 이 유형을 못 잡는다.
+# 예시는 다른 예시들처럼 항만과 무관한 것으로 적었다 (개발 문항의 내용을 지시문에 넣지 않는다).
+# 2026-11-30 개발 묶음 측정: 효과 없음 (환각 30 → 29, 고친 만큼 다른 문항에서 새로 틀림. 답 11% 길어짐) → 기본 off, 켜지 않는다.
+# 측정을 되풀이할 수 있게 남겨 둔다
+SCOPE_RULE = """
+조건·범위 지키기
+- 근거의 내용에 적용 대상·조건·예외·기한이 붙어 있으면("~인 경우에만", "~에 한하여", "~은 제외", "다만 ~", 괄호 안의 단서) 답에서도 같은 문장·항목 안에 함께 씁니다. 일부에만 해당하는 내용을 모두에게 해당하는 것처럼 쓰지 않습니다. 서류·절차 목록의 항목도 같습니다. 예: 근거가 "제출 서류: 1. 신청서 2. 재학증명서(학생인 경우에만 제출)"이면 목록에 "재학증명서"가 아니라 "재학증명서(학생인 경우에만)[2]"
+- 근거가 지역·시설·종류별로 나눠 적은 내용(표의 구분 칸, 소제목)은 어느 것의 내용인지 이름을 붙여 씁니다. 예: 근거 표가 "본관: 평일 9~18시 / 분관: 평일 9~20시"이면 "이용 시간은 평일 9~18시입니다"가 아니라 "본관은 평일 9~18시, 분관은 평일 9~20시입니다[1]"
+"""
+SCOPE_REMINDER = " · 근거에 붙은 조건·예외·대상 구분(~인 경우, ~제외, 표의 구분 칸)은 답에도 함께"
 SHORT_QUESTION = 15  # 이보다 짧은 질문(예: 되묻기에 고른 선택지)은 앞 질문과 합쳐서 본다
 UNKNOWN_PHRASE = "답을 확정하기 어렵습니다"  # 지시문 5번 문구. 본문이 이 문구면 정리 줄과 상관없이 unknown
 # 지시문 5번 문구 대신 "[근거]에 … 포함되어 있지 않습니다"처럼 쓰는 경우 (u02). 짧은 답에서만 본다.
@@ -92,10 +103,16 @@ def quote_enabled() -> bool:
     return os.getenv("RAG_QUOTE", "off").lower() in ("on", "1", "true")
 
 
+def scope_rule_enabled() -> bool:
+    return os.getenv("RAG_SCOPE_RULE", "off").lower() in ("on", "1", "true")
+
+
 def system_prompt(quote: bool = False) -> str:
-    """quote=True일 때만 구절 적기 지시와 quotes가 든 예시를 붙인다 (끄면 글자까지 그대로)"""
+    """quote=True일 때만 구절 적기 지시와 quotes가 든 예시를 붙인다 (끄면 글자까지 그대로).
+    RAG_SCOPE_RULE을 켜면 조건·범위 지키기 지시를 덧붙인다"""
     system = SYSTEM.replace(ANSWER_EXAMPLE, QUOTE_EXAMPLE) if quote else SYSTEM
     text = system + "".join(f'  - "{key}": {desc}\n' for key, (_, desc, _) in ACTIONS.items())
+    text = text + SCOPE_RULE if scope_rule_enabled() else text
     return text + QUOTE_RULE if quote else text
 
 
@@ -209,7 +226,9 @@ def build_messages(messages, hits: list[dict], follow_up: bool = False, language
         last_month = (today.replace(day=1) - timedelta(days=1))
         alert += (f"\n(오늘은 {today.isoformat()}입니다. 질문의 '작년·지난해'는 {today.year - 1}년, '올해·금년'은 {today.year}년, "
                   f"'지난달'은 {last_month.year}년 {last_month.month}월입니다. 근거 표에서 그 연도·월의 값을 쓰세요)")
-    reminder = REMINDER[:-1] + QUOTE_REMINDER + ")" if quote else REMINDER  # REMINDER가 ")"로 끝나야 한다 (test_quotes.py에서 확인)
+    # REMINDER가 ")"로 끝나야 한다 (test_quotes.py에서 확인)
+    extra = (SCOPE_REMINDER if scope_rule_enabled() else "") + (QUOTE_REMINDER if quote else "")
+    reminder = REMINDER[:-1] + extra + ")" if extra else REMINDER
     question = f"[근거]\n{evidence(hits)}\n\n[질문]\n{asked}\n{alert}\n{reminder}{language}"
     return [{"role": "system", "content": system_prompt(quote)}, *history, {"role": "user", "content": question}]
 

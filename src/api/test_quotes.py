@@ -270,4 +270,19 @@ msgs = [Message(role="user", content="회원증은 어떻게 받나요?")]
 hits = [{"chunk": {"title": "가짜 안내", "text": T, "source_locator": {"kind": "processed_text"}}}]
 assert prompt.QUOTE_REMINDER in prompt.build_messages(msgs, hits, quote=True)[-1]["content"]
 assert prompt.QUOTE_REMINDER not in prompt.build_messages(msgs, hits)[-1]["content"]
+
+# 9. 조건·범위 지키기 (RAG_SCOPE_RULE): 끄면 위 7번처럼 그대로, 켜면 지시와 질문 옆 요약이 붙는다 (구절 대조와 함께 켜도 둘 다)
+import os  # noqa: E402
+
+assert prompt.SCOPE_RULE not in prompt.system_prompt() and prompt.SCOPE_REMINDER not in prompt.build_messages(msgs, hits)[-1]["content"]
+os.environ["RAG_SCOPE_RULE"] = "on"
+try:
+    assert prompt.system_prompt().endswith(prompt.SCOPE_RULE) and prompt.system_prompt(True).endswith(prompt.SCOPE_RULE + prompt.QUOTE_RULE)
+    for quote in (False, True):
+        asked = prompt.build_messages(msgs, hits, quote=quote)[-1]["content"]
+        assert prompt.SCOPE_REMINDER in asked and asked.rstrip().endswith(")") and (prompt.QUOTE_REMINDER in asked) == quote
+        assert asked.count("@@META)") == 0 and "마지막 줄에 @@META" + prompt.SCOPE_REMINDER in asked  # 닫는 괄호는 맨 끝에 하나
+finally:
+    del os.environ["RAG_SCOPE_RULE"]
+assert hashlib.sha256(prompt.system_prompt().encode()).hexdigest() == SYSTEM_SHA
 print("ok")
