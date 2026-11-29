@@ -1,6 +1,6 @@
 """FAQ 최종 평가용: 질문을 V1·V2 설정으로 실제 RAG에 넣고 답변만 모은다. 채점하지 않고 정답도 읽지 않는다.
 
-실행: uv run python faq_answers.py --version v1|v2|base|read|quote|readquote|base_nogate [--index <색인>] [--only F01,F02]
+실행: uv run python faq_answers.py --version v1|v2|base|read|quote|readquote|base_nogate|select[--index <색인>] [--only F01,F02]
 입력: evaluation/private/ygpa_faq/faq_questions.jsonl (FAQ CSV의 질문 열만 뽑은 것)
 결과: evaluation/private/ygpa_faq/answers_<버전>_<날짜>.jsonl — 한 줄씩 바로 추가하고, 다시 실행하면 이미 있는 id는 건너뛴다.
 이어서 실행할 때는 첫 줄(meta)의 색인·설정이 이번 실행과 같아야 한다(다르면 멈춘다). 끝에 error가 있는 줄을 알려 준다 —
@@ -14,6 +14,7 @@ FAQ는 Git·색인 밖(evaluation/private, docs/contracts/evaluation_boundary.md
 - v2 = 실서비스 그대로: 법령 + 재정렬 + 판정 (10/14~)
 - base·read·quote·readquote = 읽기(RAG_READ chunk|doc) × 구절 확인(RAG_QUOTE off|on) 네 가지 비교 구성
 - base_nogate = base에서 판정만 끈 선택 구성
+- select = base에 줄 고르기(RAG_SELECT=on)를 켠 구성 (가설 4, docs/handoff/39_dev_judge.md)
 """
 import argparse
 import asyncio
@@ -35,6 +36,7 @@ VERSIONS = {
     "quote": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "on"},
     "readquote": {**BASE, "RAG_READ": "doc", "RAG_QUOTE": "on"},
     "base_nogate": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "off", "RAG_GATE": "off"},  # 팀 숫자와 잇기 위한 선택 구성
+    "select": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "off", "RAG_SELECT": "on"},  # 줄 고르기 (가설 4)
 }
 ROOT = Path(__file__).resolve().parents[2]
 FAQ = ROOT / "evaluation/private/ygpa_faq"
