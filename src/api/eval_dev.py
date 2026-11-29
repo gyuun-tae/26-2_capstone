@@ -112,7 +112,19 @@ async def run_one(item: dict) -> dict:
             "top1_score": round(hits[0]["score"], 3) if hits else None, "top_docs": docs, "downloads": downloads,
             "port_mis": port_mis, "contacts": contacts, "options": [o.label for o in result.options], "uncited_lines": len(uncited_lines(text)),
             "violations": found, "contacts_from_evidence": len(contacts) - len(unverified), "unsupported_numbers": numbers,
-            "first_token_s": round(first or total, 2), "total_s": round(total, 2), "timings": result.timings, "checks": checks, "answer": text.strip()}
+            "first_token_s": round(first or total, 2), "total_s": round(total, 2), "timings": result.timings, "checks": checks, "answer": text.strip(), "trace": result.trace}
+
+
+def trace_summary(rows: list[dict]) -> dict:
+    """구절 확인·시간 요약: format_fail 수, 뺀 줄 수, 확인 불가 수, 평균 total_s. trace가 비어 있어도 된다"""
+    quotes = [(r.get("trace") or {}).get("quotes") or {} for r in rows]
+    totals = [r["total_s"] for r in rows if r.get("total_s") is not None]
+    return {
+        "format_fail": sum(1 for q in quotes if q.get("format_fail")),
+        "dropped_lines": sum(q.get("dropped_unverified", 0) + q.get("dropped_uncited", 0) for q in quotes),
+        "unknown": sum(1 for r in rows if r["answer_type"] == "unknown"),
+        "total_s_mean": round(statistics.mean(totals), 2) if totals else None,
+    }
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -130,6 +142,7 @@ def summarize(rows: list[dict]) -> dict:
         "unsupported_numbers_total": sum(len(r["unsupported_numbers"]) for r in rows),
         "first_token_s": {"mean": round(statistics.mean(firsts), 2), "median": round(statistics.median(firsts), 2),
                           "max": max(firsts)},
+        **trace_summary(rows),
     }
 
 

@@ -10,6 +10,8 @@ FAQ는 Git·색인 밖(evaluation/private, docs/contracts/evaluation_boundary.md
 버전 (색인은 기본값 = 실서비스 색인, 11/2 수집분은 c8f1fc61affe):
 - v1 = 홈페이지 청크만: 법령 조문·법령 서식 상한 0, 재정렬·판정 끔
 - v2 = 실서비스 그대로: 법령 + 재정렬 + 판정 (10/14~)
+- base·read·quote·readquote = 읽기(RAG_READ chunk|doc) × 구절 확인(RAG_QUOTE off|on) 네 가지 비교 구성
+- base_nogate = base에서 판정만 끈 선택 구성
 """
 import argparse
 import asyncio
@@ -21,9 +23,16 @@ import subprocess
 import time
 
 INDEX = "bge-m3-dense-7747f421d88d"  # 기본값. --index로 바꿈
+BASE = {"RAG_RERANK": "on", "RAG_GATE": "on", "RAG_LAW_NOTE": "off", "RAG_DEF_SCOPE": "off"}  # 읽기·구절 구성의 공통값
 VERSIONS = {
     "v1": {"RAG_MAX_LAW": "0", "RAG_MAX_FORM": "0", "RAG_RERANK": "off", "RAG_GATE": "off"},
     "v2": {"RAG_RERANK": "on", "RAG_GATE": "on"},
+    # 읽기·구절 비교용 구성. 환경에 남은 값이 섞이지 않게 RAG_READ·RAG_QUOTE를 늘 명시한다
+    "base": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "off"},
+    "read": {**BASE, "RAG_READ": "doc", "RAG_QUOTE": "off"},
+    "quote": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "on"},
+    "readquote": {**BASE, "RAG_READ": "doc", "RAG_QUOTE": "on"},
+    "base_nogate": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "off", "RAG_GATE": "off"},  # 팀 숫자와 잇기 위한 선택 구성
 }
 ROOT = Path(__file__).resolve().parents[2]
 FAQ = ROOT / "evaluation/private/ygpa_faq"
@@ -65,8 +74,10 @@ async def run_one(item: dict) -> dict:
             "searched": [f"{h['chunk']['doc_id']} {h['chunk']['title']} ({h['score']:.3f})" for h in hits],
             "source_chunks": [s.chunk_id for s in result.sources],
             "searched_chunks": [h["chunk"]["chunk_id"] for h in hits],
+            "read_chunks": result.trace.get("read_chunks", []),  # 모델이 실제로 읽은 청크 (문서 읽기면 searched보다 넓다)
             "buttons": [f"{a.type}: {a.label}" for a in result.actions], "options": [o.label for o in result.options],
-            "first_token_s": round(first or total, 2), "total_s": round(total, 2), "timings": result.timings}
+            "first_token_s": round(first or total, 2), "total_s": round(total, 2), "timings": result.timings,
+            "trace": result.trace}
 
 
 async def main():
