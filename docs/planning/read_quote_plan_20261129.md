@@ -398,15 +398,21 @@ Task 1~6은 가지 `exp/read-quote`에 구현했다. 단계마다 검토를 거�
 
 ### Task 8: FAQ 측정, 판정, 알리기 (GPU 필요)
 
-- [ ] **Step 1: 답 모으기** — FAQ가 아닌 질문 하나로 예열한 뒤, 차례로(동시에 돌리지 않는다):
+- [x] **Step 1: 답 모으기** — FAQ가 아닌 질문 하나로 예열한 뒤, 차례로(동시에 돌리지 않는다):
   `uv run python faq_answers.py --version base --index bge-m3-dense-afcb8083efbe` → `read` → `quote` → `readquote` → (선택) `base_nogate`
-- [ ] **Step 2: 자동 지표** — `evaluation/score_faq.py --golden <afcb 기준 골든셋> --answers <다섯 파일>`. 어느 골든셋 파일이 afcb 기준(확정 45문항)인지는 `docs/handoff/36_collection_v1_1.md` 36–45행으로 확인한다.
-- [ ] **Step 3: 판정 묶음** — `judge_pack.py --answers <네 구성 파일> --index-dir data/index/bge-m3-dense-afcb8083efbe`
-- [ ] **Step 4: 판정** — Claude가 `judge_guide.md`만 보고 `packets.jsonl`을 판정해 `verdicts.jsonl`을 쓴다. 판정하는 쪽에는 `key.json`과 구성 이름을 주지 않는다.
-- [ ] **Step 5: 맞춰 보기** — 팀이 판정한 V2 답변 75개(`docs/FAQ_V1_V2_4대지표_평가.xlsx` 「V2 평가」)를 같은 지침으로 다시 판정해 인용 판정·환각 일치율을 낸다. 그 답의 근거 청크 글이 로컬 색인에 없으면 건너뛰고 그 사실을 적는다.
-- [ ] **Step 6: 집계** — `judge_tally.py` → 구성별 표. `docs/handoff/38_read_quote.md`에 표(집계 숫자만), 측정 조건, 팀 측정과 다른 점(골든셋 45문항, 판정자, 색인, 서버), 일치율, 알려진 한계(첫 출력 시간, AI 1인 판정)를 적는다.
-- [ ] **Step 7: 팀에 알리기** — 카톡방에 올릴 글 초안을 쓴다: 무엇을 만들었나, 네 구성 표, 어떻게 쟀나, 분류기 버전도 같은 판정 지침으로 재자는 제안. 보내는 것은 동욱이 한다.
-- [ ] **Step 8:** 커밋: `읽기·구절 대조 측정 결과와 인수인계 38`
+- [x] **Step 2: 자동 지표** — `evaluation/score_faq.py --golden <afcb 기준 골든셋> --answers <다섯 파일>`. 어느 골든셋 파일이 afcb 기준(확정 45문항)인지는 `docs/handoff/36_collection_v1_1.md` 36–45행으로 확인한다.
+- [x] **Step 3: 판정 묶음** — `judge_pack.py --answers <네 구성 파일> --index-dir data/index/bge-m3-dense-afcb8083efbe`
+- [x] **Step 4: 판정** — Claude가 `judge_guide.md`만 보고 `packets.jsonl`을 판정해 `verdicts.jsonl`을 쓴다. 판정하는 쪽에는 `key.json`과 구성 이름을 주지 않는다.
+- [x] **Step 5: 맞춰 보기** — 팀이 판정한 V2 답변 75개(`docs/FAQ_V1_V2_4대지표_평가.xlsx` 「V2 평가」)를 같은 지침으로 다시 판정해 인용 판정·환각 일치율을 낸다. 그 답의 근거 청크 글이 로컬 색인에 없으면 건너뛰고 그 사실을 적는다.
+- [x] **Step 6: 집계** — `judge_tally.py` → 구성별 표. `docs/handoff/38_read_quote.md`에 표(집계 숫자만), 측정 조건, 팀 측정과 다른 점(골든셋 45문항, 판정자, 색인, 서버), 일치율, 알려진 한계(첫 출력 시간, AI 1인 판정)를 적는다.
+- [x] **Step 7: 팀에 알리기** — 카톡방에 올릴 글 초안을 쓴다: 무엇을 만들었나, 네 구성 표, 어떻게 쟀나, 분류기 버전도 같은 판정 지침으로 재자는 제안. 보내는 것은 동욱이 한다.
+- [x] **Step 8:** 커밋: `읽기·구절 대조 측정 결과와 인수인계 38`
+
+**Task 8 결과 (2026-11-30)** — 자세한 숫자는 `docs/handoff/38_read_quote.md` 「FAQ 측정 결과」.
+- 인용 정확도 / 환각률: base 62.3% / 28.0%, read 65.6% / 26.7%, quote 70.6% / 18.7%, readquote 67.3% / 21.3%. 답변 수 61 / 61 / 51 / 53, 평균 응답 6.25 / 6.17 / 7.19 / 7.47초.
+- 구절 대조는 환각 답변을 줄이지만(21 → 14) 답변도 줄고(61 → 51) 「지지되고 환각 없는 답변」 수는 늘지 않았다(38 → 36). 넓게 읽기는 차이가 없다. 75문항으로는 차이가 확실하다고 하기 어렵다(부호 검정 p≈0.17).
+- Step 4는 설계의 「AI 1인」과 달리 Claude 여러 개(같은 모델·지침, 13묶음)가 구성을 가린 채 판정했다. Step 5 맞춰 보기는 했다: 팀 V2 판정과 완전 지지 여부 45/49, 환각 72/75 일치.
+- Step 7의 알림 글은 초안만 썼고 보내는 것은 동욱이 한다. push·main 병합도 동욱이 정한다.
 
 ---
 
