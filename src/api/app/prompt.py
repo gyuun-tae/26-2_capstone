@@ -55,14 +55,17 @@ REMINDER = ("(대상이 여럿이면 되묻기 · 근거 번호는 문장·항�
 # 인용 구절 대조 (RAG_QUOTE). 켜면 정리 줄에 근거 번호별 원문 구절을 적게 하고, 코드가 그 구절을 근거 글과 맞춰 본다 (app/quotes.py)
 QUOTE_RULE = """
 구절 적기 (정리 줄의 quotes)
-- 본문에 쓴 근거 번호마다, 그 근거에서 글자 그대로 옮긴 구절을 하나 적습니다. 예: "quotes": {"2": "신분증을 가지고 안내데스크에서 발급"}
-- 구절은 그 문장의 내용을 뒷받침하는 부분으로 10~60자. 고쳐 쓰거나 요약하지 않습니다. 가운데를 줄일 때만 …를 씁니다.
+- 본문에 쓴 근거 번호마다, 그 번호의 근거 글에서 한 군데를 골라 글자 그대로 복사한 구절을 하나 적습니다. 예: "quotes": {"2": "회원증은 신분증 지참 후 안내데스크에서 발급"}
+- 구절은 답의 핵심(금액·기한·대상·서류 이름)이 들어 있는 부분으로 15~50자. 답에 쓴 문장을 옮기지 말고 근거의 표현 그대로 적습니다. 조사·어미를 바꾸거나 중간을 건너뛰지 않고, 떨어져 있는 말을 이어 붙이지 않습니다.
 - 되묻거나 답할 수 없을 때는 "quotes": {}
 """
-QUOTE_REMINDER = " · 쓴 근거 번호마다 quotes에 원문 구절"
+# 길이는 여기 적어야 지킨다 (규칙에만 적으면 평균 80자 → 응답이 1초 넘게 늦어진다). "30자 이내로 짧게"라고만 하면
+# 복사하지 않고 표 값을 이어 붙여 짧은 구절을 지어낸다 → "그대로 복사한 한 토막"과 최소 길이를 함께 적는다
+QUOTE_REMINDER = " · 쓴 근거 번호마다 quotes에 그 근거에서 그대로 복사한 한 토막(15~50자)"
 ANSWER_EXAMPLE = '@@META {"type": "answer", "options": [], "actions": [], "forms": []}'
 QUOTE_EXAMPLE = ('@@META {"type": "answer", "options": [], "actions": [], "forms": [], '
-                 '"quotes": {"2": "신분증을 가지고 안내데스크에서", "3": "신분증을 확인받고 회원증을 받습니다"}}')
+                 '"quotes": {"2": "회원증은 신분증 지참 후 안내데스크에서 발급", "3": "신분증 확인 후 회원증 교부"}}')
+# 예시 구절은 일부러 예시 답의 문장과 다른 말투(문서 말투)로 적었다: 답 문장과 같으면 모델이 근거가 아니라 자기 답을 옮긴다
 SHORT_QUESTION = 15  # 이보다 짧은 질문(예: 되묻기에 고른 선택지)은 앞 질문과 합쳐서 본다
 UNKNOWN_PHRASE = "답을 확정하기 어렵습니다"  # 지시문 5번 문구. 본문이 이 문구면 정리 줄과 상관없이 unknown
 # 지시문 5번 문구 대신 "[근거]에 … 포함되어 있지 않습니다"처럼 쓰는 경우 (u02). 짧은 답에서만 본다.
@@ -138,28 +141,34 @@ def law_refs(hits: list[dict]) -> list[int]:
 
 
 def evidence_text(chunk: dict, limit: int) -> str:
-    """LLM에 보내는 근거 글: 설명 줄을 빼고 글자 상한을 둔다 (구절 대조도 이 글에 대고 본다)"""
+    """LLM에 보내는 근거 글: 설명 줄을 빼고 글자 상한을 둔다"""
     # 처리 과정에서 붙인 설명 줄(표 번호 YGPA-…-T001, 좌표 안내)은 빼고 보낸다: 답에 내부 번호가 새어 나오고 읽을 양만 는다
     text = "\n".join(line for line in chunk["text"].splitlines() if not META_LINE.match(line.strip()))
     return text if len(text) <= limit else text[:limit] + " …(이하 생략)"
 
 
+def evidence_head(chunk: dict, text: str) -> str:
+    """근거 머리줄(번호 뺀 것): 제목 · 위치 (날짜) · 붙임 표시. text는 evidence_text로 만든 근거 글 (기한 지난 조항을 찾는 데 쓴다)"""
+    when = f" (수정일 {chunk['updated_at']})" if chunk.get("updated_at") else ""
+    when = f" (시행 {chunk['effective_at']})" if chunk.get("effective_at") else when  # 법령·고시
+    expired = expired_until(text)
+    today = datetime.now(KST).date().isoformat()
+    flag = f" · 기한 지난 조항 있음({', '.join(expired)} — 오늘 {today} 기준 이미 지남)" if expired else ""
+    if law_note_enabled() and search.is_capped_law(chunk):
+        flag = LAW_FLAG + flag
+    return f"{chunk['title']} · {locator_text(chunk)}{when}{flag}"
+
+
+def evidence_block(chunk: dict, limit: int) -> str:
+    """LLM이 한 근거로 보는 글 전체: 머리줄 + 근거 글. 구절 대조는 이 글에 대고 본다 (모델이 머리줄의 제목·날짜를 구절로 옮기기도 한다)"""
+    text = evidence_text(chunk, limit)
+    return f"{evidence_head(chunk, text)}\n{text.strip()}"
+
+
 def evidence(hits: list[dict], limit: int | None = None) -> str:
     """번호 붙인 근거 글. limit: 청크당 글자 수 (기본 RAG_CHUNK_CHARS)"""
     limit = limit or int(os.getenv("RAG_CHUNK_CHARS", CHUNK_CHARS))  # 실험용 조정값
-    blocks = []
-    for i, h in enumerate(hits, 1):
-        c = h["chunk"]
-        when = f" (수정일 {c['updated_at']})" if c.get("updated_at") else ""
-        when = f" (시행 {c['effective_at']})" if c.get("effective_at") else when  # 법령·고시
-        text = evidence_text(c, limit)
-        expired = expired_until(text)
-        today = datetime.now(KST).date().isoformat()
-        flag = f" · 기한 지난 조항 있음({', '.join(expired)} — 오늘 {today} 기준 이미 지남)" if expired else ""
-        if law_note_enabled() and search.is_capped_law(c):
-            flag = LAW_FLAG + flag
-        blocks.append(f"[{i}] {c['title']} · {locator_text(c)}{when}{flag}\n{text.strip()}")
-    return "\n\n".join(blocks)
+    return "\n\n".join(f"[{i}] {evidence_block(h['chunk'], limit)}" for i, h in enumerate(hits, 1))
 
 
 NOTICE_WORDS = ("제한", "중단", "휴관", "불가", "중지", "폐쇄")

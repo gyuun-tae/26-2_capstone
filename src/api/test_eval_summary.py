@@ -4,7 +4,7 @@ from eval_summary import trace_summary
 rows = [
     {"answer_type": "answer", "total_s": 1.0, "trace": {"read_added": 2, "quotes": {
         "kept": 2, "dropped_unverified": 1, "dropped_uncited": 1, "dropped_sentences": 2, "stripped_citations": 1,
-        "format_fail": False, "blocked": False}}},
+        "moved": 3, "kept_openers": 2, "format_fail": False, "blocked": False}}},
     {"answer_type": "unknown", "total_s": 3.0, "trace": {"read_added": 0, "read_error": "RuntimeError", "quotes": {
         "kept": 0, "dropped_unverified": 2, "dropped_uncited": 0, "dropped_sentences": 0, "stripped_citations": 0,
         "format_fail": False, "blocked": True}}},
@@ -13,6 +13,7 @@ rows = [
 ]
 s = trace_summary(rows)
 assert s == {"format_fail": 1, "blocked": 1, "dropped_lines": 4, "dropped_sentences": 2, "stripped_citations": 1,
+             "moved_citations": 3, "kept_openers": 2,
              "read_error": 1, "unknown": 1, "total_s_mean": 2.0}, s
 assert trace_summary([])["total_s_mean"] is None and trace_summary([])["blocked"] == 0
 
@@ -37,7 +38,7 @@ os.environ["DATABASE_URL"] = f"sqlite:///{tmp}/test.db"
 os.environ["CHROMA_PATH"] = f"{tmp}/chroma"
 for name in ("RAG_READ_CHARS", "RAG_CHUNK_CHARS", "RAG_K"):
     os.environ.pop(name, None)
-assert faq_answers.effective_env("read") == {**faq_answers.VERSIONS["read"], "RAG_READ_CHARS": "12000", "RAG_CHUNK_CHARS": "3000", "RAG_K": "5"}
+assert faq_answers.effective_env("read") == {**faq_answers.VERSIONS["read"], "RAG_READ_CHARS": "4500", "RAG_CHUNK_CHARS": "3000", "RAG_K": "5"}
 os.environ["RAG_K"] = "7"
 assert faq_answers.effective_env("v1")["RAG_K"] == "7" and faq_answers.effective_env("v1")["RAG_MAX_LAW"] == "0"
 print("ok")

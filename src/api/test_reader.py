@@ -81,6 +81,15 @@ with patch.object(search, "doc_chunks", lambda docs, q="": {"YGPA-001": A}), pat
         assert ids(asyncio.run(reader.read([hit(A[1])], "질문"))) == ["A0", "A1", "A2"]  # 조각마다 100자로 셈
     assert ids(asyncio.run(reader.read([hit(A[1])], "질문", limit=100))) == ["A0", "A1", "A2"]
 
+
+def no_db(docs, q=""):
+    raise AssertionError("예산이 이미 찼으면 DB에 묻지 않는다")
+
+
+# 근거가 이미 예산을 채웠으면 문서 조각을 가져오지 않는다 (결과는 넓히지 않은 근거 그대로, 문서 안 순서로)
+with patch.object(search, "doc_chunks", no_db), patch.object(reader, "budget", lambda: 300):
+    assert ids(asyncio.run(reader.read([hit(A[2]), hit(A[0])], "질문"))) == ["A0", "A2"]
+
 # 12. 실제 색인이 있을 때만: 법령·홈페이지·게시판 문서에서 순서가 원문과 맞는지 (눈으로 확인한 문서)
 index = Path(__file__).resolve().parents[2] / "data/index/bge-m3-dense-afcb8083efbe/chunks.jsonl"
 if index.exists():

@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - 답변 모델 Qwen3-32B-AWQ, 컨텍스트 16,384토큰. 서버 설정은 바꾸지 않는다.
-- 스위치 기본값: `RAG_READ=chunk`, `RAG_READ_CHARS=12000`, `RAG_QUOTE=off`. 기본값에서는 기존 테스트가 고치지 않고 통과해야 한다.
+- 스위치 기본값: `RAG_READ=chunk`, `RAG_READ_CHARS=12000`(Task 7에서 4500으로 줄임), `RAG_QUOTE=off`. 기본값에서는 기존 테스트가 고치지 않고 통과해야 한다.
 - 모든 측정에서 `RAG_LAW_NOTE=off`, `RAG_DEF_SCOPE=off`, `RAG_RERANK=on`, `RAG_GATE=on`, 색인 `bge-m3-dense-afcb8083efbe`.
 - 평균 응답 시간: 같은 세션에서 잰 기준 구성 대비 **+1.5초 이내**. 넘으면 `RAG_READ_CHARS`를 줄인다.
 - FAQ 75문항은 측정 전용. 지시문·규칙·예산은 개발 묶음(`evaluation/datasets/dev_questions_*.jsonl`)으로만 맞춘다. FAQ 결과를 본 뒤에는 고치지 않는다.
@@ -166,7 +166,7 @@ QUOTE_REMINDER = " · 쓴 근거 번호마다 quotes에 원문 구절"
 - Consumes: `search.kind(chunk) -> "law"|"form"|"other"`, `search.chunk_languages(question) -> list[str]`
 - Produces:
   - `search.doc_chunks(doc_ids: list[str], question: str = "") -> dict[str, list[dict]]` — 지금 `INDEX_VERSION`에서 그 문서들의 부모 청크(`parent_chunk_id` 없음)만, 질문 언어 제한(`chunk_languages`) 적용. 순서는 보장하지 않는다.
-  - `reader.enabled() -> bool`(`RAG_READ == "doc"`), `reader.budget() -> int`(`RAG_READ_CHARS`, 기본 12000)
+  - `reader.enabled() -> bool`(`RAG_READ == "doc"`), `reader.budget() -> int`(`RAG_READ_CHARS`, 기본 12000 → Task 7에서 4500)
   - `reader.order_key(chunk: dict) -> tuple` — 문서 안 원문 순서
   - `reader.expand(hits: list[dict], docs: dict[str, list[dict]], budget: int, limit: int = 3000) -> list[dict]` — 순수 함수. 더한 근거는 `{"chunk": c, "score": 0.0, "added": True}`
   - `async reader.read(hits: list[dict], question: str) -> list[dict]` — `doc_chunks`를 `asyncio.to_thread`로 부른 뒤 `expand`
@@ -378,16 +378,21 @@ Task 1~6은 가지 `exp/read-quote`에 구현했다. 단계마다 검토를 거�
 
 **준비:** GPU 서버를 켜고 `.env`의 `GPU_URL`을 새 터널 주소로 바꾼다(`infra/gpu_server/README.md`). 이 단계는 동욱이 한다.
 
-- [ ] **Step 1: 한도 확인** — `RAG_READ=doc RAG_QUOTE=on`으로, 근거가 예산을 꽉 채우는 개발 질문 3개를 돌려 컨텍스트 초과 오류가 없는지 본다. 오류가 나면 `RAG_READ_CHARS`를 1000씩 내린다.
-- [ ] **Step 2: 기준 재기** — 개발 묶음(`docs/handoff/31_answer_gate.md`가 쓴 8묶음 141문항)을 `base` 설정으로 `eval_dev.py --label base-<날짜>`.
-- [ ] **Step 3: 세 구성 재기** — `read`, `quote`, `readquote` 설정으로 같은 묶음을 차례로.
-- [ ] **Step 4: 통과 조건 보기**
+- [x] **Step 1: 한도 확인** — `RAG_READ=doc RAG_QUOTE=on`으로, 근거가 예산을 꽉 채우는 개발 질문 3개를 돌려 컨텍스트 초과 오류가 없는지 본다. 오류가 나면 `RAG_READ_CHARS`를 1000씩 내린다.
+- [x] **Step 2: 기준 재기** — 개발 묶음(`docs/handoff/31_answer_gate.md`가 쓴 8묶음 141문항)을 `base` 설정으로 `eval_dev.py --label base-<날짜>`.
+- [x] **Step 3: 세 구성 재기** — `read`, `quote`, `readquote` 설정으로 같은 묶음을 차례로.
+- [x] **Step 4: 통과 조건 보기**
   - 평균 `total_s` ≤ 기준 + 1.5초 (넘으면 `RAG_READ_CHARS` 줄임)
   - `format_fail` ≤ 답변 유형 문항의 2% (넘으면 `QUOTE_RULE` 문구·예시를 다듬음)
   - 확인 불가 수가 기준보다 문항 수의 5%를 넘게 늘지 않음 (넘으면 뺀 줄을 읽어 `MIN_QUOTE`·`DROP_UNCITED`·구절 문구를 봄)
   - 유형·필수 언급·금지어 검사가 기준보다 나빠진 문항을 읽고 원인을 적음
-- [ ] **Step 5:** 고쳤으면 Step 3–4를 다시. 고친 내용과 까닭을 `docs/handoff/38_read_quote.md`에 적는다.
-- [ ] **Step 6: 동결** — 커밋하고 해시를 `38_read_quote.md`에 적는다. 이 뒤로는 코드·지시문·예산을 바꾸지 않는다.
+- [x] **Step 5:** 고쳤으면 Step 3–4를 다시. 고친 내용과 까닭을 `docs/handoff/38_read_quote.md`에 적는다.
+- [x] **Step 6: 동결** — 커밋하고 해시를 `38_read_quote.md`에 적는다. 이 뒤로는 코드·지시문·예산을 바꾸지 않는다.
+
+**Task 7 결과 (2026-11-29)** — 자세한 숫자와 까닭은 `docs/handoff/38_read_quote.md`.
+- 읽기 예산 12,000 → 4,500자. 구절 대조는 GG `quote_in` 대신 `quote_exact` + 엄격한 `quote_near`, 번호 옮기기, 목록 여는 줄 살리기를 더했다(검토 3회).
+- 통과 조건: 시간(read +0.28, quote +0.95, readquote +1.10초)과 형식 실패(각 1건)는 통과. **확인 불가 조건은 quote 22건·readquote 23건으로 못 맞췄다(한도 15).** 모델이 구절을 글자 그대로 옮기지 못해서이고, 대조를 풀면 지어낸 구절이 통과하므로 그대로 굳혔다.
+- 이 뒤로 코드·지시문·예산을 바꾸지 않는다.
 
 ---
 

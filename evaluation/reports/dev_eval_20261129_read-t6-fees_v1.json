@@ -1,0 +1,359 @@
+{
+ "dataset": "dev_questions_fees_v1.jsonl",
+ "index_version": "bge-m3-dense-afcb8083efbe",
+ "run_at": "2026-11-29T13:18:54.407622+00:00",
+ "summary": {
+  "retrieval": "6/6",
+  "retrieval@1": "4/6",
+  "type": "6/6",
+  "buttons": "6/6",
+  "mention": "5/6",
+  "lead": "0/0",
+  "absent": "0/0",
+  "contact_btn": "0/0",
+  "contact": "0/0",
+  "type_by_group": {
+   "fee": "6/6"
+  },
+  "uncited_lines_total": 0,
+  "violations_total": 0,
+  "unsupported_numbers_total": 0,
+  "first_token_s": {
+   "mean": 3.08,
+   "median": 3.01,
+   "max": 5.2
+  },
+  "format_fail": 0,
+  "blocked": 0,
+  "dropped_lines": 0,
+  "dropped_sentences": 0,
+  "stripped_citations": 0,
+  "moved_citations": 0,
+  "kept_openers": 0,
+  "read_error": 0,
+  "unknown": 0,
+  "total_s_mean": 4.7
+ },
+ "rows": [
+  {
+   "id": "f01",
+   "group": "fee",
+   "question": "여수광양항에 일반화물 외항선으로 들어올 때 화물입출항료가 1톤당 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.817,
+   "top_docs": [
+    "YGPA-032",
+    "LAW-010",
+    "MOF-3869",
+    "YGPA-032",
+    "YGPA-B416-6C5B0FA3"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 5.2,
+   "total_s": 6.23,
+   "timings": {
+    "embed_s": 0.74,
+    "search_s": 1.97,
+    "rerank_s": 0.12,
+    "read_s": 0.0,
+    "gate_s": 0.93,
+    "first_token_s": 5.2,
+    "llm_s": 3.41,
+    "total_s": 6.23
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "일반화물 외항선의 화물입항료는 1톤당 194원입니다[2].\n\n1. 화물입항 시 1톤당 194원을 지불합니다[2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-05a9ab42283bb754e9cecbdd",
+     "YGPA-032-70525631633a6289f3bdcfce",
+     "LAW-010-671e380bacd427b19a02c0ec",
+     "MOF-3869-f2a82f3d50f68604529d0e63",
+     "YGPA-B416-6C5B0FA3-0eaab58411e0c397a9303190"
+    ],
+    "read_chars": 6607
+   }
+  },
+  {
+   "id": "f02",
+   "group": "fee",
+   "question": "컨테이너 외항화물 화물입출항료는 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.774,
+   "top_docs": [
+    "YGPA-032",
+    "YGPA-032",
+    "LAW-010",
+    "LAW-010",
+    "YGPA-B416-6C5B0FA3"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.72,
+   "total_s": 3.85,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.65,
+    "rerank_s": 0.1,
+    "read_s": 0.0,
+    "gate_s": 0.43,
+    "first_token_s": 1.72,
+    "llm_s": 3.06,
+    "total_s": 3.85
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "1. 컨테이너 외항화물의 화물입출항료는 2,742원/1TEU입니다[2]  \n2. 20' 이외의 컨테이너는 BOX 요금징수로, 35'는 1.7배, 40'는 2배, 45'는 2.3배를 각각 적용합니다[1][2]  \n3. 외항컨테이너화물은 감면율(50%)이 적용됩니다[1][2]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-05a9ab42283bb754e9cecbdd",
+     "YGPA-032-70525631633a6289f3bdcfce",
+     "LAW-010-671e380bacd427b19a02c0ec",
+     "LAW-010-77bf20eebf210c63432e3e79",
+     "YGPA-B416-6C5B0FA3-0eaab58411e0c397a9303190"
+    ],
+    "read_chars": 6390
+   }
+  },
+  {
+   "id": "f03",
+   "group": "fee",
+   "question": "크루즈선은 선박입출항료 감면받을 수 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.682,
+   "top_docs": [
+    "LAW-010",
+    "YGPA-B416-7ADEF4D7",
+    "LAW-010",
+    "YGPA-032",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.06,
+   "total_s": 6.45,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.95,
+    "first_token_s": 3.06,
+    "llm_s": 5.68,
+    "total_s": 6.45
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "크루즈선은 입항 형태에 따라 선박입출항료의 30~50% 감면을 받을 수 있습니다[3].\n\n1. 2026년 12월 31일까지 국내 항만을 모항으로 하거나, 1개 항차 내에 국내 항만에 2회 이상 기항하는 국제유람선(크루즈선)은 50% 감면이 적용됩니다[1].\n2. 2024년 12월 31일까지 여수항, 광양항에 15시 이전에 입항하여 익일 15시 이후 출항하는 국제유람선(크루즈선)은 50% 감면이 적용됩니다[4].\n3. 여수항, 광양항에 입출항하는 국제유람선(크루즈선)은 30% 감면이 적용됩니다[5].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-010-7215da8f8cdf8e406bd53883",
+     "LAW-010-335a617e0a79ea5cd914c23e",
+     "YGPA-B416-7ADEF4D7-fb29fd7118e69127bca1efb6",
+     "YGPA-032-2b3a60697e095ca3fc1dbcc1",
+     "YGPA-032-5118305b7b03a858eb7ab55d"
+    ],
+    "read_chars": 7135
+   }
+  },
+  {
+   "id": "f04",
+   "group": "fee",
+   "question": "광양항 컨테이너 전용 외항선 입출항료 50% 감면 지금도 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.754,
+   "top_docs": [
+    "YGPA-B416-6C5B0FA3",
+    "YGPA-186",
+    "YGPA-032",
+    "YGPA-B416-6C5B0FA3",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류전략실 061-797-4432"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.34,
+   "total_s": 4.12,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.68,
+    "rerank_s": 0.11,
+    "read_s": 0.0,
+    "gate_s": 0.65,
+    "first_token_s": 2.34,
+    "llm_s": 3.29,
+    "total_s": 4.12
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": false,
+    "buttons": true
+   },
+   "answer": "2026년 기준 광양항에 입출항하는 컨테이너 전용 외항선은 선박입출항료, 접안료, 정박료 20% 감면, 화물입출항료 50% 감면을 받습니다[1][3].\n\n1. 입출항시마다 20TEU 이상 수송하는 컨테이너 전용 외항선이어야 합니다[1][3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-B416-6C5B0FA3-0eaab58411e0c397a9303190",
+     "YGPA-B416-6C5B0FA3-47fd2689cbeabc6cc1e52943",
+     "YGPA-186-8a48fa768289f09f40972883",
+     "YGPA-032-2b3a60697e095ca3fc1dbcc1",
+     "YGPA-032-5118305b7b03a858eb7ab55d"
+    ],
+    "read_chars": 4609
+   }
+  },
+  {
+   "id": "f05",
+   "group": "fee",
+   "question": "접안료 최저액이 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.549,
+   "top_docs": [
+    "LAW-010",
+    "YGPA-032",
+    "YGPA-012",
+    "YGPA-012",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.96,
+   "total_s": 3.61,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.65,
+    "rerank_s": 0.11,
+    "read_s": 0.0,
+    "gate_s": 0.92,
+    "first_token_s": 2.96,
+    "llm_s": 2.81,
+    "total_s": 3.61
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "접안료 및 정박료의 최저액은 3,000원입니다[1][3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-010-2c0079300b889ba0d345085c",
+     "YGPA-032-aeeee85f4407608d88395bff",
+     "YGPA-032-9e3d036e9d3ca133b981d6cf",
+     "YGPA-012-8aa0e6c7a3dc04ade6996736",
+     "YGPA-012-a556b26a83bf17ce388ebba4"
+    ],
+    "read_chars": 6943
+   }
+  },
+  {
+   "id": "f06",
+   "group": "fee",
+   "question": "항만 창고 쓰면 외항화물은 1㎡에 한 달 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.716,
+   "top_docs": [
+    "YGPA-032",
+    "LAW-010",
+    "LAW-010",
+    "MOF-3843",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.19,
+   "total_s": 3.96,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.68,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 1.01,
+    "first_token_s": 3.19,
+    "llm_s": 3.15,
+    "total_s": 3.96
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항만 창고를 사용할 경우 외항화물은 1㎡에 1개월 1,029원입니다[2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-70525631633a6289f3bdcfce",
+     "YGPA-032-7a13a79cf791fc7ab094a546",
+     "LAW-010-671e380bacd427b19a02c0ec",
+     "LAW-010-d3843f7b27b33af8c61ab597",
+     "MOF-3843-bbb4e6b9497a914e0b32e5f8"
+    ],
+    "read_chars": 7221
+   }
+  }
+ ]
+}

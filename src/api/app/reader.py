@@ -12,7 +12,9 @@ from functools import lru_cache
 
 from app import prompt, search
 
-READ_CHARS = 12000  # 근거 전체 글자 예산 기본값 (RAG_READ_CHARS로 조정)
+# 근거 전체 글자 예산 기본값 (RAG_READ_CHARS로 조정). 처음 12,000자에서는 읽기+구절 구성이 기준보다 평균 2.8초 느려(한도 +1.5초)
+# 개발 묶음으로 줄였다: 6,000자·5,500자에서 +1.6초. 입력 1,000자마다 첫 글자가 약 0.3초 늦어진다 (docs/handoff/38_read_quote.md)
+READ_CHARS = 4500
 MAX_SEQ = 500  # 청크 ID를 만든 순번을 되살릴 때 시도할 최대 순번
 NUMBER = re.compile(r"\d+", re.ASCII)
 SPECIAL = re.compile(r"(annex|form)-(\d+)", re.ASCII)  # 법령 별표(annex-000400E)·서식(form-000100F) 키
@@ -158,5 +160,8 @@ async def read(hits: list[dict], question: str, limit: int | None = None) -> lis
     limit: 청크당 글자 상한 (기본 RAG_CHUNK_CHARS, prompt.evidence와 같은 값)"""
     limit = limit or int(os.getenv("RAG_CHUNK_CHARS", prompt.CHUNK_CHARS))
     doc_ids = list(dict.fromkeys(h["chunk"]["doc_id"] for h in hits))
-    docs = await asyncio.to_thread(search.doc_chunks, doc_ids, question)
+    unique = {h["chunk"]["chunk_id"]: h["chunk"] for h in hits}
+    used = sum(min(len(prompt.evidence_text(c, limit)), limit) for c in unique.values())  # expand의 cost와 같은 셈
+    # 근거가 이미 예산을 채웠으면 더할 자리가 없다: DB에 묻지 않는다 (결과는 같고 약 0.4초를 아낀다)
+    docs = await asyncio.to_thread(search.doc_chunks, doc_ids, question) if used < budget() else {}
     return expand(hits, docs, budget(), limit)

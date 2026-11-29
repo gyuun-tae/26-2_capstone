@@ -560,7 +560,7 @@ with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chun
 assert r.trace["read_error"] == "RuntimeError" and r.trace["read_added"] == 0, r.trace
 
 # 25. 구절 기록은 정리 줄이 깨져도 같은 칸을 갖는다 (없는 값은 0)
-QUOTE_KEYS = {"kept", "dropped_unverified", "dropped_uncited", "dropped_sentences", "stripped_citations", "total", "verified",
+QUOTE_KEYS = {"kept", "dropped_unverified", "dropped_uncited", "dropped_sentences", "stripped_citations", "kept_openers", "total", "verified", "moved",
               "format_fail", "blocked"}
 with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
     _, broken_meta = direct("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n", '@@META {"type": "answ'])
