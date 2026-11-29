@@ -154,3 +154,25 @@ def search(query_vector: list[float], k: int = 5, question: str = "", max_law: i
                                   "langs": chunk_languages(question), "skip_def": skip_definitions(question)}).all()
     # part: 자식(항)이 걸렸을 때 그 항 글 — 재정렬은 부모 전체 대신 이것을 읽는다 (app/rerank.py)
     return [{"chunk": chunk, "score": float(score)} | ({"part": part} if part else {}) for chunk, score, part in rows]
+
+
+DOC_CHUNKS_SQL = text("""
+SELECT doc_id, chunk FROM rag_chunks
+WHERE index_version = :version AND doc_id = ANY(:ids) AND chunk->>'parent_chunk_id' IS NULL
+  AND COALESCE(chunk->>'language', 'ko') = ANY(:langs)
+""")
+
+
+def doc_chunks(doc_ids: list[str], question: str = "") -> dict[str, list[dict]]:
+    """문서별 부모 청크 전부 (항 단위 자식 제외, 질문 언어 제한). 순서는 보장하지 않는다 — 읽을 범위를 넓힐 때 쓴다 (app/reader.py)"""
+    version = os.getenv("INDEX_VERSION")
+    if not version:
+        raise RuntimeError("INDEX_VERSION이 설정되지 않았습니다")
+    if not doc_ids:
+        return {}
+    with engine.connect() as conn:
+        rows = conn.execute(DOC_CHUNKS_SQL, {"version": version, "ids": list(doc_ids), "langs": chunk_languages(question)}).all()
+    out: dict[str, list[dict]] = {}
+    for doc_id, chunk in rows:
+        out.setdefault(doc_id, []).append(chunk)
+    return out

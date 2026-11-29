@@ -55,7 +55,17 @@ def install(index: str):
                 break
         return out
 
+    def doc_chunks(doc_ids, question=""):
+        """search.doc_chunks와 같은 일을 로컬 색인으로: 그 문서들의 부모 청크, 질문 언어 제한"""
+        want, allowed = set(doc_ids), set(search.chunk_languages(question))
+        out = {}
+        for c, lang in zip(chunks, langs):
+            if c["doc_id"] in want and not c.get("parent_chunk_id") and lang in allowed:
+                out.setdefault(c["doc_id"], []).append(c)
+        return out
+
     search.search = local
+    search.doc_chunks = doc_chunks
     os.environ["INDEX_VERSION"] = index
 
 
