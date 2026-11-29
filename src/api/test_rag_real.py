@@ -473,4 +473,56 @@ assert not search.skip_definitions("What port facilities are there in Gwangyang?
 assert not search.skip_definitions("")
 del os.environ["RAG_DEF_SCOPE"]
 
+# 18~22. 인용 구절 대조 (RAG_QUOTE, 기본 off): 확인된 구절이 있는 근거 번호의 줄만 남기고 번호를 다시 매긴다
+META = '@@META {"type": "answer", "options": [], "actions": [], "forms": %s, "quotes": %s}'
+# 각 근거 글에 있는 구절. Q2: 서식 청크의 "표 밖 안내:" 줄은 LLM에 가는 글(evidence_text)에서 빠지므로 남는 줄에서 고른다
+Q1, Q2 = "Port-MIS로 신고", "【별지 제3호 서식】"
+assert Q2 in prompt.evidence_text(form, prompt.CHUNK_CHARS)
+
+# 18. 구절 대조: 확인된 번호만 남고, 출처도 그것만
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n\n1. 신고서 작성[2]\n", META % ("[]", json.dumps({"1": Q1}, ensure_ascii=False))])
+assert text_of(ev) == "Port-MIS로 신고합니다[1].", text_of(ev)
+assert [s["chunk_id"] for s in ev[-2][1]] == ["h1"] and ev[-1][1]["answer_type"] == "answer"
+assert len([1 for e, _ in ev if e == "token"]) == 1  # 모았다가 한 번에
+
+# 19. 번호 다시 매기기: [2]만 남으면 [1]이 되고 서식 버튼도 1을 가리킨다
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("선박제원 신고서는?", ["신고서를 작성합니다[2].\n", META % ("[2]", json.dumps({"2": Q2}, ensure_ascii=False))])
+assert text_of(ev).startswith("신고서를 작성합니다[1].") and "[2]" not in text_of(ev)  # 서식에 따라 Port-MIS 안내가 덧붙을 수 있다
+assert [s["chunk_id"] for s in ev[-2][1]] == ["f1"]
+assert [(a["type"], a.get("source_ref")) for a in ev[-1][1]["actions"] if a["type"] == "download"] == [("download", 1)]
+
+# 20. 확인된 구절이 없으면 확인 불가
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("선박제원 신고는?", ["지어낸 답입니다[1].\n", META % ("[]", '{"1": "근거에 없는 구절입니다"}')])
+assert ev[-1][1]["answer_type"] == "unknown" and ev[-2][1] == [] and text_of(ev) == rag_real.UNKNOWN_TEXT
+
+# 21. 정리 줄이 깨지면 그대로 통과
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n\n1. 신고서 작성[2]\n", '@@META {"type": "answ'])
+assert "[2]" in text_of(ev) and [s["chunk_id"] for s in ev[-2][1]] == ["h1", "f1"]
+
+# 22. 되묻기는 구절 없이 통과
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("신고", ["어느 신고를 말씀하시나요?\n", '@@META {"type": "clarify", "options": ["입항 신고", "출항 신고"], "actions": [], "forms": [], "quotes": {}}'])
+assert ev[-1][1]["answer_type"] == "clarify" and len(ev[-1][1]["options"]) == 2
+
+# 23. 문서 통째 읽기: 더한 근거가 [2]로 LLM에 가고 인용할 수 있다
+# 시험 조각에는 위치 값이 없어 문서 안 순서를 seq로 준다. 서식(f1)은 다른 문서로 둬서 넓힌 뒤 순서가 h1, h2, f1이 되게 한다
+doc_hits = [{"chunk": HITS[0]["chunk"] | {"seq": 1}, "score": 0.7}, {"chunk": HITS[1]["chunk"] | {"doc_id": "YGPA-Y"}, "score": 0.6}]
+extra = html_text | {"chunk_id": "h2", "text": "추가 안내 문단입니다.", "seq": 2}
+with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chunks", lambda docs, q="": {html_text["doc_id"]: [HITS[0]["chunk"], extra]}):
+    ev = run("선박제원 신고는?", ["추가 안내입니다[2].\n", '@@META {"type": "answer", "options": [], "actions": [], "forms": []}'], hits=doc_hits)
+assert "[2] 문서 · 신청자격 · 신청절차\n추가 안내 문단입니다." in calls["chat"][-1][-1]["content"]
+assert [s["chunk_id"] for s in ev[-2][1]] == ["h1", "h2", "f1"]
+with SessionLocal() as db:
+    assert "read_s" in db.scalars(select(ChatLog).order_by(ChatLog.id.desc())).first().timings
+# 문서를 읽다 DB 오류가 나도 고른 근거만으로 답한다
+def broken(docs, q=""):
+    raise RuntimeError("DB 끊김")
+with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chunks", broken):
+    ev = run("선박제원 신고는?", ["신고합니다[1].\n", '@@META {"type": "answer", "options": [], "actions": [], "forms": []}'])
+assert ev[-1][0] == "done" and [s["chunk_id"] for s in ev[-2][1]] == ["h1", "f1"]
+
 print("OK")

@@ -12,10 +12,10 @@ import time
 import httpx
 from pydantic import ValidationError
 
-from app import contacts, gate, gpu, lang, rerank, search
+from app import contacts, gate, gpu, lang, quotes, reader, rerank, search
 from app.actions import ACTIONS, PORT_MIS
-from app.prompt import (NO_EVIDENCE, NO_EVIDENCE_MAX, SHORT_QUESTION, UNKNOWN_PHRASE, CitationFilter, ContactFilter, EvidenceWordFilter, Meta, MetaFilter, RuleLineFilter,
-                        build_messages, parse_meta, violations)
+from app.prompt import (CHUNK_CHARS, NO_EVIDENCE, NO_EVIDENCE_MAX, SHORT_QUESTION, UNKNOWN_PHRASE, CitationFilter, ContactFilter, EvidenceWordFilter, Meta, MetaFilter,
+                        RuleLineFilter, build_messages, evidence_text, parse_meta, quote_enabled, violations)
 from app.rag import Answer
 from app.schemas import Action, Option
 from app.sources import chunk_to_source, form_download
@@ -197,17 +197,32 @@ def answer(messages, hint: str | None = None) -> Answer:
             hits = await rerank.rerank(query, pools[query], k)
             add_time("rerank_s", start)
 
-        result.sources = [chunk_to_source(h["chunk"]) for h in hits]
+        # 읽을 범위 (RAG_READ=doc): 같은 문서의 이웃 조각을 더한다. 아래부터는 LLM이 읽는 근거(reads)로 번호·출처·버튼을 정한다
+        reads = hits
+        if reader.enabled():
+            start = time.perf_counter()
+            try:
+                reads = await reader.read(hits, query)
+            except Exception as e:  # 더 읽기는 덤이다. DB 오류가 나도 고른 근거만으로 답한다
+                logger.warning("읽을 범위 넓히기 실패: %s: %s", type(e).__name__, e)
+            finally:
+                add_time("read_s", start)
+        limit = int(os.getenv("RAG_CHUNK_CHARS", CHUNK_CHARS))  # LLM이 본 근거 글 길이 (prompt.evidence와 같은 값)
+        result.trace["read_chunks"] = [h["chunk"]["chunk_id"] for h in reads]
+        result.trace["read_chars"] = sum(len(evidence_text(h["chunk"], limit)) for h in reads)
+        quote = quote_enabled()  # 구절 대조를 켜면 답을 모았다가 대조한 뒤 한 번에 내보낸다
+
+        result.sources = [chunk_to_source(h["chunk"]) for h in reads]
         # 화면으로 나가기 전 거르기: 정리 줄(@@META) → 구분선 → 없는 근거 번호 → "[근거]" 이름표 → 근거에 없는 연락처
-        meta, rules, cites, words, parts = MetaFilter(), RuleLineFilter(), CitationFilter(len(hits)), EvidenceWordFilter(), []
-        guard = ContactFilter("\n".join(h["chunk"]["text"] for h in hits))
+        meta, rules, cites, words, parts = MetaFilter(), RuleLineFilter(), CitationFilter(len(reads)), EvidenceWordFilter(), []
+        guard = ContactFilter("\n".join(h["chunk"]["text"] for h in reads))
         temperature = float(os.getenv("RAG_TEMPERATURE", TEMPERATURE))
-        stream = gpu.chat_stream(build_messages(messages, hits, follow_up, language), MAX_TOKENS, temperature)
+        stream = gpu.chat_stream(build_messages(messages, reads, follow_up, language, quote=quote), MAX_TOKENS, temperature)
         if gate.enabled():  # 점수는 넘었지만 근거가 주제를 다루지 않는지 판정. 판정이 나올 때까지 생성 조각은 모아 둔다
             async def judge() -> bool:
                 start = time.perf_counter()
                 try:
-                    return await gate.answerable(messages, hits, follow_up)
+                    return await gate.answerable(messages, reads, follow_up)
                 finally:
                     add_time("gate_s", start)
             stream = gate.hold(stream, judge)
@@ -217,7 +232,8 @@ def answer(messages, hint: str | None = None) -> Answer:
                 piece = piece.replace("。", ".")  # Qwen이 가끔 쓰는 중국식 마침표
                 if out := guard.feed(words.feed(cites.feed(rules.feed(meta.feed(piece))))):
                     parts.append(out)
-                    yield out
+                    if not quote:
+                        yield out
         except gate.Blocked:
             add_time("llm_s", llm_start)
             result.sources = []
@@ -229,7 +245,8 @@ def answer(messages, hint: str | None = None) -> Answer:
         rest = cites.feed(rules.feed(meta.flush()) + rules.flush()) + cites.flush()
         if out := guard.feed(words.feed(rest) + words.flush()) + guard.flush():
             parts.append(out)
-            yield out
+            if not quote:
+                yield out
         if guard.masked:
             logger.warning("근거에 없는 연락처를 가림: %d개", len(guard.masked))
 
@@ -238,23 +255,46 @@ def answer(messages, hint: str | None = None) -> Answer:
         no_evidence = len(text) <= NO_EVIDENCE_MAX and NO_EVIDENCE.search(text)
         if (UNKNOWN_PHRASE in text or no_evidence) and parsed.kind == "answer":  # 정리 줄을 잘못 적은 확인 불가 답변
             parsed = Meta("unknown")
+        mapping: dict[int, int] = {}  # 구절 대조로 다시 매긴 번호 {옛 번호: 새 번호}. 비었으면 번호 그대로
+        if quote:
+            checked = quotes.check(text, parsed, reads, limit) if parsed.kind == "answer" else None  # 되묻기·확인 불가는 구절 없이 통과
+            if checked:
+                result.trace["quotes"] = {**checked.stats, "format_fail": checked.format_fail, "blocked": checked.empty}
+                if checked.format_fail:
+                    logger.warning("구절 대조 못 함: 정리 줄을 읽지 못해 답을 그대로 내보냄")
+            if checked and checked.empty:  # 정리 줄은 읽었는데 확인된 구절이 없다 → 판정이 막았을 때와 같게
+                result.sources = []
+                result.answer_type = "unknown"
+                result.actions = [contacts.MAIN]
+                yield lang.text("unknown", language)
+                return
+            if checked and not checked.format_fail:
+                # 버튼·안내 번호는 옛 번호 본문(filtered)과 reads로 정하고, 화면에 낼 때 mapping으로 새 번호로 바꾼다
+                text, mapping = checked.filtered, checked.mapping
+                result.sources = [chunk_to_source(reads[n - 1]["chunk"]) for n in mapping]  # 새 번호 순서
+                yield checked.text
+            elif text:
+                yield text
         result.answer_type = parsed.kind
         if parsed.kind == "unknown":
             result.sources = []  # 답하지 못했으면 관련 없는 근거를 보여주지 않는다
         result.options = [Option(label=o) for o in parsed.options]
-        result.actions = build_actions(parsed, hits, text)
+        result.actions = build_actions(parsed, reads, text)
+        if mapping:
+            result.actions = [a.model_copy(update={"source_ref": mapping[a.source_ref]}) if a.source_ref in mapping else a
+                              for a in result.actions]
         if parsed.kind == "answer" and missing_date(query, text):
             note = lang.text("date_note", language)
             yield note  # 묻는 날짜는 없이 다른 내용(예: 절차)만 답한 경우. 지시문으로 고치면 다른 답이 흔들려 코드로 처리
             parts.append(note)
             result.actions = [*result.actions, contacts.MAIN]
-        if parsed.kind == "answer" and "Port-MIS" not in text and (n := online_port_mis_ref(hits, text)):
+        if parsed.kind == "answer" and "Port-MIS" not in text and (n := online_port_mis_ref(reads, text)):
             # 인용한 서식에 온라인 신청 안내가 있는데 본문이 빠뜨린 경우 (w01: 재정렬로 서식이 [1]이 되면 자주 빠뜨림)
-            note = lang.text("port_mis_note", language).format(n=n)
+            note = lang.text("port_mis_note", language).format(n=mapping.get(n, n))
             yield note
             parts.append(note)
-        if found := violations(text, len(hits)):
-            logger.warning("답변 규칙 위반 %s (1위 %s)", found, hits[0]["chunk"]["chunk_id"])
+        if found := violations(text, len(reads)):
+            logger.warning("답변 규칙 위반 %s (1위 %s)", found, hits[0]["chunk"]["chunk_id"])  # 1위는 검색·재정렬 1위
 
     async def localized():
         async for piece in tokens():

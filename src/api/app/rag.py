@@ -80,6 +80,8 @@ class Answer:
     error: str | None = None  # 답은 보냈지만 로그에 남길 문제 (예: gpu_unavailable)
     # 단계별 걸린 시간(초). 동작에는 쓰지 않고 로그·측정에만 남긴다 (실제 모드만, app/rag_real.py)
     timings: dict[str, float] = field(default_factory=dict)
+    # 실험 기록 (읽은 근거·구절 대조 결과). timings처럼 측정에만 쓰고 화면으로 보내지 않는다 (실제 모드만, app/rag_real.py)
+    trace: dict = field(default_factory=dict)
 
 
 def answer(messages: list[Message], language: str | None = None) -> Answer:
