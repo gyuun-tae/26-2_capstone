@@ -340,6 +340,40 @@ assert "h2" in [s["chunk_id"] for s in ev[-2][1]]
 
 ---
 
+## Task 1~6 구현 결과 (2026-11-29)
+
+Task 1~6은 가지 `exp/read-quote`에 구현했다. 단계마다 검토를 거쳤고, 끝에 가지 전체 검토와 한 차례 수정을 했다. GPU 없이 도는 테스트는 모두 통과한다. Task 7·8은 아직 하지 않았다.
+
+**테스트 실행**
+- `src/api`에서: `PYTHONIOENCODING=utf-8 uv run python <파일>` — `test_rag_real.py`, `test_quotes.py`, `test_reader.py`, `test_eval_summary.py`, `test_api.py`, `test_rerank.py`, `test_sources.py`
+- `cd src/api && PYTHONIOENCODING=utf-8 uv run --with openpyxl python ../../evaluation/test_judge.py`
+- 저장소 루트에서: `uv run --no-project --with openpyxl python evaluation/test_score_faq.py`
+
+**계획과 달라진 점**
+- 구절 대조는 줄뿐 아니라 **문장** 단위로도 뺀다(`quotes.DROP_SENTENCES = True`). 한 줄에 두 문장이 있고 한쪽 구절만 확인되면, 확인 안 된 번호만 달린 문장을 뺀다. 기록 칸 `dropped_sentences`, `stripped_citations`가 늘었다. 끄려면 상수를 `False`로.
+- 목록 번호 다시 매기기는 진짜 목록(1부터 차례로 이어지는 번호)에만 한다. 줄 머리의 날짜(`2026. 3. 1.부터`)는 건드리지 않는다.
+- `trace`에 `read_added`(읽기에서 더한 조각 수), `read_error`(읽기가 실패했을 때 오류 이름)가 있다. 읽기가 실패하면 기준 구성과 같은 근거로 답하므로, **`read`·`readquote` 측정에서 `read_error`가 하나라도 있으면 그 실행은 쓰지 않는다.**
+- `reader.order_key`는 법령 별표·서식 키(`annex-…`, `form-…`)와 표 행 순서를 다룬다. 실제 색인의 모든 문서로 확인하는 테스트가 있다.
+- `eval_dev.py`의 숫자·연락처·인용 번호 점검은 모델이 실제로 읽은 근거(`reads`) 기준이다. 요약 함수는 `src/api/eval_summary.py`로 옮겼다(`eval_dev`를 불러오면 `.env`가 필요해서).
+- `faq_answers.py`: 결과 파일 첫 줄에 `RAG_READ_CHARS`·`RAG_CHUNK_CHARS`·`RAG_K`도 적는다. 이어서 실행할 때 색인·설정이 첫 줄과 다르면 멈춘다. 끝에 `error`가 있는 줄을 알려 준다.
+- 판정 도구는 조용히 넘어가지 않고 멈춘다: `error`가 있는 답변 줄, 구성마다 다른 문항 집합, 겹치는 파일 이름·id, 잘못된 판정 값, 판정과 답변이 안 맞는 경우(`[n]`이 없는데 인용 판정이 있음 등).
+- 판정 지침에 정한 것: 답변형인데 `[n]`이 없는 답은 인용 판정 `none`(분모 제외), 환각은 그대로 판정. 인용 판정은 주장에 붙은 `[n]` 근거 기준, 환각 판정은 묶음의 근거 전체 기준. 알려진 한계(구성마다 근거 개수가 다름)도 지침에 적었다.
+- 테스트 19·23의 자료는 계획과 다르다(계획의 fixture 가정이 틀렸다: 앞 20자는 설명 줄이라 모델에 가지 않고, 두 fixture의 문서 ID가 같았다).
+
+**아직 확인 못 한 것 (Task 7에서 먼저 볼 것)**
+- `search.doc_chunks`의 Postgres SQL은 DB 없이 실행해 보지 못했다. `RAG_READ=doc` 첫 실행에서 `trace.read_error`가 없는지, `read_added`가 0보다 큰 문항이 있는지 본다.
+- `faq_answers.py`·`eval_dev.py`의 실제 실행(서버·DB 필요).
+- `format_fail`이 많으면 `MAX_TOKENS = 1024`부터 본다(구절이 답과 출력 한도를 나눠 쓴다).
+- 구절 예시(`prompt.QUOTE_EXAMPLE`)의 구절은 예시 답 줄에서 가져온 것이다. 지시문을 다듬을 때 함께 본다.
+
+**측정 전에 확인할 것 (Task 8)**
+- 네 구성 파일의 문항이 같은 75개인지, `error` 줄이 없는지, 문항별 `searched_chunks`가 네 파일에서 같은지, 첫 줄의 색인·커밋이 같은지, `read_error`가 0인지.
+- 실행 로그에 `재정렬 실패`, `답변 전 판정 실패`, `읽을 범위 넓히기 실패`가 없는지.
+- 판정자에게는 `packets.jsonl`과 `judge_guide.md` 사본만 넘긴다(`judge_pack.py --key`로 대응표를 다른 폴더에).
+- 결과 표 옆에 적을 것: 묶음의 근거는 화면에 보인 출처라 구성마다 개수가 다르고, 구절 구성은 더 적은 근거로 판정받는다.
+
+---
+
 ### Task 7: 개발 묶음으로 맞추기와 동결 (GPU 필요)
 
 **준비:** GPU 서버를 켜고 `.env`의 `GPU_URL`을 새 터널 주소로 바꾼다(`infra/gpu_server/README.md`). 이 단계는 동욱이 한다.
