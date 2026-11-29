@@ -525,4 +525,70 @@ with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chun
     ev = run("선박제원 신고는?", ["신고합니다[1].\n", '@@META {"type": "answer", "options": [], "actions": [], "forms": []}'])
 assert ev[-1][0] == "done" and [s["chunk_id"] for s in ev[-2][1]] == ["h1", "f1"]
 
+
+def direct(question, llm_pieces, hits=HITS):
+    """/chat 대신 rag_real.answer를 직접 불러 (본문, Answer)를 돌려준다. trace는 화면·로그에 나가지 않아 이렇게 본다"""
+    async def fake_embed(text):
+        return [0.1] * 1024
+
+    async def fake_chat(messages, max_tokens, temperature, model=gpu.LLM_MODEL):
+        if model != gpu.LLM_MODEL:
+            yield "있음"
+            return
+        calls["chat"].append(messages)
+        for p in llm_pieces:
+            yield p
+
+    async def go():
+        result = rag_real.answer([Message(role="user", content=question)])
+        return "".join([p async for p in result.tokens]), result
+
+    with patch.object(gpu, "embed", fake_embed), patch.object(gpu, "chat_stream", fake_chat), \
+            patch.object(search, "search", lambda v, k, q="", max_law=None: hits):
+        return asyncio.run(go())
+
+
+PLAIN = ["신고합니다[1].\n", '@@META {"type": "answer", "options": [], "actions": [], "forms": []}']
+# 24. 읽기 기록: 더한 조각 수(read_added)는 늘 남고, 넓히기가 실패하면 그 오류 이름(read_error)도 남는다
+_, r = direct("선박제원 신고는?", PLAIN)
+assert r.trace["read_added"] == 0 and "read_error" not in r.trace, r.trace  # 끄면 0
+with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chunks", lambda docs, q="": {html_text["doc_id"]: [HITS[0]["chunk"], extra]}):
+    _, r = direct("선박제원 신고는?", PLAIN, hits=doc_hits)
+assert r.trace["read_added"] == 1 and r.trace["read_chunks"] == ["h1", "h2", "f1"] and "read_error" not in r.trace, r.trace
+with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chunks", broken):
+    _, r = direct("선박제원 신고는?", PLAIN)
+assert r.trace["read_error"] == "RuntimeError" and r.trace["read_added"] == 0, r.trace
+
+# 25. 구절 기록은 정리 줄이 깨져도 같은 칸을 갖는다 (없는 값은 0)
+QUOTE_KEYS = {"kept", "dropped_unverified", "dropped_uncited", "dropped_sentences", "stripped_citations", "total", "verified",
+              "format_fail", "blocked"}
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    _, broken_meta = direct("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n", '@@META {"type": "answ'])
+    _, good = direct("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n", META % ("[]", json.dumps({"1": Q1}, ensure_ascii=False))])
+assert set(broken_meta.trace["quotes"]) == QUOTE_KEYS and broken_meta.trace["quotes"]["format_fail"], broken_meta.trace
+assert all(broken_meta.trace["quotes"][k] == 0 for k in QUOTE_KEYS - {"format_fail", "blocked"}), broken_meta.trace
+assert set(good.trace["quotes"]) == QUOTE_KEYS and good.trace["quotes"]["verified"] == 1, good.trace
+
+# 26. 읽기 + 구절을 함께: 더한 조각(h2)을 인용하고 구절도 그 조각에서 확인되면, 출처·번호가 그 조각을 가리킨다
+with patch.dict(os.environ, {"RAG_READ": "doc", "RAG_QUOTE": "on"}), \
+        patch.object(search, "doc_chunks", lambda docs, q="": {html_text["doc_id"]: [HITS[0]["chunk"], extra]}):
+    ev = run("선박제원 신고는?", ["추가 안내입니다[2].\n", META % ("[]", json.dumps({"2": "추가 안내 문단입니다"}, ensure_ascii=False))], hits=doc_hits)
+    text, r = direct("선박제원 신고는?", ["추가 안내입니다[2].\n", META % ("[]", json.dumps({"2": "추가 안내 문단입니다"}, ensure_ascii=False))], hits=doc_hits)
+assert text_of(ev) == "추가 안내입니다[1]." and [s["chunk_id"] for s in ev[-2][1]] == ["h2"], (text_of(ev), ev[-2][1])
+assert r.trace["read_added"] == 1 and r.trace["quotes"]["verified"] == 1 and not r.trace["quotes"]["blocked"], r.trace
+
+# 27. 판정 통과 + 구절: 판정이 있음이면 구절 대조를 거친 답이 한 번에 나간다
+with patch.dict(os.environ, {"RAG_GATE": "on", "RAG_QUOTE": "on"}), patch.object(gate, "answerable", judge(True, 0.01)):
+    ev = run("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n\n1. 신고서 작성[2]\n", META % ("[]", json.dumps({"1": Q1}, ensure_ascii=False))])
+assert text_of(ev) == "Port-MIS로 신고합니다[1]." and [s["chunk_id"] for s in ev[-2][1]] == ["h1"], text_of(ev)
+assert len([1 for e, _ in ev if e == "token"]) == 1 and ev[-1][1]["answer_type"] == "answer"
+
+# 28. Port-MIS 안내의 근거 번호도 다시 매긴 번호로: 서식이 [2]였다가 [1]이 되면 안내도 [1]
+pm_form = form | {"chunk_id": "pm1", "text": "[별지 제1호서식] 내항선 출입 신고서\n온라인 신청: 항만운영정보시스템(Port-MIS)에서도 신청할 수 있습니다."}
+pm_hits = [{"chunk": html_text | {"chunk_id": "h0"}, "score": 0.7}, {"chunk": pm_form, "score": 0.6}]
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("출입 신고서 어디서 받아요?", ["신고서를 작성합니다[2].\n", META % ("[]", json.dumps({"2": "내항선 출입 신고서"}, ensure_ascii=False))], hits=pm_hits)
+assert text_of(ev) == "신고서를 작성합니다[1]." + rag_real.PORT_MIS_NOTE.format(n=1), text_of(ev)
+assert [s["chunk_id"] for s in ev[-2][1]] == ["pm1"]
+
 print("OK")

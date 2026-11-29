@@ -199,15 +199,18 @@ def answer(messages, hint: str | None = None) -> Answer:
 
         # 읽을 범위 (RAG_READ=doc): 같은 문서의 이웃 조각을 더한다. 아래부터는 LLM이 읽는 근거(reads)로 번호·출처·버튼을 정한다
         reads = hits
+        limit = int(os.getenv("RAG_CHUNK_CHARS", CHUNK_CHARS))  # LLM이 본 근거 글 길이 (prompt.evidence와 같은 값)
+        result.trace["read_added"] = 0  # 읽기가 더한 조각 수 (끄거나 실패하면 0)
         if reader.enabled():
             start = time.perf_counter()
             try:
-                reads = await reader.read(hits, query)
-            except Exception as e:  # 더 읽기는 덤이다. DB 오류가 나도 고른 근거만으로 답한다
-                logger.warning("읽을 범위 넓히기 실패: %s: %s", type(e).__name__, e)
+                reads = await reader.read(hits, query, limit)
+                result.trace["read_added"] = sum(1 for h in reads if h.get("added"))
+            except Exception as e:  # 더 읽기는 덤이다. DB 오류가 나도 고른 근거만으로 답한다 (측정에서 가려내게 기록은 남긴다)
+                logger.exception("읽을 범위 넓히기 실패: %s", type(e).__name__)
+                result.trace["read_error"] = type(e).__name__
             finally:
                 add_time("read_s", start)
-        limit = int(os.getenv("RAG_CHUNK_CHARS", CHUNK_CHARS))  # LLM이 본 근거 글 길이 (prompt.evidence와 같은 값)
         result.trace["read_chunks"] = [h["chunk"]["chunk_id"] for h in reads]
         result.trace["read_chars"] = sum(len(evidence_text(h["chunk"], limit)) for h in reads)
         quote = quote_enabled()  # 구절 대조를 켜면 답을 모았다가 대조한 뒤 한 번에 내보낸다
