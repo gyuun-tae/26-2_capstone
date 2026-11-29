@@ -52,6 +52,17 @@ SYSTEM = """당신은 여수광양항만공사(YGPA)의 민원·항만 이용 �
 REMINDER = ("(대상이 여럿이면 되묻기 · 근거 번호는 문장·항목 맨 끝에 · 하위 목록·구분선 없이 · "
             "절차 목록 항목에는 근거에 있는 기한·담당을 함께 · "
             "작성할 서식을 안내했으면 그 번호를 forms에 · 마지막 줄에 @@META)")
+# 인용 구절 대조 (RAG_QUOTE). 켜면 정리 줄에 근거 번호별 원문 구절을 적게 하고, 코드가 그 구절을 근거 글과 맞춰 본다 (app/quotes.py)
+QUOTE_RULE = """
+구절 적기 (정리 줄의 quotes)
+- 본문에 쓴 근거 번호마다, 그 근거에서 글자 그대로 옮긴 구절을 하나 적습니다. 예: "quotes": {"2": "신분증을 가지고 안내데스크에서 발급"}
+- 구절은 그 문장의 내용을 뒷받침하는 부분으로 10~60자. 고쳐 쓰거나 요약하지 않습니다. 가운데를 줄일 때만 …를 씁니다.
+- 되묻거나 답할 수 없을 때는 "quotes": {}
+"""
+QUOTE_REMINDER = " · 쓴 근거 번호마다 quotes에 원문 구절"
+ANSWER_EXAMPLE = '@@META {"type": "answer", "options": [], "actions": [], "forms": []}'
+QUOTE_EXAMPLE = ('@@META {"type": "answer", "options": [], "actions": [], "forms": [], '
+                 '"quotes": {"2": "신분증을 가지고 안내데스크에서", "3": "회원증을 발급"}}')
 SHORT_QUESTION = 15  # 이보다 짧은 질문(예: 되묻기에 고른 선택지)은 앞 질문과 합쳐서 본다
 UNKNOWN_PHRASE = "답을 확정하기 어렵습니다"  # 지시문 5번 문구. 본문이 이 문구면 정리 줄과 상관없이 unknown
 # 지시문 5번 문구 대신 "[근거]에 … 포함되어 있지 않습니다"처럼 쓰는 경우 (u02). 짧은 답에서만 본다.
@@ -74,8 +85,15 @@ def effective_question(messages, follow_up: bool = False) -> str:
     return last
 
 
-def system_prompt() -> str:
-    return SYSTEM + "".join(f'  - "{key}": {desc}\n' for key, (_, desc, _) in ACTIONS.items())
+def quote_enabled() -> bool:
+    return os.getenv("RAG_QUOTE", "off").lower() in ("on", "1", "true")
+
+
+def system_prompt(quote: bool = False) -> str:
+    """quote=True일 때만 구절 적기 지시와 quotes가 든 예시를 붙인다 (끄면 글자까지 그대로)"""
+    system = SYSTEM.replace(ANSWER_EXAMPLE, QUOTE_EXAMPLE) if quote else SYSTEM
+    text = system + "".join(f'  - "{key}": {desc}\n' for key, (_, desc, _) in ACTIONS.items())
+    return text + QUOTE_RULE if quote else text
 
 
 FOREIGN_NOTE = ("(The question is not in Korean. Write the answer and the options in the same language as the question. "
@@ -119,6 +137,13 @@ def law_refs(hits: list[dict]) -> list[int]:
     return [i for i, h in enumerate(hits, 1) if search.is_capped_law(h["chunk"])]
 
 
+def evidence_text(chunk: dict, limit: int) -> str:
+    """LLM에 보내는 근거 글: 설명 줄을 빼고 글자 상한을 둔다 (구절 대조도 이 글에 대고 본다)"""
+    # 처리 과정에서 붙인 설명 줄(표 번호 YGPA-…-T001, 좌표 안내)은 빼고 보낸다: 답에 내부 번호가 새어 나오고 읽을 양만 는다
+    text = "\n".join(line for line in chunk["text"].splitlines() if not META_LINE.match(line.strip()))
+    return text if len(text) <= limit else text[:limit] + " …(이하 생략)"
+
+
 def evidence(hits: list[dict], limit: int | None = None) -> str:
     """번호 붙인 근거 글. limit: 청크당 글자 수 (기본 RAG_CHUNK_CHARS)"""
     limit = limit or int(os.getenv("RAG_CHUNK_CHARS", CHUNK_CHARS))  # 실험용 조정값
@@ -127,9 +152,7 @@ def evidence(hits: list[dict], limit: int | None = None) -> str:
         c = h["chunk"]
         when = f" (수정일 {c['updated_at']})" if c.get("updated_at") else ""
         when = f" (시행 {c['effective_at']})" if c.get("effective_at") else when  # 법령·고시
-        # 처리 과정에서 붙인 설명 줄(표 번호 YGPA-…-T001, 좌표 안내)은 빼고 보낸다: 답에 내부 번호가 새어 나오고 읽을 양만 는다
-        text = "\n".join(line for line in c["text"].splitlines() if not META_LINE.match(line.strip()))
-        text = text if len(text) <= limit else text[:limit] + " …(이하 생략)"
+        text = evidence_text(c, limit)
         expired = expired_until(text)
         today = datetime.now(KST).date().isoformat()
         flag = f" · 기한 지난 조항 있음({', '.join(expired)} — 오늘 {today} 기준 이미 지남)" if expired else ""
@@ -156,7 +179,8 @@ def notices(hits: list[dict]) -> list[tuple[int, str]]:
 RELATIVE_TIME = re.compile(r"작년|지난해|올해|금년|이번 ?달|지난 ?달|전월|내년|최근|요즘")
 
 
-def build_messages(messages, hits: list[dict], follow_up: bool = False, language: str | None = None) -> list[dict]:
+def build_messages(messages, hits: list[dict], follow_up: bool = False, language: str | None = None,
+                   quote: bool = False) -> list[dict]:
     """지시문 + 최근 대화 + (근거 + 이번 질문). 근거는 이번 질문에만 붙인다"""
     history = [{"role": m.role, "content": m.content} for m in messages[:-1]][-HISTORY:]
     alert = "".join(f"\n(주의: 근거 [{i}]에 이용 제한 공지가 있습니다 — \"{line}\" 질문과 관련 있으면 첫 문장에서 알리세요)"
@@ -176,8 +200,9 @@ def build_messages(messages, hits: list[dict], follow_up: bool = False, language
         last_month = (today.replace(day=1) - timedelta(days=1))
         alert += (f"\n(오늘은 {today.isoformat()}입니다. 질문의 '작년·지난해'는 {today.year - 1}년, '올해·금년'은 {today.year}년, "
                   f"'지난달'은 {last_month.year}년 {last_month.month}월입니다. 근거 표에서 그 연도·월의 값을 쓰세요)")
-    question = f"[근거]\n{evidence(hits)}\n\n[질문]\n{asked}\n{alert}\n{REMINDER}{language}"
-    return [{"role": "system", "content": system_prompt()}, *history, {"role": "user", "content": question}]
+    reminder = REMINDER[:-1] + QUOTE_REMINDER + ")" if quote else REMINDER
+    question = f"[근거]\n{evidence(hits)}\n\n[질문]\n{asked}\n{alert}\n{reminder}{language}"
+    return [{"role": "system", "content": system_prompt(quote)}, *history, {"role": "user", "content": question}]
 
 
 # 정리 줄 시작 표식. LLM이 가끔 "@@META" 앞에 "forms: [1]"처럼 항목을 본문 줄로 따로 적어 그것도 표식으로 본다
@@ -216,6 +241,8 @@ class Meta(NamedTuple):
     options: list[str] = []  # clarify 선택지
     keys: list[str] = []  # 고정 링크 이름
     forms: list[int] = []  # 내려받을 서식의 근거 번호 (서식 청크인지는 조립 쪽에서 확인)
+    quotes: dict[int, list[str]] = {}  # 근거 번호별 원문 구절 (RAG_QUOTE)
+    parsed: bool = False  # 정리 줄 JSON을 읽어 냈으면 True
 
 
 def merge_pairs(pairs: list[tuple]) -> dict:
@@ -226,6 +253,20 @@ def merge_pairs(pairs: list[tuple]) -> dict:
             out[key] = value
         elif isinstance(out[key], list) and isinstance(value, list):
             out[key] = out[key] + value
+    return out
+
+
+def parse_quotes(raw) -> dict[int, list[str]]:
+    """정리 줄의 quotes. 값이 글이든 목록이든, 키가 글이든 수든 받고 글이 아닌 값은 버린다"""
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for key, value in raw.items():
+        is_num = (isinstance(key, int) and not isinstance(key, bool)) or (isinstance(key, str) and key.strip().isdigit())
+        items = [value] if isinstance(value, str) else value if isinstance(value, list) else []
+        items = [q.strip() for q in items if isinstance(q, str) and q.strip()]
+        if is_num and items:
+            out[int(key)] = items
     return out
 
 
@@ -246,7 +287,7 @@ def parse_meta(meta: str) -> Meta:
     forms = list(dict.fromkeys(forms))
     if kind == "clarify" and not options:  # 선택지 없는 되묻기 = 유형을 잘못 적은 일반 답변
         kind = "answer"
-    return Meta(kind, options[:MAX_OPTIONS] if kind == "clarify" else [], keys, forms)
+    return Meta(kind, options[:MAX_OPTIONS] if kind == "clarify" else [], keys, forms, parse_quotes(data.get("quotes")), True)
 
 
 URL_OR_PHONE = re.compile(r"https?://|www\.|\b0\d{1,2}-\d{3,4}-\d{4}\b|[\w.+-]+@[\w-]+\.\w+")
