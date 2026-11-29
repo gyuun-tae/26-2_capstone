@@ -12,7 +12,7 @@ import time
 import httpx
 from pydantic import ValidationError
 
-from app import contacts, gate, gpu, lang, quotes, reader, rerank, search
+from app import contacts, gate, gpu, lang, picker, quotes, reader, rerank, search
 from app.actions import ACTIONS, PORT_MIS
 from app.prompt import (CHUNK_CHARS, NO_EVIDENCE, NO_EVIDENCE_MAX, SHORT_QUESTION, UNKNOWN_PHRASE, CitationFilter, ContactFilter, EvidenceWordFilter, Meta, MetaFilter,
                         RuleLineFilter, build_messages, evidence_text, parse_meta, quote_enabled, violations)
@@ -220,7 +220,12 @@ def answer(messages, hint: str | None = None) -> Answer:
         meta, rules, cites, words, parts = MetaFilter(), RuleLineFilter(), CitationFilter(len(reads)), EvidenceWordFilter(), []
         guard = ContactFilter("\n".join(h["chunk"]["text"] for h in reads))
         temperature = float(os.getenv("RAG_TEMPERATURE", TEMPERATURE))
-        stream = gpu.chat_stream(build_messages(messages, reads, follow_up, language, quote=quote), MAX_TOKENS, temperature)
+        shown = reads  # LLM에 보내는 근거. 줄 고르기(RAG_SELECT)를 켜면 고른 줄만 — 번호·출처·버튼은 그대로 reads로 정한다
+        if picker.enabled():
+            start = time.perf_counter()
+            shown, result.trace["select"] = await picker.pick(messages, reads, follow_up, limit)
+            add_time("select_s", start)
+        stream = gpu.chat_stream(build_messages(messages, shown, follow_up, language, quote=quote), MAX_TOKENS, temperature)
         if gate.enabled():  # 점수는 넘었지만 근거가 주제를 다루지 않는지 판정. 판정이 나올 때까지 생성 조각은 모아 둔다
             async def judge() -> bool:
                 start = time.perf_counter()
