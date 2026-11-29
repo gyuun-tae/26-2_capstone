@@ -53,6 +53,15 @@ assert (stats["dropped_sentences"], stats["stripped_citations"]) == (0, 1), stat
 assert quotes.filter_lines("문장 [2]. 둘째[1]", {1})[0] == "둘째[1]"
 assert quotes.filter_lines("가[1]와 나 [2]", {1})[0] == "가[1]와 나"  # 문장 끝이 아닌 번호 뒤에서는 나누지 않는다, 빈칸 없이 지움
 assert quotes.filter_lines("문장 [1][2].", {1})[0] == "문장 [1]."
+# 문장 가운데 달린 번호(뒤에 마침표가 없다)에서는 나누지 않는다: 문장이 중간에 잘려 나가면 안 된다
+out, stats = quotes.filter_lines("신분증[1] 및 신청서[2]를 제출합니다.", {1})
+assert out == "신분증[1] 및 신청서를 제출합니다.", out
+assert (stats["dropped_sentences"], stats["stripped_citations"]) == (0, 1), stats
+assert quotes.filter_lines("Port-MIS[1] 또는 방문[2]으로 신청합니다.", {1})[0] == "Port-MIS[1] 또는 방문으로 신청합니다."
+assert quotes.filter_lines("신청합니다.[1] 감면됩니다.[2]", {1})[0] == "신청합니다.[1]"  # 마침표가 번호 앞에 와도 문장 끝이다
+# 목록 항목이 소수("3.5톤")로 시작해도 목록이다 (날짜가 아니다)
+assert quotes.filter_lines("1. 가[1]\n2. 3.5톤 이하[2]\n3. 다[1]", {1})[0] == "1. 가[1]\n2. 다[1]"
+assert quotes.filter_lines("1. 가[2]\n2. 3.5톤 이하[1]", {1})[0] == "1. 3.5톤 이하[1]"
 with patch.object(quotes, "DROP_SENTENCES", False):  # 끄면 예전처럼 줄 단위만 (번호만 지운다)
     out, stats = quotes.filter_lines("사용료는 1,000원입니다[1]. 감면은 50%까지 됩니다[2].", {1})
     assert out == "사용료는 1,000원입니다[1]. 감면은 50%까지 됩니다.", out

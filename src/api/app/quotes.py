@@ -30,9 +30,10 @@ _ITEM_START = re.compile(r"(?:^|\s)(?=(?:\d{1,2}|[가-하])\.\s|[①-⑳])")
 CITE = re.compile(r"\[(\d+)\]")
 SPACED_CITE = re.compile(r"\s*\[(\d+)\]")  # 지울 때 앞 빈칸도 함께 ("문장 [2]." → "문장.")
 LIST_ITEM = re.compile(r"^(\s*)(\d+)\.(\s)")  # "1. 단계" 꼴 목록 머리
-DATE_LIKE = re.compile(r"\d+\.")  # 머리 뒤가 숫자+점이면 날짜다 ("2026. 3. 1.부터", "12. 31.까지")
-# 문장 끝: 근거 번호 묶음 + 마침표(있으면) 뒤에 빈칸이나 줄 끝
-SENTENCE_END = re.compile(r"(?:\[\d+\])+[.!?。]?(?=\s|$)")
+DATE_LIKE = re.compile(r"\d+\.(?!\d)")  # 머리 뒤가 숫자+점이면 날짜다 ("2026. 3. 1.부터", "12. 31.까지"). 소수("3.5톤")는 아니다
+# 문장 끝: 근거 번호 묶음에 마침표가 붙어 있고(뒤든 앞이든) 그 뒤가 빈칸이나 줄 끝일 때, 또는 번호 묶음이 줄 끝일 때.
+# 마침표 없이 문장 가운데 달린 번호("신분증[1] 및 신청서[2]를")에서는 나누지 않는다: 나누면 문장이 중간에 잘린다
+SENTENCE_END = re.compile(r"(?:\[\d+\])+[.!?。](?=\s|$)|(?<=[.!?。])(?:\[\d+\])+(?=\s|$)|(?:\[\d+\])+$")
 STATS = ("kept", "dropped_unverified", "dropped_uncited", "dropped_sentences", "stripped_citations")  # filter_lines 기록 칸
 
 
