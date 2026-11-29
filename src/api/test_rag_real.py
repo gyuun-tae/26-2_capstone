@@ -19,7 +19,7 @@ from app.db import SessionLocal  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import ChatLog  # noqa: E402
 from app.schemas import Message  # noqa: E402
-from test_sources import form, html_text  # noqa: E402
+from test_sources import form, html_text, pdf_article  # noqa: E402
 
 c = TestClient(app)
 HITS = [{"chunk": html_text | {"chunk_id": "h1", "text": html_text["text"] + "\n- Port-MIS로 신고"}, "score": 0.7},
@@ -438,5 +438,39 @@ assert prompt.FOREIGN_NOTE in korean
 # 한국어 질문은 그대로
 ev = run("오늘 날씨 어때?", ["부르면 안 됨"], hits=[{"chunk": html_text, "score": 0.40}])
 assert text_of(ev) == rag_real.UNKNOWN_TEXT and ev[-1][1]["actions"][0]["label"] == "여수광양항만공사 대표전화"
+
+# 16. 법령 근거 표시 (RAG_LAW_NOTE, 기본 off): 법령·고시 조문 근거 머리에 '일반 기준' 표시를 붙이고 질문 옆에서 한 번 짚는다.
+#     법령 서식(내려받을 서식)과 YGPA 자료에는 붙이지 않는다
+law = dict(pdf_article, doc_id="LAW-001", chunk_id="l1", title="항만법", text='제2조(정의) 이 법에서 사용하는 용어의 뜻은 다음과 같다.')
+law_form = dict(form, doc_id="LAW-008", chunk_id="lf1")
+mixed = [{"chunk": law, "score": 0.7}, {"chunk": html_text, "score": 0.6}, {"chunk": law_form, "score": 0.5}]
+def user_part(hits):
+    return prompt.build_messages([Message(role="user", content="광양항에는 어떤 항만시설이 있나요?")], hits)[-1]["content"]
+assert prompt.LAW_FLAG not in user_part(mixed) and "법령·고시 근거" not in user_part(mixed)  # 기본은 끔
+os.environ["RAG_LAW_NOTE"] = "on"
+heads = [line for line in prompt.evidence(mixed).splitlines() if line.startswith(("[1]", "[2]", "[3]"))]
+assert [prompt.LAW_FLAG in h for h in heads] == [True, False, False], heads
+assert "(주의: 법령·고시 근거 [1] — " in user_part(mixed)
+assert "(주의: 법령·고시 근거 [1][2] — " in user_part([mixed[0], {"chunk": dict(law, chunk_id="l2"), "score": 0.6}])
+assert "법령·고시 근거" not in user_part([mixed[1], mixed[2]])  # 법령 조문이 없으면 짚지 않는다
+del os.environ["RAG_LAW_NOTE"]
+
+# 17. 정의 조문 범위 (RAG_DEF_SCOPE, 기본 off): 뜻을 묻지 않는 한국어 질문에는 법령 '제n조(정의)' 조문을 검색 후보에서 뺀다
+assert search.is_definition(law) and search.is_definition(dict(law, text="제2조(정의)\n① 이 법에서 …", parent_chunk_id="l1"))
+assert not search.is_definition(dict(law, text="제3조(항만의 구분) 항만은 …"))
+assert not search.is_definition(dict(pdf_article, text="제2조(정의) 이 규정에서 …"))  # YGPA 규정은 대상이 아님
+for q in ("도선사가 뭐예요?", "보안등급이란 무엇인가요?", "배출규제해역이 무슨 뜻이에요?", "위험물취급자는 누구를 말하나요?",
+          "검수사는 뭐 하는 사람이에요?", "항만시설의 정의가 궁금합니다"):
+    assert search.asks_definition(q), q
+for q in ("여수광양항에서 일하는 도선사는 몇 명인가요?", "지금 광양항 보안등급은 몇 단계예요?", "광양항에는 어떤 항만시설이 있나요?",
+          "항만구역 안에 공공시설은 뭐가 있어요?"):
+    assert not search.asks_definition(q), q
+assert not search.skip_definitions("광양항에는 어떤 항만시설이 있나요?")  # 기본은 끔
+os.environ["RAG_DEF_SCOPE"] = "on"
+assert search.skip_definitions("광양항에는 어떤 항만시설이 있나요?")
+assert not search.skip_definitions("도선사가 뭐예요?")
+assert not search.skip_definitions("What port facilities are there in Gwangyang?")  # 외국어 질문은 판단하지 않고 그대로
+assert not search.skip_definitions("")
+del os.environ["RAG_DEF_SCOPE"]
 
 print("OK")

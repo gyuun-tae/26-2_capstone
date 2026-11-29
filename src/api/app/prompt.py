@@ -9,7 +9,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from typing import NamedTuple
 
-from app import lang
+from app import lang, search
 from app.actions import ACTIONS
 from app.sources import META_LINE, locator_text
 
@@ -101,6 +101,24 @@ def expired_until(text: str, today: date | None = None) -> list[str]:
     return found
 
 
+# 법령·고시 조문 근거에 붙이는 표시 (RAG_LAW_NOTE). 법령의 일반 정의·기준을 이 항만에 실제로 있는 시설·장비·업체로
+# 단정하는 답을 줄이려는 것 — "기한 지난 조항 있음"·이용 제한 공지처럼 지시문 문장을 늘리지 않고 해당 근거에만 붙이고
+# 질문 옆에서 한 번 짚는다. 측정 전이라 기본 off (docs/handoff/37_law_note_def_scope.md)
+LAW_FLAG = " · 법령·고시(일반 정의·기준 — 여수광양항의 실제 현황 아님)"
+LAW_NOTE = ("\n(주의: 법령·고시 근거 {refs} — 법령의 정의·기준은 일반 규정이고, 여수광양항에 그 시설·장비·업체가 실제로 있다는 "
+            "증거가 아닙니다. 질문이 여수광양항의 현황(무엇이 있는지·몇 개인지·누구인지)을 묻는데 현황 자료가 근거에 없으면, "
+            "법령상 정의·기준이라고 밝혀서 답하고 여수광양항의 실제 현황은 확인되지 않는다고 덧붙이세요)")
+
+
+def law_note_enabled() -> bool:
+    return os.getenv("RAG_LAW_NOTE", "off").lower() in ("on", "1", "true")
+
+
+def law_refs(hits: list[dict]) -> list[int]:
+    """법령·고시 조문 근거의 번호. 법령 서식(내려받을 서식)은 세지 않는다 (search.kind와 같은 규칙)"""
+    return [i for i, h in enumerate(hits, 1) if search.is_capped_law(h["chunk"])]
+
+
 def evidence(hits: list[dict], limit: int | None = None) -> str:
     """번호 붙인 근거 글. limit: 청크당 글자 수 (기본 RAG_CHUNK_CHARS)"""
     limit = limit or int(os.getenv("RAG_CHUNK_CHARS", CHUNK_CHARS))  # 실험용 조정값
@@ -115,6 +133,8 @@ def evidence(hits: list[dict], limit: int | None = None) -> str:
         expired = expired_until(text)
         today = datetime.now(KST).date().isoformat()
         flag = f" · 기한 지난 조항 있음({', '.join(expired)} — 오늘 {today} 기준 이미 지남)" if expired else ""
+        if law_note_enabled() and search.is_capped_law(c):
+            flag = LAW_FLAG + flag
         blocks.append(f"[{i}] {c['title']} · {locator_text(c)}{when}{flag}\n{text.strip()}")
     return "\n\n".join(blocks)
 
@@ -141,6 +161,8 @@ def build_messages(messages, hits: list[dict], follow_up: bool = False, language
     history = [{"role": m.role, "content": m.content} for m in messages[:-1]][-HISTORY:]
     alert = "".join(f"\n(주의: 근거 [{i}]에 이용 제한 공지가 있습니다 — \"{line}\" 질문과 관련 있으면 첫 문장에서 알리세요)"
                     for i, line in notices(hits))
+    if law_note_enabled() and (refs := law_refs(hits)):
+        alert += LAW_NOTE.format(refs="".join(f"[{i}]" for i in refs))
     asked = effective_question(messages, follow_up)
     # 한글이 없는 질문(영어 등): 지시문 7번만으로는 한국어로 답하는 경우가 있어(t24) 질문 끝에 한 번 더 짚는다
     # language: rag_real이 정한 대화 언어 (화면에서 영어를 고르고 "TEU"만 친 경우도 영어). 없으면 질문으로 판단

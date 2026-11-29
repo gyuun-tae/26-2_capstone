@@ -50,7 +50,8 @@ FROM (
                               WHEN chunk->>'chunk_kind' = 'whole_form' THEN 'form' ELSE 'law' END AS kind,
                          CASE WHEN chunk->>'parent_chunk_id' IS NOT NULL THEN chunk->>'text' END AS part
                   FROM rag_chunks WHERE index_version = :version AND NOT (doc_id = ANY(:excluded))
-                    AND COALESCE(chunk->>'language', 'ko') = ANY(:langs)) d
+                    AND COALESCE(chunk->>'language', 'ko') = ANY(:langs)
+                    AND NOT (:skip_def AND doc_id LIKE 'LAW-%' AND chunk->>'text' ~ '^제[0-9]+조(의[0-9]+)?[(]정의[)]')) d
             ORDER BY unit, dist
         ) u
     ) p
@@ -104,6 +105,33 @@ def chunk_languages(question: str) -> list[str]:
     return ["ko", "zh", "ja"] if found == "zh" else ["ko", found] if found in ("en", "ja") else ["ko", "en", "ja", "zh"]
 
 
+# 법령 '제n조(정의)' 조문 (자식인 항 단위 청크도 같은 머리로 시작한다). SQL의 조건과 같은 규칙
+DEFINITION_ARTICLE = re.compile(r"제[0-9]+조(의[0-9]+)?[(]정의[)]")
+# 뜻을 묻는 말. "뭐가 있어요"·"몇 명"처럼 현황을 묻는 말은 넣지 않는다. 애매하면 뜻을 묻는 것으로 본다(= 지금까지처럼 정의 조문 포함)
+ASKS_DEFINITION = re.compile(
+    r"뜻|의미|정의|란\s|란\?|무엇(인가요|입니까|인지|이에요|예요|이죠|일까|이냐|을\s*말)|뭐\s*(예요|에요|야|임|죠|지|냐|니|인가요|인지|하는|를\s*말)"
+    r"|뭔(가요|지|데)|무슨\s*(뜻|말)|말하(나요|는|죠)|말합니까|가리키")
+
+
+def is_definition(chunk: dict) -> bool:
+    """법령·고시의 정의 조문인가 (YGPA 규정의 정의 조문은 대상이 아님)"""
+    return chunk["doc_id"].startswith("LAW-") and bool(DEFINITION_ARTICLE.match(chunk["text"]))
+
+
+def asks_definition(question: str) -> bool:
+    return bool(ASKS_DEFINITION.search(question))
+
+
+def skip_definitions(question: str) -> bool:
+    """정의 조문 범위 (RAG_DEF_SCOPE, 측정 전이라 기본 off — docs/handoff/37_law_note_def_scope.md):
+    뜻을 묻지 않는 한국어 질문이면 법령 정의 조문을 검색 후보에서 뺀다. 정의 조문은 용어가 많이 나와 현황을 묻는 질문
+    ("…에는 어떤 시설이 있나요")에도 겉모습이 비슷해 올라오고, LLM이 법령의 일반 정의를 이 항만의 현황처럼 답할 수 있다.
+    외국어 질문은 뜻을 묻는지 판단하지 않고 그대로 둔다"""
+    if os.getenv("RAG_DEF_SCOPE", "off").lower() not in ("on", "1", "true"):
+        return False
+    return bool(question.strip()) and lang.is_korean(question) and not asks_definition(question)
+
+
 def excluded_docs(question: str) -> list[str]:
     excluded = [doc for doc, words in SCOPED_DOCS.items() if not any(w in question for w in words)]
     if VESSEL_REPORT.search(question) and "출입증" not in question:
@@ -123,6 +151,6 @@ def search(query_vector: list[float], k: int = 5, question: str = "", max_law: i
             max_law = law_cap()
         rows = conn.execute(SQL, {"q": q, "version": version, "per_doc": MAX_PER_DOC, "max_law": max_law,
                                   "max_form": max_form, "k": k, "excluded": excluded_docs(question),
-                                  "langs": chunk_languages(question)}).all()
+                                  "langs": chunk_languages(question), "skip_def": skip_definitions(question)}).all()
     # part: 자식(항)이 걸렸을 때 그 항 글 — 재정렬은 부모 전체 대신 이것을 읽는다 (app/rerank.py)
     return [{"chunk": chunk, "score": float(score)} | ({"part": part} if part else {}) for chunk, score, part in rows]

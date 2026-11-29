@@ -31,10 +31,11 @@ def install(index: str):
         max_law = search.law_cap() if max_law is None else max_law
         excluded = set(search.excluded_docs(question))
         allowed = set(search.chunk_languages(question))
+        skip_def = search.skip_definitions(question)
         best = {}
         for i in np.argsort(dist):
             c = chunks[i]
-            if c["doc_id"] in excluded or langs[i] not in allowed:
+            if c["doc_id"] in excluded or langs[i] not in allowed or (skip_def and search.is_definition(c)):
                 continue
             u = units[i]
             if u not in best:
