@@ -1,0 +1,627 @@
+{
+ "dataset": "dev_questions_real_v1.jsonl",
+ "index_version": "bge-m3-dense-afcb8083efbe",
+ "run_at": "2026-11-29T17:24:16.270346+00:00",
+ "summary": {
+  "retrieval": "7/8",
+  "retrieval@1": "5/8",
+  "type": "10/10",
+  "buttons": "10/10",
+  "mention": "6/7",
+  "lead": "0/0",
+  "absent": "3/3",
+  "contact_btn": "0/0",
+  "contact": "2/2",
+  "type_by_group": {
+   "real": "10/10"
+  },
+  "uncited_lines_total": 3,
+  "violations_total": 0,
+  "unsupported_numbers_total": 0,
+  "first_token_s": {
+   "mean": 2.48,
+   "median": 2.08,
+   "max": 4.62
+  },
+  "format_fail": 0,
+  "blocked": 0,
+  "dropped_lines": 0,
+  "dropped_sentences": 0,
+  "stripped_citations": 0,
+  "moved_citations": 0,
+  "kept_openers": 0,
+  "read_error": 0,
+  "unknown": 2,
+  "total_s_mean": 5.37
+ },
+ "rows": [
+  {
+   "id": "r01",
+   "group": "real",
+   "question": "기상 악화로 입항이 지연되었을 때 지체료나 정박료가 면제되는 조건이 있나요?",
+   "answer_type": "answer",
+   "top1_score": 0.575,
+   "top_docs": [
+    "YGPA-F13AA90BFE3",
+    "LAW-010",
+    "LAW-010",
+    "LAW-027",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 4.62,
+   "total_s": 7.7,
+   "timings": {
+    "embed_s": 0.18,
+    "search_s": 1.85,
+    "rerank_s": 0.11,
+    "gate_s": 1.03,
+    "first_token_s": 4.62,
+    "llm_s": 5.57,
+    "total_s": 7.7
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "기상 악화로 인해 입항이 지연된 경우, 항만시설 사용료의 면제 조건이 있습니다.  \n\n1. 기상 악화로 인한 통제선박은 [별표 2] 항만시설사용료별 감면율 및 감면대상(제9조 관련)에 따라 **접안료 및 정박료 100% 면제**가 적용됩니다[2][3]  \n2. 감면 대상은 항만특성상 해당선박 운항사업자의 귀책사유 없이 정박한 선박 중 **지방해양수산청이 지정한 선박**입니다[2]  \n3. 면제 신청 시 **정박료 면제 신청서**([1] 참조)를 제출해야 합니다.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-F13AA90BFE3-2f2deafc3e1465613c1f2058",
+     "LAW-010-335a617e0a79ea5cd914c23e",
+     "LAW-010-892f4d5c57655d49f8fa9cbb",
+     "LAW-027-fbba57c1af80dbeec1edc971",
+     "YGPA-032-55c8a2fa972dba7684e85d6f"
+    ],
+    "read_chars": 8284
+   },
+   "source_chunks": [
+    "YGPA-F13AA90BFE3-2f2deafc3e1465613c1f2058",
+    "LAW-010-335a617e0a79ea5cd914c23e",
+    "LAW-010-892f4d5c57655d49f8fa9cbb",
+    "LAW-027-fbba57c1af80dbeec1edc971",
+    "YGPA-032-55c8a2fa972dba7684e85d6f"
+   ]
+  },
+  {
+   "id": "r02",
+   "group": "real",
+   "question": "여수광양항에 위험물 컨테이너를 반입할 때 사전 승인 절차가 어떻게 되나요?",
+   "answer_type": "answer",
+   "top1_score": 0.672,
+   "top_docs": [
+    "MOF-3990",
+    "YGPA-F3D94F75F06",
+    "MOF-3855",
+    "MOF-3989",
+    "MOF-3988"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.74,
+   "total_s": 7.04,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.1,
+    "gate_s": 1.21,
+    "first_token_s": 3.74,
+    "llm_s": 6.24,
+    "total_s": 7.04
+   },
+   "checks": {
+    "type": true,
+    "retrieval": false,
+    "retrieval@1": false,
+    "mention": false,
+    "buttons": true
+   },
+   "answer": "광양항에 위험물 컨테이너를 반입할 때는 사전에 여수지방해양수산청의 승인을 받아야 하며, 기상악화 등 특별한 사유로 항계 내 하역이 부적당하다고 판단될 경우 하역이 금지되거나 항계 밖의 지정된 장소에서 하역하도록 지정될 수 있습니다[3].\n\n1. 여수지방해양수산청에 위험물 하역 계획을 신고합니다[3].\n2. 기상악화 등의 사유로 항계 내 하역이 부적당하다고 판단되면, 항계 밖의 지정된 장소에서 하역하도록 지정됩니다[3].\n3. 항계 밖의 지정된 장소에서 하역하는 선박은 항계 내 선박으로 간주됩니다[3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "MOF-3990-54405a559ecf70fee3c320fb",
+     "YGPA-F3D94F75F06-278e471d6bf0ebecf639e82f",
+     "MOF-3855-1e738d1e3316790242c0fc6d",
+     "MOF-3989-163d0a4ed7a91bd551ceaf5f",
+     "MOF-3988-366feb528378ce1d8a8caeca"
+    ],
+    "read_chars": 9671
+   },
+   "source_chunks": [
+    "MOF-3990-54405a559ecf70fee3c320fb",
+    "YGPA-F3D94F75F06-278e471d6bf0ebecf639e82f",
+    "MOF-3855-1e738d1e3316790242c0fc6d",
+    "MOF-3989-163d0a4ed7a91bd551ceaf5f",
+    "MOF-3988-366feb528378ce1d8a8caeca"
+   ]
+  },
+  {
+   "id": "r03",
+   "group": "real",
+   "question": "Port-MIS 연계 오류가 발생했을 때 해결 절차나 문의처가 어디인가요?",
+   "answer_type": "unknown",
+   "top1_score": 0.565,
+   "top_docs": [
+    "MOF-3881",
+    "YGPA-150",
+    "YGPA-150",
+    "YGPA-B198-C536F709",
+    "YGPA-B191-5836DEAE"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수광양항만공사 대표전화 061-797-4400"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 1.81,
+   "total_s": 2.62,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.08,
+    "gate_s": 0.45,
+    "first_token_s": 1.81,
+    "llm_s": 1.84,
+    "total_s": 2.62
+   },
+   "checks": {
+    "type": true,
+    "absent": true,
+    "contact": true,
+    "buttons": true
+   },
+   "answer": "확인한 공식 자료만으로는 답을 확정하기 어렵습니다. 담당 부서를 모르시면 아래 대표전화로 문의해 주세요.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "MOF-3881-6bc7e4b3dba89b2dcf1bbecb",
+     "YGPA-150-d2a2b7fa2d09a2d2e5d72020",
+     "YGPA-150-19100695103f274581c8fb3e",
+     "YGPA-B198-C536F709-56bc3ca13dd00f51b846f37e",
+     "YGPA-B191-5836DEAE-0d7477db3f1dbf5a4faeeb1f"
+    ],
+    "read_chars": 3796
+   },
+   "source_chunks": []
+  },
+  {
+   "id": "r04",
+   "group": "real",
+   "question": "홍보관 견학 신청은 개인도 가능한가요, 아니면 단체만 되나요?",
+   "answer_type": "answer",
+   "top1_score": 0.61,
+   "top_docs": [
+    "YGPA-007",
+    "YGPA-008",
+    "YGPA-005",
+    "YGPA-254",
+    "YGPA-021"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "홍보관 문의 061-797-4550"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.3,
+   "total_s": 3.74,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.72,
+    "rerank_s": 0.08,
+    "gate_s": 0.62,
+    "first_token_s": 2.3,
+    "llm_s": 2.9,
+    "total_s": 3.74
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 홍보관 예약이 제한됨을 안내드립니다[1].\n\n홍보관은 예약 인원이 최소 10명 이상, 최대 30명 이하의 단체만 이용할 수 있습니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-007-e7d0873485380d6ed84ed56e",
+     "YGPA-008-9fa1e9c4925f8b60bacdd37b",
+     "YGPA-005-8db8e1001deaed06f8a2f678",
+     "YGPA-254-fbdc48b021f861c7d73947e0",
+     "YGPA-021-2d50491d34b4578f2f0cdc5e"
+    ],
+    "read_chars": 4868
+   },
+   "source_chunks": [
+    "YGPA-007-e7d0873485380d6ed84ed56e",
+    "YGPA-008-9fa1e9c4925f8b60bacdd37b",
+    "YGPA-005-8db8e1001deaed06f8a2f678",
+    "YGPA-254-fbdc48b021f861c7d73947e0",
+    "YGPA-021-2d50491d34b4578f2f0cdc5e"
+   ]
+  },
+  {
+   "id": "r05",
+   "group": "real",
+   "question": "여수광양항만공사에서 신규 입주기업 대상으로 제공하는 '블루카본 친환경 항만 인센티브 특별 감면 50%' 신청 조건과 서식이 어떻게 되나요?",
+   "answer_type": "unknown",
+   "top1_score": 0.688,
+   "top_docs": [
+    "YGPA-039",
+    "MOF-3989",
+    "YGPA-032",
+    "YGPA-184",
+    "YGPA-B416-F90B5306"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수광양항만공사 대표전화 061-797-4400"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 1.71,
+   "total_s": 1.71,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.71,
+    "rerank_s": 0.08,
+    "gate_s": 0.86,
+    "llm_s": 0.87,
+    "first_token_s": 1.71,
+    "total_s": 1.71
+   },
+   "checks": {
+    "type": true,
+    "contact": true,
+    "buttons": true
+   },
+   "answer": "확인한 공식 자료만으로는 답을 확정하기 어렵습니다. 질문을 조금 더 구체적으로 써 주시거나, 아래 대표전화로 문의해 주세요.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "MOF-3989-163d0a4ed7a91bd551ceaf5f",
+     "YGPA-032-2b3a60697e095ca3fc1dbcc1",
+     "YGPA-184-93a8b312f2323da95f870acc",
+     "YGPA-B416-F90B5306-d8ee02c88898221e3f661f68"
+    ],
+    "read_chars": 6627
+   },
+   "source_chunks": []
+  },
+  {
+   "id": "r06",
+   "group": "real",
+   "question": "광양항 배후단지 입주 절차와 제출서류, 담당부서를 알려주세요.",
+   "answer_type": "answer",
+   "top1_score": 0.768,
+   "top_docs": [
+    "YGPA-039",
+    "YGPA-035",
+    "YGPA-036",
+    "YGPA-B416-718507E1",
+    "YGPA-184"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.09,
+   "total_s": 7.87,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.5,
+    "rerank_s": 0.08,
+    "gate_s": 0.45,
+    "first_token_s": 2.09,
+    "llm_s": 7.24,
+    "total_s": 7.87
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "광양항 배후단지 입주 절차는 입주기업 모집부터 영업개시까지 여러 단계로 구성되어 있으며, 제출 서류와 담당 부서도 명시되어 있습니다[1][3].\n\n1. 입주기업 모집[3]\n2. 우선협상대상자 선정[3]\n3. 결격사유 조회[3]\n4. 입주계약 신청[3]\n5. 입주계약 체결[3]\n6. 임대차계약 체결[3]\n7. 건축허가 및 신고[3]\n8. 건축착공[3]\n9. 영업개시[3]\n\n제출 서류는 다음과 같습니다[1]:\n1. 자유무역지역 입주계약 신청서[1]\n2. 사업계획서[1]\n3. 결격사유 조회서[1]\n4. 개인정보동의 수집 및 활용동의서[1]\n5. 국세 및 지방세 납세증명서[1]\n6. 해당 사업에 관한 인가·허가·면허·등록 등을 받았음을 증명하는 서류[1]\n7. 사업자등록증[1]\n8. 법인인감증명서[1]\n9. 외국인 투자기업인 경우「외국인투자촉진법」제2조제1항제4호에 해당함을 증명하는 서류[1]\n10. 기본증명서[1]\n11. 법인등기부등본[1]\n\n입주 절차와 관련된 담당 부서는 물류단지부이며, 연락처는 061-797-4456입니다[1][3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "YGPA-035-9b97a516630e71ad0cf57ec6",
+     "YGPA-036-e535ad1f24bf18b22d46497c",
+     "YGPA-B416-718507E1-6bb4efd5da45df6ae819f96a",
+     "YGPA-184-93a8b312f2323da95f870acc"
+    ],
+    "read_chars": 4518
+   },
+   "source_chunks": [
+    "YGPA-039-fb2e33f85e71d6078a1548ec",
+    "YGPA-035-9b97a516630e71ad0cf57ec6",
+    "YGPA-036-e535ad1f24bf18b22d46497c",
+    "YGPA-B416-718507E1-6bb4efd5da45df6ae819f96a",
+    "YGPA-184-93a8b312f2323da95f870acc"
+   ]
+  },
+  {
+   "id": "r07",
+   "group": "real",
+   "question": "내항선 입·출항 절차",
+   "answer_type": "answer",
+   "top1_score": 0.704,
+   "top_docs": [
+    "LAW-009",
+    "LAW-008",
+    "LAW-009",
+    "MOF-3853",
+    "YGPA-031"
+   ],
+   "downloads": [
+    "LAW-009"
+   ],
+   "port_mis": true,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.08,
+   "total_s": 5.75,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.08,
+    "gate_s": 0.57,
+    "first_token_s": 2.08,
+    "llm_s": 4.99,
+    "total_s": 5.75
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "absent": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "내항선의 입항 및 출항 절차는 선장이 관련 서식을 작성하고 관리청에 제출하는 절차를 따릅니다[1][2].\n\n1. 입항 전에 내항선 출입신고서를 작성하고, 관리청에 제출합니다[1][2].  \n2. 입항 시에는 별지 제1호의2서식에 따른 승객 명부를 첨부해야 합니다[1].  \n3. 출항 전에도 내항선 출입신고서를 작성하고, 관리청에 제출합니다[1][2].  \n4. 입항과 출항의 신고를 동시에 할 수 있습니다. 다만, 출항 일시가 이미 정해진 경우에만 해당됩니다[1].  \n5. 출입 일시가 변경된 경우, 지체 없이 관리청에 변경 사항을 신고해야 합니다[1].  \n6. 항만운영정보시스템(Port-MIS)에서도 신청할 수 있습니다[3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-009-10fa7d13cedffc89bce0c3e7",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "LAW-009-9ba573ca7f00b50f8105f6d9",
+     "MOF-3853-cb58b46bde71c08d206e26ea",
+     "YGPA-031-4c5363a7312e8bcff6040403"
+    ],
+    "read_chars": 4138
+   },
+   "source_chunks": [
+    "LAW-009-10fa7d13cedffc89bce0c3e7",
+    "LAW-008-1679cb48f27011444b4ec807",
+    "LAW-009-9ba573ca7f00b50f8105f6d9",
+    "MOF-3853-cb58b46bde71c08d206e26ea",
+    "YGPA-031-4c5363a7312e8bcff6040403"
+   ]
+  },
+  {
+   "id": "r08",
+   "group": "real",
+   "question": "외항선 입·출항 절차",
+   "answer_type": "answer",
+   "top1_score": 0.682,
+   "top_docs": [
+    "LAW-008",
+    "MOF-3853",
+    "LAW-009",
+    "YGPA-032",
+    "YGPA-031"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.97,
+   "total_s": 6.46,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.09,
+    "gate_s": 0.52,
+    "first_token_s": 1.97,
+    "llm_s": 5.68,
+    "total_s": 6.46
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "absent": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "외항선의 입항 및 출항 절차는 선장이 입항 전과 출항 전에 외항선 출입 신고서를 관리청에 제출하는 것을 포함합니다[1].  \n\n1. 외항선이 무역항의 수상구역등의 안으로 입항하는 경우에는 입항 전에 외항선 출입 신고서를 제출합니다[1]  \n2. 외항선이 무역항의 수상구역등의 밖으로 출항하려는 경우에는 출항 전에 외항선 출입 신고서를 제출합니다[1]  \n3. 입항 및 출항 시 선원 및 승객 명부, 위험물 반입 신고, 항만시설 사용 신고 등을 함께 제출합니다[2]  \n4. 입항 시에는 대기정박지 도착보고, 도선사 승선, 항내시설간 도착 및 이동보고, CIQ기관 승선심사 등을 진행합니다[2]  \n5. 출항 시에는 항내시설간 도착 및 이동보고를 진행합니다[2]  \n6. 선박의 출입 일시가 변경된 경우, 지체 없이 그 사실을 관리청에 신고합니다[3]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-008-1679cb48f27011444b4ec807",
+     "MOF-3853-cb58b46bde71c08d206e26ea",
+     "LAW-009-10fa7d13cedffc89bce0c3e7",
+     "YGPA-032-9ccf84052826316fad3b8ba7",
+     "YGPA-031-4c5363a7312e8bcff6040403"
+    ],
+    "read_chars": 3952
+   },
+   "source_chunks": [
+    "LAW-008-1679cb48f27011444b4ec807",
+    "MOF-3853-cb58b46bde71c08d206e26ea",
+    "LAW-009-10fa7d13cedffc89bce0c3e7",
+    "YGPA-032-9ccf84052826316fad3b8ba7",
+    "YGPA-031-4c5363a7312e8bcff6040403"
+   ]
+  },
+  {
+   "id": "r09",
+   "group": "real",
+   "question": "외항선",
+   "answer_type": "answer",
+   "top1_score": 0.687,
+   "top_docs": [
+    "MOF-3853",
+    "LAW-008",
+    "YGPA-150",
+    "LAW-009",
+    "YGPA-031"
+   ],
+   "downloads": [],
+   "port_mis": true,
+   "contacts": [
+    "여수지사 061-797-4346"
+   ],
+   "options": [],
+   "uncited_lines": 2,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.0,
+   "total_s": 6.03,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.07,
+    "gate_s": 0.53,
+    "first_token_s": 2.0,
+    "llm_s": 5.26,
+    "total_s": 6.03
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "입항 절차는 외항선의 경우 다음과 같습니다.\n\n1. 선박제원등록 여부를 확인하고, 등록이 되어 있지 않다면 선박제원신고서를 제출합니다[3]  \n2. 입출항 이력조회를 통해 항차를 확인합니다[3]  \n3. 외항선 입항보고(최초, 변경)를 합니다[3]  \n4. 양하화물 여부를 확인합니다.  \n   - 양하화물이 있는 경우: 통합화물신고를 합니다[3]  \n   - 양하화물이 없는 경우: 항만시설사용신청을 합니다[3]  \n5. 외항선 입항보고(최종)를 합니다[3]  \n6. 대기정박지 도착보고를 합니다[1]  \n7. 도선사 승선을 신청합니다[1]  \n8. 입항 시 항내시설간 도착 및 이동보고(정박지, 선석)를 합니다[1]  \n9. 정박지 또는 선석접안 후 CIQ기관 승선심사를 받습니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "MOF-3853-cb58b46bde71c08d206e26ea",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "YGPA-150-d2a2b7fa2d09a2d2e5d72020",
+     "LAW-009-10fa7d13cedffc89bce0c3e7",
+     "YGPA-031-99aec05b37015ec3e581bfca"
+    ],
+    "read_chars": 3859
+   },
+   "source_chunks": [
+    "MOF-3853-cb58b46bde71c08d206e26ea",
+    "LAW-008-1679cb48f27011444b4ec807",
+    "YGPA-150-d2a2b7fa2d09a2d2e5d72020",
+    "LAW-009-10fa7d13cedffc89bce0c3e7",
+    "YGPA-031-99aec05b37015ec3e581bfca"
+   ]
+  },
+  {
+   "id": "r10",
+   "group": "real",
+   "question": "출입 신고서의 구체적인 서식은 따로 볼 수 없는건가?",
+   "answer_type": "answer",
+   "top1_score": 0.578,
+   "top_docs": [
+    "LAW-009",
+    "LAW-008",
+    "LAW-007",
+    "YGPA-027",
+    "YGPA-150"
+   ],
+   "downloads": [],
+   "port_mis": true,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.47,
+   "total_s": 4.74,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.08,
+    "gate_s": 0.72,
+    "first_token_s": 2.47,
+    "llm_s": 3.96,
+    "total_s": 4.74
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "출입 신고서의 구체적인 서식은 「선박의 입항 및 출항 등에 관한 법률 시행규칙」 별지 제1호서식으로 정해져 있습니다. 서식 파일은 국가법령정보센터에서 내려받을 수 있습니다[1]. 온라인으로는 항만운영정보시스템(Port-MIS)에서도 신청할 수 있습니다[1].\n\n1. 서식은 국가법령정보센터에서 확인할 수 있습니다[1].\n2. Port-MIS 시스템을 통해 온라인으로 신청할 수 있습니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-009-9ba573ca7f00b50f8105f6d9",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "LAW-007-c8d3428be369693d1372cfe7",
+     "YGPA-027-5a35cf01de7d6c1a204c9ad7",
+     "YGPA-150-19100695103f274581c8fb3e"
+    ],
+    "read_chars": 5822
+   },
+   "source_chunks": [
+    "LAW-009-9ba573ca7f00b50f8105f6d9",
+    "LAW-008-1679cb48f27011444b4ec807",
+    "LAW-007-c8d3428be369693d1372cfe7",
+    "YGPA-027-5a35cf01de7d6c1a204c9ad7",
+    "YGPA-150-19100695103f274581c8fb3e"
+   ]
+  }
+ ]
+}
