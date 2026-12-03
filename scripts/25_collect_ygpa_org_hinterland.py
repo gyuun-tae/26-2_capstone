@@ -77,19 +77,112 @@ def _table(match: re.Match) -> str:
     return "\n" + "\n".join(lines) + "\n"
 
 
-def html_text(fragment: str) -> str:
-    """표는 _table(행 단위 문장), 나머지 블록은 줄바꿈으로 남기는 단순 변환. 표 설명(caption)은 뺀다"""
+EMPTY, DITTO = "(빈칸)", "〃"
+
+
+def _span(attrs: str, name: str) -> int:
+    m = re.search(rf"(?i)\b{name}\s*=\s*[\"']?(\d+)", attrs)
+    return max(1, int(m.group(1))) if m else 1
+
+
+def _grid(table: str) -> tuple[list[list[tuple[str, int]]], int] | None:
+    """표를 병합 칸(rowspan·colspan)을 푼 격자로 바꾼다 → (격자, 머리 행 수). 칸이 어긋난 표면 None.
+    격자의 칸은 (글, 칸 번호)이고, 칸 번호가 같으면 한 병합 칸에서 온 것이다"""
+    thead = re.search(r"(?is)<thead\b.*?</thead>", table)
+    head_n = len(re.findall(r"(?i)<tr\b", thead.group(0))) if thead else 0
+    grid, carry, uid = [], {}, 0  # carry: 열 → [아래로 더 내려갈 행 수, 칸]
+    for i, row in enumerate(re.findall(r"(?is)<tr\b.*?</tr>", table)):
+        cells = re.findall(r"(?is)<(t[dh])\b([^>]*)>(.*?)</\1>", row)
+        if not thead and head_n == i and cells and all(tag.lower() == "th" for tag, _, _ in cells):
+            head_n += 1  # thead가 없으면 th만 있는 앞쪽 행이 머리
+        line, started, col = {}, {}, 0
+        for _, attrs, body in cells:
+            while col in carry:
+                col += 1
+            uid += 1
+            cell = (re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip(), uid)
+            down, across = _span(attrs, "rowspan"), _span(attrs, "colspan")
+            for c in range(col, col + across):
+                if c in carry:
+                    return None
+                line[c] = cell
+                if down > 1:
+                    started[c] = [down - 1, cell]
+            col += across
+        for c in list(carry):
+            line[c] = carry[c][1]
+            carry[c][0] -= 1
+            if not carry[c][0]:
+                del carry[c]
+        carry.update(started)
+        grid.append(line)
+    width = max((len(line) for line in grid), default=0)
+    if not grid or any(sorted(line) != list(range(width)) for line in grid):
+        return None
+    return [[line[c] for c in range(width)] for line in grid], max(1, head_n)
+
+
+def _once(items: list[str]) -> list[str]:
+    """잇달아 같은 것은 한 번만"""
+    return [x for i, x in enumerate(items) if i == 0 or items[i - 1] != x]
+
+
+def _table_grid(match: re.Match) -> str:
+    """병합 칸을 풀어 행마다 '행 이름 — 열 이름: 값; …'으로 쓴다 (값이 어느 열 것인지 행마다 남게).
+    - 열 이름이 두 줄이면 '윗줄(아랫줄)', 첫 머리 칸이 덮는 열들은 행 이름('큰 구분 · 작은 구분')
+    - 여러 열에 걸친 값은 '열 이름·열 이름 공통: 값', 빈 칸은 (빈칸), 〃에는 '(위와 같음)'을 붙인다
+    - 병합 칸이 없는 표는 _table과 같은 글이 나온다. 칸이 어긋난 표는 _table로 넘긴다"""
+    parsed = _grid(match.group(0))
+    if parsed is None:
+        return _table(match)
+    grid, head_n = parsed
+    width = len(grid[0])
+    tops = [_once([grid[h][c][0] or EMPTY for h in range(head_n)]) for c in range(width)]
+    labels = [t[0] if len(t) == 1 else f"{t[0]}({' '.join(t[1:])})" for t in tops]
+    lead = max(1, min(sum(cell[1] == grid[0][0][1] for cell in grid[0]), width - 1))
+    lines = [" | ".join(_once(labels))]
+    for row in grid[head_n:]:
+        texts = [f"{DITTO}(위와 같음)" if t == DITTO else t or EMPTY for t, _ in row]
+        ids = [u for _, u in row]
+        if len(set(ids)) == 1:  # 표 너비를 다 덮는 칸
+            line = texts[0]
+        else:
+            parts, c = [], lead
+            while c < width:
+                end = c
+                while end + 1 < width and ids[end + 1] == ids[c]:
+                    end += 1
+                if ids[c] not in ids[:lead]:
+                    if end == c:
+                        label = labels[c]
+                    elif all(len(t) > 1 and t[0] == tops[c][0] for t in tops[c:end + 1]):
+                        label = f"{tops[c][0]}({'·'.join(' '.join(t[1:]) for t in tops[c:end + 1])} 공통)"
+                    else:
+                        label = "·".join(labels[c:end + 1]) + " 공통"
+                    parts.append(f"{label}: {texts[c]}")
+                c = end + 1
+            name = " · ".join(_once(texts[:lead]))
+            line = f"{name} — " + "; ".join(parts) if parts else name
+        if line != lines[-1]:
+            lines.append(line)
+    return "\n" + "\n".join(lines) + "\n"
+
+
+def html_text(fragment: str, grid: bool = False) -> str:
+    """표는 행 단위 문장(_table, grid=True면 병합 칸을 푸는 _table_grid), 나머지 블록은 줄바꿈으로 남기는 단순 변환.
+    표 설명(caption)은 뺀다"""
     s = re.sub(r"(?is)<(script|style|caption)\b.*?</\1>|<!--.*?-->", "", fragment)
-    s = re.sub(r"(?is)<table\b.*?</table>", _table, s)
+    s = re.sub(r"(?is)<table\b.*?</table>", _table_grid if grid else _table, s)
     s = re.sub(r"(?i)<br\s*/?>|</(tr|p|li|div|h\d|dt|dd|caption)\s*>", "\n", s)
     s = html.unescape(re.sub(r"<[^>]+>", " ", s))
     lines = [re.sub(r"\s+", " ", line).strip(" |") for line in s.splitlines()]
     return "\n".join(line for line in lines if line)
 
 
-def page_body(raw: str) -> tuple[str, dict]:
-    """본문(공유 버튼 뒤 ~ '담당자 만족도 평가' 앞)과 페이지 아래 담당 부서·전화"""
-    text = html_text(raw)
+def page_body(raw: str, grid: bool = False) -> tuple[str, dict]:
+    """본문(공유 버튼 뒤 ~ '담당자 만족도 평가' 앞)과 페이지 아래 담당 부서·전화. grid는 html_text에 그대로 넘긴다
+    (기본값 False = 이미 만든 청크와 같은 글)"""
+    text = html_text(raw, grid)
     start = text.find("X(Twitter)")
     end = text.find("담당자 만족도 평가")
     if start < 0 or end < start:
