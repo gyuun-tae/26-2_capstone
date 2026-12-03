@@ -1,11 +1,13 @@
 """FAQ 최종 평가용: 질문을 V1·V2 설정으로 실제 RAG에 넣고 답변만 모은다. 채점하지 않고 정답도 읽지 않는다.
 
-실행: uv run python faq_answers.py --version v1|v2|base|read|quote|readquote|base_nogate|select[--index <색인>] [--only F01,F02]
+실행: uv run python faq_answers.py --version v1|v2|base|read|quote|readquote|base_nogate|select[--index <색인>] [--only F01,F02] [--dir <평가 세트 폴더>]
 입력: evaluation/private/ygpa_faq/faq_questions.jsonl (FAQ CSV의 질문 열만 뽑은 것)
 결과: evaluation/private/ygpa_faq/answers_<버전>_<날짜>.jsonl — 한 줄씩 바로 추가하고, 다시 실행하면 이미 있는 id는 건너뛴다.
 이어서 실행할 때는 첫 줄(meta)의 색인·설정이 이번 실행과 같아야 한다(다르면 멈춘다). 끝에 error가 있는 줄을 알려 준다 —
 그 줄은 지우고 다시 실행한 뒤에 판정한다.
 FAQ는 Git·색인 밖(evaluation/private, docs/contracts/evaluation_boundary.md)에만 둔다. 대화 로그는 남기지 않는다.
+--dir: 다른 평가 세트 폴더(같은 형식의 faq_questions.jsonl이 있는 곳, 예: evaluation/private/hinterland84)의 질문으로 돌리고 결과도 그 폴더에 쓴다
+(배후단지 평가 세트: docs/contracts/evaluation_metrics.md).
 
 채점은 evaluation/score_faq.py로 평가팀이 한다(골든셋은 평가팀만 보관). 채점용으로 청크 ID도 남긴다.
 
@@ -90,16 +92,18 @@ async def main():
     ap.add_argument("--only", help="쉼표로 구분한 id만 실행")
     ap.add_argument("--index", default=INDEX, help="색인 버전 (기본: 실서비스)")
     ap.add_argument("--date", default=f"{datetime.now():%Y%m%d}", help="이어서 실행할 결과 파일 날짜")
+    ap.add_argument("--dir", type=Path, default=FAQ, help="평가 세트 폴더 (기본: FAQ). faq_questions.jsonl을 읽고 결과를 쓴다")
     args = ap.parse_args()
 
     # .env보다 먼저 정해 둔다 (try_real은 setdefault라 이미 있는 값은 덮지 않는다)
     os.environ |= {"INDEX_VERSION": args.index, **VERSIONS[args.version]}
     import try_real  # noqa: F401  (.env를 읽고 앱 모듈을 불러온다)
 
-    items = [json.loads(line) for line in (FAQ / "faq_questions.jsonl").read_text(encoding="utf-8").splitlines()]
+    folder = args.dir.resolve()
+    items = [json.loads(line) for line in (folder / "faq_questions.jsonl").read_text(encoding="utf-8").splitlines()]
     if args.only:
         items = [i for i in items if i["id"] in args.only.split(",")]
-    out = FAQ / f"answers_{args.version}_{args.date}.jsonl"
+    out = folder / f"answers_{args.version}_{args.date}.jsonl"
     done = set()
     env = effective_env(args.version)
     if out.exists():
@@ -121,7 +125,7 @@ async def main():
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
         print(f"{r['id']} {r['answer_type']:<7} 첫 {r['first_token_s']}초 전체 {r['total_s']}초"
               + (f" 오류 {r['error']}" if r["error"] else "") + f" | {r['question']}", flush=True)
-    print("저장:", out.relative_to(ROOT))
+    print("저장:", out.relative_to(ROOT) if out.is_relative_to(ROOT) else out)
     rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines() if line.strip()]
     failed = [x["id"] for x in rows if not x.get("meta") and x.get("error")]
     if failed:
