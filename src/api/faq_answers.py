@@ -17,6 +17,7 @@ FAQ는 Git·색인 밖(evaluation/private, docs/contracts/evaluation_boundary.md
 - base·read·quote·readquote = 읽기(RAG_READ chunk|doc) × 구절 확인(RAG_QUOTE off|on) 네 가지 비교 구성
 - base_nogate = base에서 판정만 끈 선택 구성
 - select = base에 줄 고르기(RAG_SELECT=on)를 켠 구성 (가설 4, docs/handoff/39_dev_judge.md)
+- base_gs·quote_gs = base·quote에 관문 대상·항목 지시문(RAG_GATE_RULE=strict)을 켠 구성 (배후단지 평가 개발 반)
 """
 import argparse
 import asyncio
@@ -39,6 +40,9 @@ VERSIONS = {
     "readquote": {**BASE, "RAG_READ": "doc", "RAG_QUOTE": "on"},
     "base_nogate": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "off", "RAG_GATE": "off"},  # 팀 숫자와 잇기 위한 선택 구성
     "select": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "off", "RAG_SELECT": "on"},  # 줄 고르기 (가설 4)
+    # 관문이 대상·항목까지 본다 (RAG_GATE_RULE=strict, 배후단지 평가 개발 반에서 시험)
+    "base_gs": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "off", "RAG_GATE_RULE": "strict"},
+    "quote_gs": {**BASE, "RAG_READ": "chunk", "RAG_QUOTE": "on", "RAG_GATE_RULE": "strict"},
 }
 ROOT = Path(__file__).resolve().parents[2]
 FAQ = ROOT / "evaluation/private/ygpa_faq"

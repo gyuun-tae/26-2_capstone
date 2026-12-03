@@ -333,10 +333,18 @@ def verdict(*pieces):
     return f
 
 
+os.environ.pop("RAG_GATE_RULE", None)  # 셸에 남은 실험 값이 기본 지시문 시험을 흔들지 않게
 msgs = [Message(role="user", content="해상 운임은 얼마예요?")]
 for pieces, expected in ((["없", "음"], False), (["있음"], True), ([gpu.GpuError("생성 실패 502")], True)):
     with patch.object(gpu, "chat_stream", verdict(*pieces)):
         assert asyncio.run(gate.answerable(msgs, HITS)) is expected, pieces
+
+# 실험 스위치 RAG_GATE_RULE: strict면 대상·항목 지시문, 그 밖의 값·기본은 지금 지시문 그대로
+assert gate.build(msgs, HITS)[0]["content"] == gate.SYSTEM
+for value, expected in (("strict", gate.STRICT), ("STRICT", gate.STRICT), ("off", gate.SYSTEM), ("엉뚱한 값", gate.SYSTEM)):
+    with patch.dict(os.environ, {"RAG_GATE_RULE": value}):
+        assert gate.build(msgs, HITS)[0]["content"] == expected, value
+assert gate.STRICT != gate.SYSTEM and "있음" in gate.STRICT and "없음" in gate.STRICT
 
 os.environ["RAG_GATE"] = "on"
 def judge(ok, delay=0.0):
