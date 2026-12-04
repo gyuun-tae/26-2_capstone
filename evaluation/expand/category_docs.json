@@ -1,0 +1,81 @@
+{
+ "index": "bge-m3-dense-afcb8083efbe",
+ "note": "카테고리별 좁힌 DB에 넣는 문서. docs = 누리집·첨부 문서, laws = 그 카테고리 개발 질문의 정답 문서에 든 법령·고시",
+ "categories": {
+  "fees": {
+   "name": "항만시설 이용·사용료",
+   "docs": [
+    "YGPA-032",
+    "YGPA-150",
+    "YGPA-156",
+    "YGPA-157",
+    "YGPA-185",
+    "YGPA-186",
+    "YGPA-187",
+    "YGPA-188",
+    "YGPA-228",
+    "YGPA-229",
+    "YGPA-241",
+    "YGPA-242",
+    "YGPA-243",
+    "YGPA-244",
+    "YGPA-245",
+    "YGPA-252",
+    "YGPA-253",
+    "YGPA-315",
+    "YGPA-415",
+    "YGPA-515",
+    "YGPA-B191-2F1FA007",
+    "YGPA-B191-5836DEAE",
+    "YGPA-B191-DAC62CB2",
+    "YGPA-B198-5FAEE64C",
+    "YGPA-B198-C536F709",
+    "YGPA-B397-8A3B17DF"
+   ],
+   "laws": [
+    "LAW-004",
+    "LAW-005",
+    "LAW-010",
+    "LAW-011"
+   ]
+  },
+  "civil": {
+   "name": "민원·증명서·출입증",
+   "docs": [
+    "YGPA-001",
+    "YGPA-003",
+    "YGPA-004",
+    "YGPA-022",
+    "YGPA-024",
+    "YGPA-025",
+    "YGPA-029",
+    "YGPA-126",
+    "YGPA-127",
+    "YGPA-147",
+    "YGPA-148",
+    "YGPA-149",
+    "YGPA-151",
+    "YGPA-152",
+    "YGPA-153",
+    "YGPA-154",
+    "YGPA-155",
+    "YGPA-F2CAD7BA140",
+    "YGPA-F6A783B47E5"
+   ],
+   "laws": []
+  },
+  "visit": {
+   "name": "예약·견학",
+   "docs": [
+    "YGPA-005",
+    "YGPA-006",
+    "YGPA-007",
+    "YGPA-008",
+    "YGPA-033",
+    "YGPA-113",
+    "YGPA-254"
+   ],
+   "laws": []
+  }
+ }
+}

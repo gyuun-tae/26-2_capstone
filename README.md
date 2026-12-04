@@ -95,6 +95,7 @@ scripts/           수집·색인·평가 기능의 실행 진입점
 
 ## 협업 문서
 
+- **[팀 공유 문서 안내 (2026-12-04)](docs/team/README.md)** — 지금 상태, 평가 지표, 동욱 모델, 새 DB와 V3 전후 성능, 프로젝트 전체 흐름. 이 README의 "현재 단계"는 9월 말 내용이므로 최신 상태는 이 안내를 본다.
 - [FAQ 평가 데이터 분리 규칙](docs/contracts/evaluation_boundary.md)
 
 - [전체 진행 계획 초안](docs/planning/항만공사_RAG_챗봇_전체진행계획_초안.md)
