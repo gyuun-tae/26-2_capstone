@@ -16,6 +16,8 @@
 
 배후단지에서 다진 버전과 동욱 채택 구성을 견준 결과만 따로 보려면 [5. 다진 버전과 동욱 버전 비교](05_dajin_vs_dongwook.md)를 본다.
 
+Claude API(Fable·Opus·Sonnet·Haiku)와 성능·비용을 견준 결과는 [7. Claude API 비교 측정 결과](07_claude_compare.pdf)(PDF, 12월 10일)를 본다.
+
 ## 지금 어디까지 왔나
 
 - **만드는 것:** 여수광양항만공사 누리집 자료를 근거로 답하고 출처를 보여 주는 안내 챗봇.
