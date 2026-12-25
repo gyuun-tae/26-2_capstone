@@ -109,7 +109,7 @@
 | 9/11 | 전체 진행 계획 초안 작성 | [계획 초안](../planning/항만공사_RAG_챗봇_전체진행계획_초안.md) |
 | 9/23 | FAQ 분리 규칙 결정, 첫 문서(YGPA-001) 수집 범위 | [FAQ 분리 규칙](../contracts/evaluation_boundary.md) |
 | 9/27 | 수집 목록을 HTML 20 + 첨부 13 = 33건으로 확대, 첨부 수집·추출, HWP 표 복원 시범 | [05](../handoff/05_collect_attachments.md), [06](../handoff/06_extract_attachments.md), [07](../handoff/07_restore_tables_one.md) |
-| 9/29 | 표 복원을 일단 멈추고 청크화로 전환. 31개 문서 178청크 저장 | [README "청크화로 전환"](../../README.md), [15](../handoff/15_chunk_attachments.md) |
+| 9/29 | 표 복원을 일단 멈추고 청크화로 전환. 31개 문서 178청크 저장 | [9월 진행 기록 "청크화로 전환"](../handoff/progress_log_202609.md), [15](../handoff/15_chunk_attachments.md) |
 | 9/30 | 최종 계획서와 구현 대조, API·화면 브랜치 검토 | [계획 대조](../handoff/plan_alignment_review_20260930.md), [API·화면 검토](../handoff/api_frontend_rag_review_20260930.md) |
 | 10/2 | 첫 색인(145청크), Neon 적재, 확인 불가 문턱 0.48, 개발 질문 31개로 첫 RAG 측정, 문서당 2개 상한 | [16](../handoff/16_build_index.md)~[20](../handoff/20_dev_eval.md) |
 | 10/3 | 법령·고시 1·2단계 추가, 법령 상한 2개, 사용료 별표 추가 | [22](../handoff/22_laws.md) |
