@@ -1,0 +1,481 @@
+{
+ "dataset": "dev_questions_forms_v1.jsonl",
+ "index_version": "bge-m3-dense-afcb8083efbe",
+ "run_at": "2026-11-29T13:19:33.964897+00:00",
+ "summary": {
+  "retrieval": "8/8",
+  "retrieval@1": "8/8",
+  "type": "8/8",
+  "buttons": "8/8",
+  "mention": "2/2",
+  "lead": "0/0",
+  "absent": "0/0",
+  "contact_btn": "0/0",
+  "contact": "0/0",
+  "type_by_group": {
+   "forms": "8/8"
+  },
+  "uncited_lines_total": 0,
+  "violations_total": 0,
+  "unsupported_numbers_total": 0,
+  "first_token_s": {
+   "mean": 2.76,
+   "median": 2.55,
+   "max": 3.66
+  },
+  "format_fail": 0,
+  "blocked": 0,
+  "dropped_lines": 0,
+  "dropped_sentences": 0,
+  "stripped_citations": 0,
+  "moved_citations": 0,
+  "kept_openers": 0,
+  "read_error": 0,
+  "unknown": 0,
+  "total_s_mean": 4.81
+ },
+ "rows": [
+  {
+   "id": "w01",
+   "group": "forms",
+   "question": "출입 신고서는 어디서 볼 수 있어?",
+   "answer_type": "answer",
+   "top1_score": 0.58,
+   "top_docs": [
+    "LAW-009",
+    "LAW-008",
+    "LAW-010",
+    "YGPA-144",
+    "YGPA-F5F89E84668"
+   ],
+   "downloads": [
+    "LAW-009"
+   ],
+   "port_mis": true,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.66,
+   "total_s": 5.56,
+   "timings": {
+    "embed_s": 0.17,
+    "search_s": 1.84,
+    "rerank_s": 0.1,
+    "read_s": 0.0,
+    "gate_s": 0.65,
+    "first_token_s": 3.66,
+    "llm_s": 3.44,
+    "total_s": 5.56
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "내항선 출입 신고서는 국가법령정보센터에서 서식 파일(HWP)을 내려받을 수 있습니다[1]. 항만운영정보시스템(Port-MIS)에서도 신청할 수 있습니다[1].\n\n1. 국가법령정보센터에서 내항선 출입 신고서 서식을 내려받습니다[1]\n2. 항만운영정보시스템(Port-MIS)을 통해 온라인으로 신청합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-009-9ba573ca7f00b50f8105f6d9",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "LAW-010-61e4cd210d85cc8119e26a60",
+     "YGPA-144-f15dd61b7030f9166b1bfc64",
+     "YGPA-F5F89E84668-02954e7db80c2ea6e4000205"
+    ],
+    "read_chars": 5196
+   }
+  },
+  {
+   "id": "w02",
+   "group": "forms",
+   "question": "이 사이트에서 서식을 얻을 수 없는거야?",
+   "answer_type": "answer",
+   "top1_score": 0.561,
+   "top_docs": [
+    "LAW-009",
+    "LAW-008",
+    "LAW-007",
+    "YGPA-F029E8E711F",
+    "YGPA-150"
+   ],
+   "downloads": [
+    "LAW-009"
+   ],
+   "port_mis": true,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.85,
+   "total_s": 5.16,
+   "timings": {
+    "embed_s": 0.11,
+    "search_s": 1.15,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.5,
+    "first_token_s": 2.85,
+    "llm_s": 3.8,
+    "total_s": 5.16
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "출입 신고서는 국가법령정보센터에서 내려받을 수 있습니다[1]. 항만운영정보시스템(Port-MIS)에서도 신청할 수 있습니다[1].\n\n1. 내항선은 내항선 출입 신고서를, 외항선은 외항선 출입 신고서를 사용합니다[1][2].\n2. 서식 파일은 국가법령정보센터에서 내려받을 수 있습니다[1].\n3. Port-MIS를 통해 온라인으로 신청할 수 있습니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-009-9ba573ca7f00b50f8105f6d9",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "LAW-007-c8d3428be369693d1372cfe7",
+     "YGPA-F029E8E711F-78fabdb43720f76f0e0cc508",
+     "YGPA-150-19100695103f274581c8fb3e"
+    ],
+    "read_chars": 5285
+   }
+  },
+  {
+   "id": "w03",
+   "group": "forms",
+   "question": "외항선 출입신고서 양식은 어디서 받아요?",
+   "answer_type": "answer",
+   "top1_score": 0.729,
+   "top_docs": [
+    "LAW-009",
+    "LAW-008",
+    "YGPA-150",
+    "MOF-3853",
+    "LAW-023"
+   ],
+   "downloads": [
+    "LAW-009"
+   ],
+   "port_mis": true,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.5,
+   "total_s": 3.98,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.67,
+    "rerank_s": 0.08,
+    "read_s": 0.39,
+    "gate_s": 0.58,
+    "first_token_s": 2.5,
+    "llm_s": 2.78,
+    "total_s": 3.98
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "외항선 출입 신고서 양식은 국가법령정보센터에서 내려받을 수 있습니다[1].\n\n1. 서식 파일(HWP)은 국가법령정보센터에서 내려받을 수 있습니다[1].\n2. 항만운영정보시스템(Port-MIS)에서도 신청할 수 있습니다[1].",
+   "trace": {
+    "read_added": 2,
+    "read_chunks": [
+     "LAW-009-74918326fb5c66cd04b71818",
+     "LAW-008-137bc5a0658ba222f8eea450",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "YGPA-150-d2a2b7fa2d09a2d2e5d72020",
+     "MOF-3853-cb58b46bde71c08d206e26ea",
+     "LAW-023-c9ac9278c7a72f79adc8c035",
+     "LAW-023-0da2c3feb0f6a3cde03ff0ee"
+    ],
+    "read_chars": 4453
+   }
+  },
+  {
+   "id": "w04",
+   "group": "forms",
+   "question": "위험물 반입신고서 서식 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.647,
+   "top_docs": [
+    "LAW-009",
+    "LAW-009",
+    "MOF-3853",
+    "LAW-007",
+    "YGPA-031"
+   ],
+   "downloads": [
+    "LAW-009"
+   ],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.46,
+   "total_s": 3.34,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.09,
+    "read_s": 0.34,
+    "gate_s": 0.6,
+    "first_token_s": 2.46,
+    "llm_s": 2.21,
+    "total_s": 3.34
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "[별지 제10호서식] 위험물 반입신고서가 있습니다[2].\n\n1. 서식은 국가법령정보센터에서 내려받을 수 있습니다[2]",
+   "trace": {
+    "read_added": 2,
+    "read_chunks": [
+     "LAW-009-b17fb0e47ef825c0f130303d",
+     "LAW-009-f176b8f5a419c55580c0b077",
+     "MOF-3853-cb58b46bde71c08d206e26ea",
+     "LAW-007-1d0445b40a7b8f5b13a765ce",
+     "LAW-007-b79e29c2b69ef7441a8f0a51",
+     "YGPA-031-7f081e913cdb97e012c56bb7",
+     "YGPA-031-5805a67aa00d2e2aeefafe76"
+    ],
+    "read_chars": 4396
+   }
+  },
+  {
+   "id": "w05",
+   "group": "forms",
+   "question": "항구에서 배를 수리하려면 무슨 서류를 내야 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.686,
+   "top_docs": [
+    "LAW-009",
+    "LAW-009",
+    "LAW-007",
+    "YGPA-032",
+    "YGPA-031"
+   ],
+   "downloads": [
+    "LAW-009"
+   ],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.14,
+   "total_s": 4.62,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.66,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.6,
+    "first_token_s": 2.14,
+    "llm_s": 3.82,
+    "total_s": 4.62
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "항구에서 배를 수리하려면 별지 제17호서식에 따른 선박수리 허가신청서·신고서와 첨부서류를 제출해야 합니다[1][2].\n\n1. 별지 제17호서식에 따른 선박수리 허가신청서·신고서를 작성합니다[1][2]\n2. 작업계획서(취급장비 명세를 포함)를 첨부합니다[1]\n3. 해당 작업에 필요한 작업자의 자격증 사본 1부를 첨부합니다(수리 대상 선박의 선원이 작업자인 경우는 제외)[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-009-31672f65ab4e019594227be3",
+     "LAW-009-8ccdbcacad46c74dc499085e",
+     "LAW-007-eca7046411c43b3b5730a2c0",
+     "YGPA-032-461e1fcca3957506bb7b20d2",
+     "YGPA-031-5c5c87f5af6c9cc72f894d3f"
+    ],
+    "read_chars": 4905
+   }
+  },
+  {
+   "id": "w06",
+   "group": "forms",
+   "question": "항만시설 사용신고서 양식을 받을 수 있나요?",
+   "answer_type": "answer",
+   "top1_score": 0.72,
+   "top_docs": [
+    "LAW-010",
+    "LAW-006",
+    "YGPA-032",
+    "YGPA-150",
+    "YGPA-027"
+   ],
+   "downloads": [
+    "LAW-010"
+   ],
+   "port_mis": true,
+   "contacts": [
+    "여수지사 061-797-4346"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.6,
+   "total_s": 4.88,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.72,
+    "rerank_s": 0.1,
+    "read_s": 0.0,
+    "gate_s": 0.75,
+    "first_token_s": 2.6,
+    "llm_s": 4.01,
+    "total_s": 4.88
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "항만시설 사용신고서 양식은 국가법령정보센터에서 내려받을 수 있습니다[1].\n\n1. 「무역항 등의 항만시설 사용 및 사용료에 관한 규정」 별지 제2호서식을 확인합니다[1]\n2. Port-MIS 시스템을 통해 전자 신고가 가능합니다[3][4]\n3. 여수광양항만공사 여수지사(전화 061-797-4346)에 문의할 수 있습니다[4]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-010-2dc40e49259298fdcdb87cb6",
+     "LAW-006-06ed203677010250a82707f3",
+     "YGPA-032-461e1fcca3957506bb7b20d2",
+     "YGPA-150-d2a2b7fa2d09a2d2e5d72020",
+     "YGPA-027-5a35cf01de7d6c1a204c9ad7"
+    ],
+    "read_chars": 6180
+   }
+  },
+  {
+   "id": "w07",
+   "group": "forms",
+   "question": "자유무역지역 입주계약 신청서 양식은 어디 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.749,
+   "top_docs": [
+    "LAW-015",
+    "LAW-015",
+    "YGPA-039",
+    "LAW-014",
+    "YGPA-036"
+   ],
+   "downloads": [
+    "LAW-015"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.29,
+   "total_s": 6.51,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.72,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.61,
+    "first_token_s": 2.29,
+    "llm_s": 5.65,
+    "total_s": 6.51
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "자유무역지역 입주계약 신청서 양식은 국가법령정보센터에서 내려받을 수 있습니다[2].\n\n1. 국가법령정보센터에 접속하여 「자유무역지역의 지정 및 운영에 관한 법률 시행규칙」 별지 제1호서식을 다운로드합니다[2].\n2. 신청서 양식은 입주계약 또는 입주변경계약을 신청할 때 사용됩니다[1].\n3. 신청서를 작성할 때는 사업계획서와 함께 관련 서류를 첨부해야 합니다[3].\n4. 신청서와 첨부서류는 관리권자에게 제출해야 합니다[1].\n5. 신청서 제출 후 7일 이내에 입주계약 또는 변경계약 여부가 결정됩니다[4].\n6. 입주계약 신청은 광양항 자유무역지역의 입주절차 중 하나로, 입주대상기업이 항만공사에 제출해야 합니다[5].\n7. 담당 부서는 물류단지부이며, 문의는 전화 061-797-4456으로 할 수 있습니다[3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-015-1bb5da44760d739b01d3db11",
+     "LAW-015-0dae28cd22a98f6696e7f68b",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "LAW-014-637e0b19a249e4a0a8c2c1e1",
+     "YGPA-036-e535ad1f24bf18b22d46497c"
+    ],
+    "read_chars": 4799
+   }
+  },
+  {
+   "id": "w08",
+   "group": "forms",
+   "question": "선용품공급업 신고할 때 쓰는 서식이 뭐예요?",
+   "answer_type": "answer",
+   "top1_score": 0.697,
+   "top_docs": [
+    "LAW-021",
+    "LAW-021",
+    "LAW-019",
+    "YGPA-027",
+    "YGPA-029"
+   ],
+   "downloads": [
+    "LAW-021"
+   ],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.58,
+   "total_s": 4.42,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.1,
+    "read_s": 0.0,
+    "gate_s": 1.13,
+    "first_token_s": 3.58,
+    "llm_s": 3.62,
+    "total_s": 4.42
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "선용품공급업을 신고할 때는 [별지 제14호의2서식] 선용품공급업신고서를 사용합니다[2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-021-dfdd3f432a534b9ee5ac96ab",
+     "LAW-021-2612e2467957ee73bd3a1fdd",
+     "LAW-019-a74774fb5f6720a78791a16d",
+     "YGPA-027-5a35cf01de7d6c1a204c9ad7",
+     "YGPA-029-e11a19432f92ed083e556f78"
+    ],
+    "read_chars": 8880
+   }
+  }
+ ]
+}

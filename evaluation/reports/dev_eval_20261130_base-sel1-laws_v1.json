@@ -1,0 +1,1065 @@
+{
+ "dataset": "dev_questions_laws_v1.jsonl",
+ "index_version": "bge-m3-dense-afcb8083efbe",
+ "run_at": "2026-11-29T18:13:49.546873+00:00",
+ "summary": {
+  "retrieval": "13/15",
+  "retrieval@1": "11/15",
+  "type": "15/15",
+  "buttons": "15/15",
+  "mention": "8/8",
+  "lead": "0/0",
+  "absent": "0/0",
+  "contact_btn": "0/0",
+  "contact": "0/0",
+  "type_by_group": {
+   "law": "15/15"
+  },
+  "uncited_lines_total": 14,
+  "violations_total": 0,
+  "unsupported_numbers_total": 0,
+  "first_token_s": {
+   "mean": 3.13,
+   "median": 2.42,
+   "max": 5.61
+  },
+  "format_fail": 0,
+  "blocked": 0,
+  "dropped_lines": 0,
+  "dropped_sentences": 0,
+  "stripped_citations": 0,
+  "moved_citations": 0,
+  "kept_openers": 0,
+  "read_error": 0,
+  "unknown": 0,
+  "total_s_mean": 5.4
+ },
+ "rows": [
+  {
+   "id": "l01",
+   "group": "law",
+   "question": "무역항 들어올 때 출입 신고 안 해도 되는 배도 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.685,
+   "top_docs": [
+    "LAW-007",
+    "LAW-008",
+    "YGPA-031",
+    "YGPA-027",
+    "MOF-3989"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 5.49,
+   "total_s": 7.41,
+   "timings": {
+    "embed_s": 0.28,
+    "search_s": 1.85,
+    "rerank_s": 0.13,
+    "select_s": 2.34,
+    "gate_s": 0.89,
+    "first_token_s": 5.49,
+    "llm_s": 2.81,
+    "total_s": 7.41
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "네, 출입 신고를 하지 않아도 되는 선박이 있습니다[1].\n\n1. 총톤수 5톤 미만의 선박[1]  \n2. 해양사고구조에 사용되는 선박[1]  \n3. 수상레저기구 중 국내항 간을 운항하는 모터보트 및 동력요트[1]  \n4. 어선안전조업 및 어선원의 안전·보건 증진 등에 관한 법률에 따른 출입항 신고 대상이 되는 어선[1]  \n5. 공공목적이나 항만 운영의 효율성을 위하여 해양수산부령으로 정하는 선박[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-007-c8d3428be369693d1372cfe7",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "YGPA-031-baaf3f606ce49cff4ffc6596",
+     "YGPA-027-5a35cf01de7d6c1a204c9ad7",
+     "MOF-3989-163d0a4ed7a91bd551ceaf5f"
+    ],
+    "read_chars": 7086,
+    "select": {
+     "lines": 172,
+     "picked": 6,
+     "sources": [
+      1
+     ],
+     "chars": 509
+    }
+   },
+   "source_chunks": [
+    "LAW-007-c8d3428be369693d1372cfe7",
+    "LAW-008-1679cb48f27011444b4ec807",
+    "YGPA-031-baaf3f606ce49cff4ffc6596",
+    "YGPA-027-5a35cf01de7d6c1a204c9ad7",
+    "MOF-3989-163d0a4ed7a91bd551ceaf5f"
+   ]
+  },
+  {
+   "id": "l02",
+   "group": "law",
+   "question": "위험물 실은 배가 항구에 들어오려면 뭘 해야 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.706,
+   "top_docs": [
+    "LAW-009",
+    "LAW-007",
+    "YGPA-031",
+    "MOF-3855",
+    "YGPA-B198-2449E51A"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.42,
+   "total_s": 4.81,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.08,
+    "select_s": 1.19,
+    "gate_s": 0.46,
+    "first_token_s": 2.42,
+    "llm_s": 2.85,
+    "total_s": 4.81
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "위험물을 실은 선박이 무역항의 수상구역등으로 들어오려면 24시간 전에 위험물 반입신고서 등을 제출해야 합니다[1].\n\n1. 별지 제10호서식의 위험물 반입신고서를 제출합니다[1]\n2. 별지 제11호서식의 위험물 일람표를 제출합니다[1]\n3. 별지 제11호의2서식의 화물적부도를 제출합니다[1]\n4. 관리청은 신고 내용을 검토하여 이 법에 적합하면 신고를 수리합니다[2]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-009-b17fb0e47ef825c0f130303d",
+     "LAW-007-1d0445b40a7b8f5b13a765ce",
+     "YGPA-031-fe78b85a69649589bf8b3d0e",
+     "MOF-3855-1e738d1e3316790242c0fc6d",
+     "YGPA-B198-2449E51A-2b9c621bd04eabb7dcf7a289"
+    ],
+    "read_chars": 3342,
+    "select": {
+     "lines": 56,
+     "picked": 8,
+     "sources": [
+      1,
+      2
+     ],
+     "chars": 1033
+    }
+   },
+   "source_chunks": [
+    "LAW-009-b17fb0e47ef825c0f130303d",
+    "LAW-007-1d0445b40a7b8f5b13a765ce",
+    "YGPA-031-fe78b85a69649589bf8b3d0e",
+    "MOF-3855-1e738d1e3316790242c0fc6d",
+    "YGPA-B198-2449E51A-2b9c621bd04eabb7dcf7a289"
+   ]
+  },
+  {
+   "id": "l03",
+   "group": "law",
+   "question": "항구 안에서 배 용접 수리해도 되나요?",
+   "answer_type": "answer",
+   "top1_score": 0.633,
+   "top_docs": [
+    "LAW-007",
+    "LAW-012",
+    "YGPA-B198-94970DEA",
+    "YGPA-B198-83AF8509",
+    "YGPA-B198-4015E22B"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.33,
+   "total_s": 5.86,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.58,
+    "rerank_s": 0.07,
+    "select_s": 1.05,
+    "gate_s": 0.34,
+    "first_token_s": 2.33,
+    "llm_s": 4.1,
+    "total_s": 5.86
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항구 내에서 선박의 용접 수리는 특정 조건을 충족할 경우에만 가능합니다[1][2].\n\n1. 위험물운송선박이거나 총톤수 20톤 이상의 선박은 관리청의 허가를 받아야 합니다[1].  \n2. 위험물운송선박이 아닌 총톤수 20톤 이상의 선박은 위험구역 외부에서 수리할 경우 관리청에 신고해야 합니다[1].  \n3. 화약류나 인화성 물질이 적재되거나 저장된 선박에서는 공사를 해서는 안 됩니다[2].  \n4. 위험물이 적재되거나 저장된 화물창이나 구획에서는 공사를 해서는 안 되며, 사전에 폭발 또는 화재의 위험이 없는지 확인해야 합니다[2].  \n5. 수리 중인 선박은 관리청이 지정한 장소에 정박하거나 계류해야 합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-007-eca7046411c43b3b5730a2c0",
+     "LAW-012-00975afc385dcdb0ce94844b",
+     "YGPA-B198-94970DEA-e02b481286e03071964a28eb",
+     "YGPA-B198-83AF8509-0f5e6c7bc1be06f01c303a63",
+     "YGPA-B198-4015E22B-d2ea449d7727ef02cfd2f2f3"
+    ],
+    "read_chars": 2485,
+    "select": {
+     "lines": 29,
+     "picked": 10,
+     "sources": [
+      1,
+      2
+     ],
+     "chars": 1762
+    }
+   },
+   "source_chunks": [
+    "LAW-007-eca7046411c43b3b5730a2c0",
+    "LAW-012-00975afc385dcdb0ce94844b",
+    "YGPA-B198-94970DEA-e02b481286e03071964a28eb",
+    "YGPA-B198-83AF8509-0f5e6c7bc1be06f01c303a63",
+    "YGPA-B198-4015E22B-d2ea449d7727ef02cfd2f2f3"
+   ]
+  },
+  {
+   "id": "l04",
+   "group": "law",
+   "question": "예선은 꼭 써야 하는 건가요?",
+   "answer_type": "answer",
+   "top1_score": 0.567,
+   "top_docs": [
+    "LAW-007",
+    "LAW-007",
+    "MOF-3863",
+    "MOF-3864",
+    "YGPA-033"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 5.11,
+   "total_s": 7.1,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.74,
+    "rerank_s": 0.1,
+    "select_s": 3.13,
+    "gate_s": 1.09,
+    "first_token_s": 5.11,
+    "llm_s": 3.08,
+    "total_s": 7.1
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "예선을 사용해야 하는지 여부는 선박의 규모와 구조에 따라 달라집니다[1][3].\n\n1. 총톤수 1,500톤 이상(위험화물 취급선박은 1,000톤 이상)이거나, 선박의 구조로 보아 예선사용이 필요한 경우 예선을 사용해야 합니다[3].\n2. 예선사용이 필요하지 않은 선박은 예선을 사용하지 않을 수 있습니다[3].\n3. 예선사용을 면제받으려면 「예선운영 및 업무처리요령」 [별지 제1호] 서식의 예선사용 면제신청서를 관할 지방청장에게 제출해야 합니다[3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-007-b64e67bd24ebc3a9ebe710ec",
+     "LAW-007-7b20aa7dd9f9463df858a708",
+     "MOF-3863-521c0a3f95b0b90a5748d716",
+     "MOF-3864-a1db590c2ff7c7f6cc719fd1",
+     "YGPA-033-dbcff159e4caf64557791b92"
+    ],
+    "read_chars": 8903,
+    "select": {
+     "lines": 222,
+     "picked": 6,
+     "sources": [
+      1,
+      3
+     ],
+     "chars": 880
+    }
+   },
+   "source_chunks": [
+    "LAW-007-b64e67bd24ebc3a9ebe710ec",
+    "LAW-007-7b20aa7dd9f9463df858a708",
+    "MOF-3863-521c0a3f95b0b90a5748d716",
+    "MOF-3864-a1db590c2ff7c7f6cc719fd1",
+    "YGPA-033-dbcff159e4caf64557791b92"
+   ]
+  },
+  {
+   "id": "l05",
+   "group": "law",
+   "question": "항만시설을 쓰려면 어떤 방법들이 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.734,
+   "top_docs": [
+    "LAW-005",
+    "LAW-001",
+    "YGPA-032",
+    "YGPA-B198-B2595C43",
+    "YGPA-B198-5EDD3639"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.45,
+   "total_s": 5.54,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.08,
+    "select_s": 1.21,
+    "gate_s": 0.42,
+    "first_token_s": 2.45,
+    "llm_s": 3.55,
+    "total_s": 5.54
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항만시설을 사용하려면 공사로부터 사용승낙을 획득하거나, 공사와 사용계약 또는 임대차계약을 체결하거나, 공사에 대한 신고를 해야 합니다[1].\n\n1. 공사로부터 사용승낙을 획득[1]\n2. 공사와 사용계약 또는 임대차계약을 체결[1]\n3. 공사에 대한 신고를 하여 사용[1]\n4. 관리청의 사용허가를 받거나, 관리청과 임대계약을 체결[2]\n5. 항만시설운영자와 임대계약을 체결[2]\n6. 사용허가를 받은 자와 임대계약을 체결[2]\n7. 임대계약자로부터 승낙을 받음[2]\n8. 공사 사장에게 사용신청하여 승낙을 받거나 사용신고를 함[3]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-005-66223e52a6dac4c691e7f666",
+     "LAW-001-c86e7c1bee307ea11710959a",
+     "YGPA-032-461e1fcca3957506bb7b20d2",
+     "YGPA-B198-B2595C43-b0325a823e3e643cb0c87fa1",
+     "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40"
+    ],
+    "read_chars": 3154,
+    "select": {
+     "lines": 53,
+     "picked": 13,
+     "sources": [
+      1,
+      2,
+      3
+     ],
+     "chars": 1159
+    }
+   },
+   "source_chunks": [
+    "LAW-005-66223e52a6dac4c691e7f666",
+    "LAW-001-c86e7c1bee307ea11710959a",
+    "YGPA-032-461e1fcca3957506bb7b20d2",
+    "YGPA-B198-B2595C43-b0325a823e3e643cb0c87fa1",
+    "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40"
+   ]
+  },
+  {
+   "id": "l06",
+   "group": "law",
+   "question": "항만시설 전용사용 허가는 최대 몇 년까지 받을 수 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.669,
+   "top_docs": [
+    "LAW-010",
+    "LAW-003",
+    "YGPA-032",
+    "YGPA-032",
+    "LAW-006"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.81,
+   "total_s": 3.22,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.09,
+    "select_s": 1.45,
+    "gate_s": 0.57,
+    "first_token_s": 2.81,
+    "llm_s": 0.99,
+    "total_s": 3.22
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항만시설 전용사용 허가는 5년 이내의 기간으로 받을 수 있습니다[1][3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-010-0324cd9294f1311898d07b3a",
+     "LAW-003-b9e23c1ea438f55204003dd5",
+     "YGPA-032-461e1fcca3957506bb7b20d2",
+     "YGPA-032-9acc707ad872a9f43a015e73",
+     "LAW-006-b9e6998363bac553fd1f7eec"
+    ],
+    "read_chars": 4643,
+    "select": {
+     "lines": 66,
+     "picked": 2,
+     "sources": [
+      1,
+      3
+     ],
+     "chars": 676
+    }
+   },
+   "source_chunks": [
+    "LAW-010-0324cd9294f1311898d07b3a",
+    "LAW-003-b9e23c1ea438f55204003dd5",
+    "YGPA-032-461e1fcca3957506bb7b20d2",
+    "YGPA-032-9acc707ad872a9f43a015e73",
+    "LAW-006-b9e6998363bac553fd1f7eec"
+   ]
+  },
+  {
+   "id": "l07",
+   "group": "law",
+   "question": "임대계약자한테 사용 승낙 받았으면 언제까지 신고해야 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.738,
+   "top_docs": [
+    "YGPA-032",
+    "LAW-010",
+    "LAW-002",
+    "YGPA-032",
+    "LAW-015"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.27,
+   "total_s": 3.64,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.57,
+    "rerank_s": 0.07,
+    "select_s": 1.2,
+    "gate_s": 0.4,
+    "first_token_s": 2.27,
+    "llm_s": 1.77,
+    "total_s": 3.64
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "임대계약자의 사용승낙을 받은 경우, 사용승낙을 받은 날부터 14일 이내에 항만관리청 또는 항만시설운영자에게 신고해야 합니다[2][3].\n\n1. 사용승낙을 받은 날부터 14일 이내에 인적사항과 사용 항만시설의 규모를 신고합니다[2][3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-112bfd6e98b16827f1afccf5",
+     "LAW-010-93c779be6bf2029e2b0ce31d",
+     "LAW-002-f61ebec3e94216c533068a45",
+     "YGPA-032-edfc4b05d4fb049c6c382fb6",
+     "LAW-015-e602da3cbdc4fd81e86af281"
+    ],
+    "read_chars": 2790,
+    "select": {
+     "lines": 43,
+     "picked": 4,
+     "sources": [
+      2,
+      3
+     ],
+     "chars": 564
+    }
+   },
+   "source_chunks": [
+    "YGPA-032-112bfd6e98b16827f1afccf5",
+    "LAW-010-93c779be6bf2029e2b0ce31d",
+    "LAW-002-f61ebec3e94216c533068a45",
+    "YGPA-032-edfc4b05d4fb049c6c382fb6",
+    "LAW-015-e602da3cbdc4fd81e86af281"
+   ]
+  },
+  {
+   "id": "l08",
+   "group": "law",
+   "question": "항만공사는 법적으로 어떤 사업을 할 수 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.678,
+   "top_docs": [
+    "LAW-004",
+    "LAW-002",
+    "YGPA-B198-C9851D42",
+    "YGPA-B198-5EDD3639"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 13,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.9,
+   "total_s": 6.37,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.09,
+    "select_s": 0.69,
+    "gate_s": 0.29,
+    "first_token_s": 1.9,
+    "llm_s": 4.89,
+    "total_s": 6.37
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "YGPA는 항만공사법 제8조에 따라 다음 사업을 수행할 수 있습니다[1].\n\n1. 항만시설의 신설, 개축, 유지, 보수, 준설, 경비, 보안, 화물관리, 여객터미널 운영 등 항만 관리 및 운영 사업  \n2. 항만배후단지 개발사업  \n3. 항만재개발사업  \n4. 마리나항만시설의 조성 및 관리·운영 사업  \n5. 물류시설 운영업  \n6. 항만 조성 및 관리·운영 관련 위탁사업  \n7. 재생에너지 설비, 연료전지, 수소에너지 설비의 설치 및 관리·운영 사업  \n8. 항만 관련 조사·연구, 기술개발, 인력양성 사업  \n9. 항만구역 외 근린생활시설 및 복리시설 건설 및 운영 사업  \n10. 남북 간 항만 교류 및 협력사업  \n11. 여수세계박람회 사후활용 관련 사업  \n12. 외국 항만 조성 및 관리·운영 사업  \n13. 위 사업과 관련된 부대사업의 직접시행, 출자 또는 출연  \n\nYGPA는 항만법 시행령 제23조에 따라 항만 관련 대행사업도 수행할 수 있습니다[2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-004-2f4da4f84165b97018df0485",
+     "LAW-002-5b3bbd44219ad151a337213b",
+     "YGPA-B198-C9851D42-8c83e707d0149abec6f238c7",
+     "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40"
+    ],
+    "read_chars": 1974,
+    "select": {
+     "lines": 28,
+     "picked": 12,
+     "sources": [
+      1
+     ],
+     "chars": 1122
+    }
+   },
+   "source_chunks": [
+    "LAW-004-2f4da4f84165b97018df0485",
+    "LAW-002-5b3bbd44219ad151a337213b",
+    "YGPA-B198-C9851D42-8c83e707d0149abec6f238c7",
+    "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40"
+   ]
+  },
+  {
+   "id": "l09",
+   "group": "law",
+   "question": "항만공사가 받을 수 있는 사용료랑 임대료에는 뭐가 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.75,
+   "top_docs": [
+    "LAW-011",
+    "LAW-011",
+    "YGPA-032",
+    "YGPA-B198-5FAEE64C",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.3,
+   "total_s": 4.65,
+   "timings": {
+    "embed_s": 0.07,
+    "search_s": 0.64,
+    "rerank_s": 0.08,
+    "select_s": 1.04,
+    "gate_s": 0.39,
+    "first_token_s": 2.3,
+    "llm_s": 2.82,
+    "total_s": 4.65
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "항만공사가 징수할 수 있는 사용료 및 임대료는 사용 목적에 따라 구분됩니다[1].\n\n1. 사용료는 선박료, 화물료, 여객터미널이용료, 항만시설 전용사용료 등이 있습니다[1]\n2. 임대료는 부두시설, 하역장비, 창고시설, 컨테이너 조작장, 항만배후단지, 항만시설 외의 토지·건물 등에 대한 것이 있습니다[1]\n3. 항만구역 내 시설은 사용료로, 특정 조건에 따라 임대료로 징수할 수 있습니다[2]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-011-efe527fa4eb0e587cc3536d6",
+     "LAW-011-36a44cbaa6f0624cc1e9d7e6",
+     "YGPA-032-d3c863ae0c977c97f9aa968b",
+     "YGPA-B198-5FAEE64C-25bfde9733798c043031a51a",
+     "YGPA-032-915b590742cff90ebddf3431"
+    ],
+    "read_chars": 2549,
+    "select": {
+     "lines": 62,
+     "picked": 9,
+     "sources": [
+      1,
+      2
+     ],
+     "chars": 970
+    }
+   },
+   "source_chunks": [
+    "LAW-011-efe527fa4eb0e587cc3536d6",
+    "LAW-011-36a44cbaa6f0624cc1e9d7e6",
+    "YGPA-032-d3c863ae0c977c97f9aa968b",
+    "YGPA-B198-5FAEE64C-25bfde9733798c043031a51a",
+    "YGPA-032-915b590742cff90ebddf3431"
+   ]
+  },
+  {
+   "id": "l10",
+   "group": "law",
+   "question": "항만시설 사용료 감면받을 수 있는 경우가 있나요?",
+   "answer_type": "answer",
+   "top1_score": 0.758,
+   "top_docs": [
+    "LAW-010",
+    "YGPA-032",
+    "LAW-005",
+    "YGPA-032",
+    "YGPA-B198-5FAEE64C"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.78,
+   "total_s": 9.83,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.08,
+    "select_s": 1.95,
+    "gate_s": 0.63,
+    "first_token_s": 3.78,
+    "llm_s": 7.1,
+    "total_s": 9.83
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "항만시설 사용료의 감면 또는 면제를 받을 수 있는 경우는 여러 가지가 있습니다.  \n\n1. 군함, 관공선, 해양사고 피하기 위해 기항한 선박 등은 사용료 전부가 면제됩니다[2].  \n2. 외국의 군함, 행정선, 탐사선, 실습선 등은 외국과의 상호주의 원칙에 따라 사용료가 면제됩니다[3].  \n3. 선박 수리를 위해 사용하는 경우는 사용료가 면제됩니다[3].  \n4. 해양수산부의 항만 내 친환경 선박연료 공급 실증사업을 위해 입출항하는 선박은 감면율 50% 또는 100%가 적용됩니다[2].  \n5. 2024년 12월 31일까지 육상전원공급장치를 이용하는 외항선은 감면율 100%가 적용됩니다. 단, 항차에만 적용됩니다[4].  \n6. 연안컨테이너전용선, LNG 연료를 사용하는 내항화물선 등은 감면율 100%가 적용됩니다[4].  \n7. 국가 또는 지방자치단체가 행정목적을 위해 사용하는 경우는 사용료 전부 또는 일부가 면제됩니다[3].  \n8. 수산업협동조합이 소유한 선박, 5톤 미만 소형선, 급유만을 위해 접안한 신조선 등은 감면율 100%가 적용됩니다[4].  \n9. 항만 내 친환경 선박연료 공급 실증사업 수행을 위해 입출항하는 선박은 감면율 50% 또는 100%가 적용됩니다[2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-010-e6556a83720f77c9c1975258",
+     "YGPA-032-9c4fd29f97362a4982e5df44",
+     "LAW-005-dc0f5021eef676bfd4c8af06",
+     "YGPA-032-ead0bf860ab0d2b88b94a894",
+     "YGPA-B198-5FAEE64C-25bfde9733798c043031a51a"
+    ],
+    "read_chars": 4811,
+    "select": {
+     "lines": 109,
+     "picked": 88,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "chars": 3268
+    }
+   },
+   "source_chunks": [
+    "LAW-010-e6556a83720f77c9c1975258",
+    "YGPA-032-9c4fd29f97362a4982e5df44",
+    "LAW-005-dc0f5021eef676bfd4c8af06",
+    "YGPA-032-ead0bf860ab0d2b88b94a894",
+    "YGPA-B198-5FAEE64C-25bfde9733798c043031a51a"
+   ]
+  },
+  {
+   "id": "l11",
+   "group": "law",
+   "question": "여수광양항만공사 관할 구역이 어디까지예요?",
+   "answer_type": "answer",
+   "top1_score": 0.681,
+   "top_docs": [
+    "YGPA-F3D94F75F06",
+    "YGPA-B416-718507E1",
+    "YGPA-241",
+    "YGPA-223",
+    "MOF-3837"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 5.61,
+   "total_s": 6.36,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.57,
+    "rerank_s": 0.09,
+    "select_s": 4.11,
+    "gate_s": 0.78,
+    "first_token_s": 5.61,
+    "llm_s": 1.53,
+    "total_s": 6.36
+   },
+   "checks": {
+    "type": true,
+    "retrieval": false,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "여수광양항만공사의 관할 구역은 전라남도 여수시 율촌면 중흥동 3단계 준설토 투기장 일원입니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-F3D94F75F06-6bc3ed18be90e5589f79e549",
+     "YGPA-B416-718507E1-8980d3f5718b21292462eac1",
+     "YGPA-241-3d9d15906984ee9ef00034c5",
+     "YGPA-223-5c8a6b99c9058678e53fb3d0",
+     "MOF-3837-d90d8e20a18d0a78412f6aa1"
+    ],
+    "read_chars": 5459,
+    "select": {
+     "lines": 342,
+     "picked": 101,
+     "sources": [
+      1
+     ],
+     "chars": 1313
+    }
+   },
+   "source_chunks": [
+    "YGPA-F3D94F75F06-6bc3ed18be90e5589f79e549",
+    "YGPA-B416-718507E1-8980d3f5718b21292462eac1",
+    "YGPA-241-3d9d15906984ee9ef00034c5",
+    "YGPA-223-5c8a6b99c9058678e53fb3d0",
+    "MOF-3837-d90d8e20a18d0a78412f6aa1"
+   ]
+  },
+  {
+   "id": "l12",
+   "group": "law",
+   "question": "정박지 말고 아무 데나 배 세워도 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.591,
+   "top_docs": [
+    "LAW-031",
+    "YGPA-031",
+    "LAW-008",
+    "YGPA-031",
+    "YGPA-B198-5EDD3639"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.96,
+   "total_s": 2.77,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.64,
+    "rerank_s": 0.08,
+    "select_s": 0.84,
+    "gate_s": 0.34,
+    "first_token_s": 1.96,
+    "llm_s": 1.15,
+    "total_s": 2.77
+   },
+   "checks": {
+    "type": true,
+    "retrieval": false,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "항만 내 정박은 정박지 외에는 허용되지 않습니다. 통항분리수역과 그 출입구 부근에 정박하는 것도 금지되어 있습니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-031-b7b5637caed7547de0fe379f",
+     "YGPA-031-e47ce32ec5ff173e42c63aa0",
+     "LAW-008-5704a56df61cd9c29c94f0a7",
+     "YGPA-031-0bae2cf29e07b065f6ea959e",
+     "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40"
+    ],
+    "read_chars": 2443,
+    "select": {
+     "lines": 44,
+     "picked": 2,
+     "sources": [
+      1
+     ],
+     "chars": 385
+    }
+   },
+   "source_chunks": [
+    "LAW-031-b7b5637caed7547de0fe379f",
+    "YGPA-031-e47ce32ec5ff173e42c63aa0",
+    "LAW-008-5704a56df61cd9c29c94f0a7",
+    "YGPA-031-0bae2cf29e07b065f6ea959e",
+    "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40"
+   ]
+  },
+  {
+   "id": "l13",
+   "group": "law",
+   "question": "항로에 배를 정박해도 되나요?",
+   "answer_type": "answer",
+   "top1_score": 0.704,
+   "top_docs": [
+    "LAW-007",
+    "YGPA-B198-61E9A76D",
+    "LAW-007",
+    "YGPA-B198-94970DEA",
+    "YGPA-B198-5EDD3639"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.85,
+   "total_s": 3.79,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.57,
+    "rerank_s": 0.06,
+    "select_s": 0.84,
+    "gate_s": 0.25,
+    "first_token_s": 1.85,
+    "llm_s": 2.27,
+    "total_s": 3.79
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항로에 선박을 정박하거나 정류시키는 것은 일반적으로 금지되어 있습니다[1]. 다만, 특정한 사유가 있는 경우 예외로 허용될 수 있습니다[1].\n\n1. 해양사고를 피하기 위한 경우 등 제6조제2항 각 호에 해당하는 사유로 항로에 정박하거나 정류할 수 있습니다[3].\n2. 제6조제2항제1호부터 제3호까지의 사유로 정박하거나 정류할 경우, 관리청에 신고해야 합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-007-e98b9736f7d8019b548a7066",
+     "YGPA-B198-61E9A76D-46be1d57730d8f136413d1ec",
+     "LAW-007-b0e85c12629916216fc1cd01",
+     "YGPA-B198-94970DEA-e02b481286e03071964a28eb",
+     "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40"
+    ],
+    "read_chars": 1613,
+    "select": {
+     "lines": 22,
+     "picked": 6,
+     "sources": [
+      1,
+      3
+     ],
+     "chars": 607
+    }
+   },
+   "source_chunks": [
+    "LAW-007-e98b9736f7d8019b548a7066",
+    "YGPA-B198-61E9A76D-46be1d57730d8f136413d1ec",
+    "LAW-007-b0e85c12629916216fc1cd01",
+    "YGPA-B198-94970DEA-e02b481286e03071964a28eb",
+    "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40"
+   ]
+  },
+  {
+   "id": "l14",
+   "group": "law",
+   "question": "항만에 폐기물 버리면 어떻게 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.639,
+   "top_docs": [
+    "LAW-007",
+    "LAW-001",
+    "YGPA-B198-BA1B4A27",
+    "YGPA-B198-94970DEA",
+    "YGPA-031"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.92,
+   "total_s": 4.42,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.57,
+    "rerank_s": 0.08,
+    "select_s": 0.87,
+    "gate_s": 0.27,
+    "first_token_s": 1.92,
+    "llm_s": 2.85,
+    "total_s": 4.42
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "항만에 폐기물을 버리면 관리청은 폐기물을 버린 자에게 그 폐기물을 제거할 것을 명할 수 있습니다[1].\n\n1. 인체급성유해성물질, 인체만성유해성물질, 생태유해성물질이나 동물의 사체를 버리는 행위는 금지됩니다[2].\n2. 다량의 토석이나 쓰레기를 버리는 등 항만의 깊이에 영향을 줄 우려가 있는 행위도 금지됩니다[2].\n3. 항만의 보전 또는 사용에 지장을 줄 우려가 있는 행위는 대통령령으로 정하는 바에 따라 금지됩니다[2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-007-fd599c0379de9a1ea50b8977",
+     "LAW-001-3cd6414c0ebb4297b1ab1a25",
+     "YGPA-B198-BA1B4A27-01112275a555bf01f80d5c78",
+     "YGPA-B198-94970DEA-e02b481286e03071964a28eb",
+     "YGPA-031-ddcb8f0fe07204d8ed41d5aa"
+    ],
+    "read_chars": 1674,
+    "select": {
+     "lines": 26,
+     "picked": 4,
+     "sources": [
+      1,
+      2
+     ],
+     "chars": 623
+    }
+   },
+   "source_chunks": [
+    "LAW-007-fd599c0379de9a1ea50b8977",
+    "LAW-001-3cd6414c0ebb4297b1ab1a25",
+    "YGPA-B198-BA1B4A27-01112275a555bf01f80d5c78",
+    "YGPA-B198-94970DEA-e02b481286e03071964a28eb",
+    "YGPA-031-ddcb8f0fe07204d8ed41d5aa"
+   ]
+  },
+  {
+   "id": "l15",
+   "group": "law",
+   "question": "선박입출항료는 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.718,
+   "top_docs": [
+    "LAW-010",
+    "YGPA-B416-7ADEF4D7",
+    "YGPA-032",
+    "LAW-010",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 4.71,
+   "total_s": 5.25,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.11,
+    "select_s": 2.97,
+    "gate_s": 0.93,
+    "first_token_s": 4.71,
+    "llm_s": 1.47,
+    "total_s": 5.25
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "선박입출항료는 1톤당 135원입니다[1][3].\n\n1. 수역시설 중 항로, 선회장, 외곽시설, 표지사용료가 포함됩니다[1][3]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-010-671e380bacd427b19a02c0ec",
+     "YGPA-B416-7ADEF4D7-fb29fd7118e69127bca1efb6",
+     "YGPA-032-aeeee85f4407608d88395bff",
+     "LAW-010-335a617e0a79ea5cd914c23e",
+     "YGPA-032-70525631633a6289f3bdcfce"
+    ],
+    "read_chars": 6731,
+    "select": {
+     "lines": 206,
+     "picked": 19,
+     "sources": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "chars": 934
+    }
+   },
+   "source_chunks": [
+    "LAW-010-671e380bacd427b19a02c0ec",
+    "YGPA-B416-7ADEF4D7-fb29fd7118e69127bca1efb6",
+    "YGPA-032-aeeee85f4407608d88395bff",
+    "LAW-010-335a617e0a79ea5cd914c23e",
+    "YGPA-032-70525631633a6289f3bdcfce"
+   ]
+  }
+ ]
+}

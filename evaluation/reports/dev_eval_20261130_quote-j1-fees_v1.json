@@ -1,0 +1,448 @@
+{
+ "dataset": "dev_questions_fees_v1.jsonl",
+ "index_version": "bge-m3-dense-afcb8083efbe",
+ "run_at": "2026-11-29T16:54:43.316235+00:00",
+ "summary": {
+  "retrieval": "6/6",
+  "retrieval@1": "4/6",
+  "type": "6/6",
+  "buttons": "6/6",
+  "mention": "5/6",
+  "lead": "0/0",
+  "absent": "0/0",
+  "contact_btn": "0/0",
+  "contact": "0/0",
+  "type_by_group": {
+   "fee": "6/6"
+  },
+  "uncited_lines_total": 0,
+  "violations_total": 0,
+  "unsupported_numbers_total": 0,
+  "first_token_s": {
+   "mean": 5.87,
+   "median": 5.52,
+   "max": 9.53
+  },
+  "format_fail": 0,
+  "blocked": 0,
+  "dropped_lines": 0,
+  "dropped_sentences": 0,
+  "stripped_citations": 3,
+  "moved_citations": 6,
+  "kept_openers": 0,
+  "read_error": 0,
+  "unknown": 0,
+  "total_s_mean": 5.87
+ },
+ "rows": [
+  {
+   "id": "f01",
+   "group": "fee",
+   "question": "여수광양항에 일반화물 외항선으로 들어올 때 화물입출항료가 1톤당 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.817,
+   "top_docs": [
+    "YGPA-032",
+    "LAW-010",
+    "MOF-3869",
+    "YGPA-032",
+    "YGPA-B416-6C5B0FA3"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 9.53,
+   "total_s": 9.53,
+   "timings": {
+    "embed_s": 0.8,
+    "search_s": 5.08,
+    "rerank_s": 0.15,
+    "gate_s": 0.93,
+    "llm_s": 3.49,
+    "first_token_s": 9.53,
+    "total_s": 9.53
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "일반화물 외항선의 화물입출항료는 1톤당 194원입니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-70525631633a6289f3bdcfce",
+     "LAW-010-671e380bacd427b19a02c0ec",
+     "MOF-3869-f2a82f3d50f68604529d0e63",
+     "YGPA-032-05a9ab42283bb754e9cecbdd",
+     "YGPA-B416-6C5B0FA3-0eaab58411e0c397a9303190"
+    ],
+    "read_chars": 6607,
+    "quotes": {
+     "kept": 1,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "YGPA-032-70525631633a6289f3bdcfce"
+   ]
+  },
+  {
+   "id": "f02",
+   "group": "fee",
+   "question": "컨테이너 외항화물 화물입출항료는 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.774,
+   "top_docs": [
+    "YGPA-032",
+    "YGPA-032",
+    "LAW-010",
+    "LAW-010",
+    "YGPA-B416-6C5B0FA3"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 5.34,
+   "total_s": 5.34,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.66,
+    "rerank_s": 0.09,
+    "gate_s": 0.86,
+    "llm_s": 4.53,
+    "first_token_s": 5.34,
+    "total_s": 5.34
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "컨테이너 외항화물의 화물입출항료는 2,742원/1TEU이며, 감면율 50%가 적용됩니다[1].\n\n1. 외항 컨테이너화물의 기본 요율은 2,742원/1TEU입니다[1].\n2. 외항 컨테이너화물에는 감면율 50%가 적용됩니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-70525631633a6289f3bdcfce",
+     "YGPA-032-05a9ab42283bb754e9cecbdd",
+     "LAW-010-77bf20eebf210c63432e3e79",
+     "LAW-010-671e380bacd427b19a02c0ec",
+     "YGPA-B416-6C5B0FA3-0eaab58411e0c397a9303190"
+    ],
+    "read_chars": 6390,
+    "quotes": {
+     "kept": 3,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 1,
+     "moved": 2,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "YGPA-032-70525631633a6289f3bdcfce"
+   ]
+  },
+  {
+   "id": "f03",
+   "group": "fee",
+   "question": "크루즈선은 선박입출항료 감면받을 수 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.682,
+   "top_docs": [
+    "LAW-010",
+    "YGPA-B416-7ADEF4D7",
+    "LAW-010",
+    "YGPA-032",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 6.0,
+   "total_s": 6.0,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.64,
+    "rerank_s": 0.08,
+    "gate_s": 0.96,
+    "llm_s": 5.23,
+    "first_token_s": 6.0,
+    "total_s": 6.0
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "크루즈선은 입항 형태에 따라 선박입출항료의 30~50% 감면을 받을 수 있습니다[1].\n\n1. 15시 이전에 입항하여 다음 날 15시 이후 출항하는 경우 50% 감면[1]  \n2. 1개 항차 내에 국내 항만에 2회 이상 기항하는 경우 50% 감면[1]  \n3. 국내 항만을 모항으로 하는 경우 50% 감면[1]  \n4. 2026년 12월 31일까지 적용되는 30% 감면[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-010-335a617e0a79ea5cd914c23e",
+     "YGPA-B416-7ADEF4D7-fb29fd7118e69127bca1efb6",
+     "LAW-010-7215da8f8cdf8e406bd53883",
+     "YGPA-032-5118305b7b03a858eb7ab55d",
+     "YGPA-032-2b3a60697e095ca3fc1dbcc1"
+    ],
+    "read_chars": 7135,
+    "quotes": {
+     "kept": 5,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "YGPA-B416-7ADEF4D7-fb29fd7118e69127bca1efb6"
+   ]
+  },
+  {
+   "id": "f04",
+   "group": "fee",
+   "question": "광양항 컨테이너 전용 외항선 입출항료 50% 감면 지금도 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.754,
+   "top_docs": [
+    "YGPA-B416-6C5B0FA3",
+    "YGPA-186",
+    "YGPA-032",
+    "YGPA-B416-6C5B0FA3",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 5.69,
+   "total_s": 5.69,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.11,
+    "gate_s": 0.65,
+    "llm_s": 4.87,
+    "first_token_s": 5.69,
+    "total_s": 5.69
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": false,
+    "buttons": true
+   },
+   "answer": "광양항 기항 컨테이너 전용 외항선의 입출항료 50% 감면은 2026년 기준으로 적용됩니다[1].\n\n1. 입출항시마다 20TEU 이상 수송하는 컨테이너 전용 외항선이 대상입니다[1].\n2. 감면율은 선박입출항료, 접안료, 정박료 20% 감면, 화물입출항료 50% 감면입니다[1].\n3. 감면 기간은 2026년 현재까지 유효합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-B416-6C5B0FA3-0eaab58411e0c397a9303190",
+     "YGPA-186-8a48fa768289f09f40972883",
+     "YGPA-032-2b3a60697e095ca3fc1dbcc1",
+     "YGPA-B416-6C5B0FA3-47fd2689cbeabc6cc1e52943",
+     "YGPA-032-5118305b7b03a858eb7ab55d"
+    ],
+    "read_chars": 4609,
+    "quotes": {
+     "kept": 4,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 3,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 1,
+     "moved": 4,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "YGPA-B416-6C5B0FA3-0eaab58411e0c397a9303190"
+   ]
+  },
+  {
+   "id": "f05",
+   "group": "fee",
+   "question": "접안료 최저액이 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.549,
+   "top_docs": [
+    "LAW-010",
+    "YGPA-032",
+    "YGPA-012",
+    "YGPA-012",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 4.41,
+   "total_s": 4.41,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.11,
+    "gate_s": 0.94,
+    "llm_s": 3.6,
+    "first_token_s": 4.41,
+    "total_s": 4.41
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "접안료 및 정박료의 최저액은 3,000원입니다[1][2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-010-2c0079300b889ba0d345085c",
+     "YGPA-032-9e3d036e9d3ca133b981d6cf",
+     "YGPA-012-a556b26a83bf17ce388ebba4",
+     "YGPA-012-8aa0e6c7a3dc04ade6996736",
+     "YGPA-032-aeeee85f4407608d88395bff"
+    ],
+    "read_chars": 6943,
+    "quotes": {
+     "kept": 1,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 2,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "LAW-010-2c0079300b889ba0d345085c",
+    "YGPA-032-9e3d036e9d3ca133b981d6cf"
+   ]
+  },
+  {
+   "id": "f06",
+   "group": "fee",
+   "question": "항만 창고 쓰면 외항화물은 1㎡에 한 달 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.716,
+   "top_docs": [
+    "YGPA-032",
+    "LAW-010",
+    "LAW-010",
+    "MOF-3843",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 4.27,
+   "total_s": 4.27,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.1,
+    "gate_s": 1.03,
+    "llm_s": 3.48,
+    "first_token_s": 4.27,
+    "total_s": 4.27
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "창고(상옥) 외항화물은 1㎡에 1,029원입니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-7a13a79cf791fc7ab094a546",
+     "LAW-010-d3843f7b27b33af8c61ab597",
+     "LAW-010-671e380bacd427b19a02c0ec",
+     "MOF-3843-bbb4e6b9497a914e0b32e5f8",
+     "YGPA-032-70525631633a6289f3bdcfce"
+    ],
+    "read_chars": 7221,
+    "quotes": {
+     "kept": 1,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "YGPA-032-7a13a79cf791fc7ab094a546"
+   ]
+  }
+ ]
+}

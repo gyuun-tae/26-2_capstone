@@ -1,0 +1,3190 @@
+{
+ "dataset": "dev_questions_v3.jsonl",
+ "index_version": "bge-m3-dense-afcb8083efbe",
+ "run_at": "2026-11-29T13:30:13.449318+00:00",
+ "summary": {
+  "retrieval": "47/49",
+  "retrieval@1": "35/49",
+  "type": "53/57",
+  "buttons": "56/57",
+  "mention": "23/25",
+  "lead": "0/0",
+  "absent": "0/0",
+  "contact_btn": "0/0",
+  "contact": "4/4",
+  "type_by_group": {
+   "answer": "19/19",
+   "clarify": "3/5",
+   "followup": "3/3",
+   "hard": "24/25",
+   "unknown": "4/5"
+  },
+  "uncited_lines_total": 16,
+  "violations_total": 0,
+  "unsupported_numbers_total": 0,
+  "first_token_s": {
+   "mean": 2.61,
+   "median": 2.55,
+   "max": 4.79
+  },
+  "format_fail": 0,
+  "blocked": 0,
+  "dropped_lines": 0,
+  "dropped_sentences": 0,
+  "stripped_citations": 0,
+  "moved_citations": 0,
+  "kept_openers": 0,
+  "read_error": 0,
+  "unknown": 4,
+  "total_s_mean": 4.37
+ },
+ "rows": [
+  {
+   "id": "a01",
+   "group": "answer",
+   "question": "민원 신청하려면 회원가입 꼭 해야 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.678,
+   "top_docs": [
+    "YGPA-001",
+    "YGPA-003",
+    "YGPA-025",
+    "YGPA-F029E8E711F",
+    "YGPA-023"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 4.79,
+   "total_s": 6.08,
+   "timings": {
+    "embed_s": 0.17,
+    "search_s": 1.95,
+    "rerank_s": 0.1,
+    "read_s": 0.0,
+    "gate_s": 1.07,
+    "first_token_s": 4.79,
+    "llm_s": 3.85,
+    "total_s": 6.08
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "네, 민원 신청은 증명서 사실확인을 제외한 모든 서비스를 이용하려면 회원가입이 필요합니다[1].\n\n1. 업체 회원으로 가입합니다[1]\n2. 업체 회원 로그인 후 민원신청 절차를 진행합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-001-ab2283819741243b2e446894",
+     "YGPA-003-5cd3b4c8b9160f64192a7a99",
+     "YGPA-025-de235a77cf2f6fab8e5bc7c9",
+     "YGPA-F029E8E711F-78fabdb43720f76f0e0cc508",
+     "YGPA-023-993b015ea93667ff11ac212d"
+    ],
+    "read_chars": 8910
+   }
+  },
+  {
+   "id": "a02",
+   "group": "answer",
+   "question": "실적증명서 떼려면 어떻게 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.644,
+   "top_docs": [
+    "YGPA-003",
+    "YGPA-004",
+    "LAW-027",
+    "LAW-027",
+    "YGPA-001"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.55,
+   "total_s": 4.43,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.75,
+    "rerank_s": 0.08,
+    "read_s": 0.28,
+    "gate_s": 0.6,
+    "first_token_s": 2.55,
+    "llm_s": 3.27,
+    "total_s": 4.43
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "실적증명서를 발급받으려면 업체회원으로 가입한 후 절차에 따라 신청해야 합니다[1].\n\n1. 업체 회원가입 및 로그인[1]\n2. 증명서 선택 및 실적증명서 정보 입력[1]\n3. 승인부서 검토를 기다림[1]\n4. 승인 후 실적증명서 조회 및 인쇄[1]\n5. 인쇄를 위해서는 해당 프로그램을 설치해야 합니다[1]",
+   "trace": {
+    "read_added": 4,
+    "read_chunks": [
+     "YGPA-003-5cd3b4c8b9160f64192a7a99",
+     "YGPA-004-d38464609e8365682f7da635",
+     "LAW-027-f696d4edd49b2bd84432bbe3",
+     "LAW-027-f94938c4ad7e9ef4d32c9a74",
+     "LAW-027-9f719027f947b186d83af04d",
+     "LAW-027-805d0d6b38e5156d02ce10d1",
+     "LAW-027-e069191d1440fb815837f74f",
+     "LAW-027-d9f361377989cc2be9bfe9da",
+     "YGPA-001-ab2283819741243b2e446894"
+    ],
+    "read_chars": 4479
+   }
+  },
+  {
+   "id": "a03",
+   "group": "answer",
+   "question": "발급받을 수 있는 실적증명서 종류가 뭐가 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.705,
+   "top_docs": [
+    "YGPA-004",
+    "YGPA-003",
+    "YGPA-142",
+    "YGPA-F0D09A996A5",
+    "LAW-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.39,
+   "total_s": 5.2,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.74,
+    "rerank_s": 0.11,
+    "read_s": 0.0,
+    "gate_s": 0.65,
+    "first_token_s": 2.39,
+    "llm_s": 4.3,
+    "total_s": 5.2
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "발급받을 수 있는 실적증명서 종류는 다음과 같습니다[1].\n\n1. 건설공사기성실적증명서[1]  \n2. 전기공사실적증명서[1]  \n3. 시설공사준공실적증명서[1]  \n4. 시공평가결과증명서[1]  \n5. 일반용역실적증명서[1]  \n6. 과업수행참여자(경력증명서)[1]  \n7. 설계등 용역 수행실적확인서[1]  \n8. 기술용역실적증명서[1]  \n9. 물품납품실적증명원[1]  \n10. 선급금 정산확인원[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-004-d38464609e8365682f7da635",
+     "YGPA-003-5cd3b4c8b9160f64192a7a99",
+     "YGPA-142-22b77018ed91de8c50c699b1",
+     "YGPA-F0D09A996A5-0e4f92bddca41e83b839e4d1",
+     "LAW-032-142ae951b1c3d6ccc3b63624"
+    ],
+    "read_chars": 4785
+   }
+  },
+  {
+   "id": "a04",
+   "group": "answer",
+   "question": "축구장 쓰려면 돈 내야 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.661,
+   "top_docs": [
+    "YGPA-005",
+    "YGPA-005",
+    "YGPA-033",
+    "LAW-015",
+    "LAW-011"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "체육시설 예약 문의 061-793-8270"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.41,
+   "total_s": 5.54,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.66,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.7,
+    "first_token_s": 2.41,
+    "llm_s": 4.75,
+    "total_s": 5.54
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "축구장은 이용 요금이 없습니다. 다만, 이용 시간 및 조건은 아래와 같습니다[1].\n\n1. 축구장은 하계/동계 구분 없이 09:00 ~ 18:00 운영됩니다[1].\n2. 평일 및 토·일요일, 주간 이용은 무료개방입니다[1].\n3. 체육시설을 전용으로 사용하려는 경우, 평일 사용은 당일 15시까지, 주말 사용은 사용예정일 직전 금요일 15시까지 예약 신청이 필요합니다[1].\n4. 우천 시 사용이 금지되며, 우천 후 배수시간 3시간 후 사용이 가능합니다[1].\n5. 이용 시간을 준수해야 하며, 초과 사용 시 초과 시간당 사용료가 부과됩니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-005-e29717af8dda7877f4e62829",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-033-dbcff159e4caf64557791b92",
+     "LAW-015-d9691503814730ee2544b1f5",
+     "LAW-011-36a44cbaa6f0624cc1e9d7e6"
+    ],
+    "read_chars": 5545
+   }
+  },
+  {
+   "id": "a05",
+   "group": "answer",
+   "question": "테니스장 하루에 몇 시간까지 예약할 수 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.681,
+   "top_docs": [
+    "YGPA-006",
+    "YGPA-005",
+    "YGPA-005",
+    "YGPA-033",
+    "YGPA-007"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.44,
+   "total_s": 3.53,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.66,
+    "rerank_s": 0.09,
+    "read_s": 0.28,
+    "gate_s": 0.58,
+    "first_token_s": 2.44,
+    "llm_s": 2.46,
+    "total_s": 3.53
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "테니스장은 1계정 당 하루 최대 2시간까지 예약할 수 있습니다[1].\n\n1. 예약 시 1개 코트만 선택할 수 있으며, 코트 2개의 중복 예약은 불가합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-006-f5b15ff37f64ef3e3bf27fba",
+     "YGPA-005-6d07edf5075774907b7201b8",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-033-dbcff159e4caf64557791b92",
+     "YGPA-007-e7d0873485380d6ed84ed56e"
+    ],
+    "read_chars": 4422
+   }
+  },
+  {
+   "id": "a06",
+   "group": "answer",
+   "question": "홍보관 견학 몇 명부터 신청 가능해요?",
+   "answer_type": "answer",
+   "top1_score": 0.647,
+   "top_docs": [
+    "YGPA-007",
+    "YGPA-008",
+    "YGPA-B416-C49B1EE8",
+    "YGPA-B416-A72481F6",
+    "YGPA-021"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "홍보관 문의 061-797-4550"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.36,
+   "total_s": 3.55,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.67,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.68,
+    "first_token_s": 2.36,
+    "llm_s": 2.74,
+    "total_s": 3.55
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 홍보관 예약이 제한됩니다[1].\n\n홍보관 견학은 최소 10명 이상부터 신청 가능합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-007-e7d0873485380d6ed84ed56e",
+     "YGPA-008-9fa1e9c4925f8b60bacdd37b",
+     "YGPA-B416-C49B1EE8-6fa119cf18d46dd8e843077b",
+     "YGPA-B416-A72481F6-47ad86ab46a04531ce782dda",
+     "YGPA-021-2d50491d34b4578f2f0cdc5e"
+    ],
+    "read_chars": 5209
+   }
+  },
+  {
+   "id": "a07",
+   "group": "answer",
+   "question": "배 타고 항만 구경하는 프로그램 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.606,
+   "top_docs": [
+    "YGPA-008",
+    "LAW-001",
+    "YGPA-B198-5EDD3639",
+    "YGPA-244",
+    "YGPA-243"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "항만안내선 담당 061-797-4344"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.64,
+   "total_s": 8.44,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.58,
+    "rerank_s": 0.07,
+    "read_s": 0.0,
+    "gate_s": 0.83,
+    "first_token_s": 2.64,
+    "llm_s": 7.72,
+    "total_s": 8.44
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 항만안내선 예약이 제한됩니다[1].\n\n여수광양항만공사에서는 월드마린호를 이용한 항만견학 프로그램을 운영하고 있습니다[1]. 매주 화요일과 목요일에 광양항 컨테이너부두에서 출발하여 묘도 항만재개발지역 및 포스코 광양제철소 등을 돌아볼 수 있습니다[1].\n\n1. 견학일정은 매주 화요일과 목요일 10:00 ~ 11:00, 14:00 ~ 15:00이며, 최소 17명 ~ 최대 26명이 승선할 수 있습니다[1].\n2. 일반시민 누구나 신청 가능하며, 미취학 아동의 경우 2명당 보호자 1명이 동행해야 합니다[1].\n3. 견학 신청 후 예약 확정을 받아야 하며, 견학일정 5분 전까지 승선장소로 집결해야 합니다[1].\n4. 승선장소는 광양항 컨테이너 관용선부두(전라남도 광양시 컨부두로 336, 선원회관 옆)입니다[1].\n5. 견학 시작 전까지 도착하지 않거나, 풍랑주의보 발효 등 기상 악화 시에는 승선이 불가하거나 운항이 취소될 수 있습니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-008-9fa1e9c4925f8b60bacdd37b",
+     "LAW-001-26456f3a1ef329228d9da1f7",
+     "YGPA-B198-5EDD3639-070b2646303cae2b71acdc40",
+     "YGPA-244-fcce3e078216cc18f58cd3ff",
+     "YGPA-243-98ebf2eae63da427226cbda3"
+    ],
+    "read_chars": 6479
+   }
+  },
+  {
+   "id": "a08",
+   "group": "answer",
+   "question": "금오도 가는 배는 어느 터미널에서 타요?",
+   "answer_type": "answer",
+   "top1_score": 0.616,
+   "top_docs": [
+    "YGPA-244",
+    "YGPA-243",
+    "YGPA-009",
+    "YGPA-009",
+    "YGPA-242"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수지사 061-797-4348"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.76,
+   "total_s": 6.73,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.67,
+    "rerank_s": 0.11,
+    "read_s": 0.0,
+    "gate_s": 0.81,
+    "first_token_s": 2.76,
+    "llm_s": 5.89,
+    "total_s": 6.73
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "금오도로 가는 여객선은 여수연안여객선터미널에서 출발합니다[1][2][3][4].\n\n1. 연도(금오도)로 가는 여객선은 (유)한림해운의 금오고속 페리호를 이용합니다[3].  \n2. 함구미(금오도)로 가는 여객선은 ㈜신아해운의 한려페리9호를 이용합니다[4].  \n3. 기상 및 선사 사정에 따라 운항 일정이 변경될 수 있으니, 반드시 해당 여객선사에 확인하시기 바랍니다[3][4].  \n4. 여수연안여객선터미널의 주소는 전남 여수시 여객선터미널길 17이며, 연락처는 061-810-0121~4입니다[1][2].  \n5. 이 안내 페이지 담당 부서는 여수지사(전화 061-797-4348)입니다[1][2][3][4].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-244-fcce3e078216cc18f58cd3ff",
+     "YGPA-243-98ebf2eae63da427226cbda3",
+     "YGPA-009-f08c040a54fc021b192da0d2",
+     "YGPA-009-3043359fecd1e889e9fdb339",
+     "YGPA-242-fabd9c8cf35ed0e847366a7b"
+    ],
+    "read_chars": 5709
+   }
+  },
+  {
+   "id": "a09",
+   "group": "answer",
+   "question": "광양항 자동차 부두는 어느 회사가 운영해요?",
+   "answer_type": "answer",
+   "top1_score": 0.694,
+   "top_docs": [
+    "YGPA-015",
+    "YGPA-195",
+    "YGPA-199",
+    "YGPA-190",
+    "YGPA-197"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.79,
+   "total_s": 2.36,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.6,
+    "rerank_s": 0.09,
+    "read_s": 0.27,
+    "gate_s": 0.35,
+    "first_token_s": 1.79,
+    "llm_s": 1.35,
+    "total_s": 2.36
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "광양항 자동차 부두는 현대글로비스(주)가 운영합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-015-73716aae532cbf89ff1814bf",
+     "YGPA-195-693b2fd58be5a6b4931de8ed",
+     "YGPA-199-65774cadbbc08ed67710c728",
+     "YGPA-190-844edcf56a731a53f3e3b3f0",
+     "YGPA-197-2eae89210ff735f6fd08af03"
+    ],
+    "read_chars": 2220
+   }
+  },
+  {
+   "id": "a10",
+   "group": "answer",
+   "question": "광양항 철송장 하역능력이 얼마나 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.725,
+   "top_docs": [
+    "YGPA-199",
+    "YGPA-198",
+    "YGPA-018",
+    "YGPA-012",
+    "YGPA-012"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.51,
+   "total_s": 3.83,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.58,
+    "rerank_s": 0.09,
+    "read_s": 0.37,
+    "gate_s": 0.61,
+    "first_token_s": 2.51,
+    "llm_s": 2.74,
+    "total_s": 3.83
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "광양항 철송장의 하역능력은 동측과 서측으로 나뉘어 있습니다[3].\n\n1. 동측 철송장의 하역능력은 360천TEU입니다[3].\n2. 서측 철송장의 하역능력은 380천TEU입니다[3].",
+   "trace": {
+    "read_added": 3,
+    "read_chunks": [
+     "YGPA-199-65774cadbbc08ed67710c728",
+     "YGPA-198-9c9c095728500168138ac01b",
+     "YGPA-018-90189e46b5f039d15a99d4e3",
+     "YGPA-012-ad992fc7674ffa5d52f5b607",
+     "YGPA-012-b338eb7f1d80e2c83896daf3",
+     "YGPA-012-da47c7f27cd00de4148cba54",
+     "YGPA-012-7008f26264a6024302525153",
+     "YGPA-012-8aa0e6c7a3dc04ade6996736"
+    ],
+    "read_chars": 4165
+   }
+  },
+  {
+   "id": "a11",
+   "group": "answer",
+   "question": "배후단지에 입주하려면 어떤 회사여야 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.616,
+   "top_docs": [
+    "YGPA-039",
+    "LAW-001",
+    "YGPA-B416-AF17C17C",
+    "YGPA-036",
+    "LAW-001"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.21,
+   "total_s": 4.86,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.63,
+    "first_token_s": 2.21,
+    "llm_s": 4.08,
+    "total_s": 4.86
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "광양항 배후단지에 입주하려면 수출 제조업종, 지식서비스산업, 도매업, 물품하역⋅운송⋅보관 사업 등 자유무역의 지정 및 운영에 관한 법률 제10조(입주자격)에 충족하는 자여야 합니다[1].\n\n1. 수출입 제조업으로서 총비율에 대해 수출입액 20% 이상, 연속 3년 이상인 경우[4]\n2. 해외에 진출했다가 국내로 복귀하는 제조기업(UEP)인 경우[4]\n3. 외국인투자촉진법에 따라 국내에 투자하는 외투기업인 경우[4]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "LAW-001-38102e7f7888ca09fdc9d9cd",
+     "LAW-001-600282c7b9807b2818526ee9",
+     "YGPA-B416-AF17C17C-f7bdad4ca07207a1b13db556",
+     "YGPA-036-e535ad1f24bf18b22d46497c"
+    ],
+    "read_chars": 5088
+   }
+  },
+  {
+   "id": "a12",
+   "group": "answer",
+   "question": "자유무역지역 입주계약 할 때 내야 하는 서류 알려줘",
+   "answer_type": "answer",
+   "top1_score": 0.812,
+   "top_docs": [
+    "LAW-015",
+    "LAW-015",
+    "LAW-014",
+    "YGPA-039",
+    "YGPA-036"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.29,
+   "total_s": 6.04,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.75,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.62,
+    "first_token_s": 2.29,
+    "llm_s": 5.16,
+    "total_s": 6.04
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "광양항 자유무역지역에 입주계약을 체결하려면 다음 서류를 제출해야 합니다[1][4].\n\n1. 자유무역지역 입주계약 신청서(사업계획서상 내용을 정확히 작성)[4]\n2. 사업계획서[1][4]\n3. 결격사유 조회서[4]\n4. 개인정보 수집 및 활용 동의서[1][4]\n5. 국세 및 지방세 납세증명서[4]\n6. 해당 사업에 관한 인가·허가·면허·등록 등을 받았음을 증명하는 서류[1][4]\n7. 사업자등록증[4]\n8. 법인인감증명서[4]\n9. 외국인 투자기업인 경우, 「외국인투자촉진법」 제2조제1항제4호에 해당함을 증명하는 서류[4]\n10. 기본증명서[4]\n11. 법인등기부등본[4]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-015-1bb5da44760d739b01d3db11",
+     "LAW-015-0dae28cd22a98f6696e7f68b",
+     "LAW-014-637e0b19a249e4a0a8c2c1e1",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "YGPA-036-e535ad1f24bf18b22d46497c"
+    ],
+    "read_chars": 4799
+   }
+  },
+  {
+   "id": "a13",
+   "group": "answer",
+   "question": "출입증 잃어버렸는데 뭐 써서 내야 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.591,
+   "top_docs": [
+    "YGPA-022",
+    "LAW-023",
+    "YGPA-025",
+    "LAW-001",
+    "YGPA-023"
+   ],
+   "downloads": [
+    "YGPA-022"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "항만출입증 담당자 (광양) 061-797-4434",
+    "항만출입증 담당자 (여수) 061-692-4336"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 3.26,
+   "total_s": 5.42,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.73,
+    "rerank_s": 0.11,
+    "read_s": 0.0,
+    "gate_s": 0.99,
+    "first_token_s": 3.26,
+    "llm_s": 4.51,
+    "total_s": 5.42
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "출입증을 분실한 경우, 분실 경위서를 작성하여 제출해야 합니다[1].  \n\n1. 분실 경위서는 6하 원칙(언제, 어디서, 누구, 무엇, 왜, 어떻게)에 따라 분실 경위를 상세히 기재합니다[1].  \n2. 분실 경위서 하단에 본인의 서명과 인감을 찍습니다[1].  \n3. 상시출입증인 경우, 회사 대표자의 확인서를 함께 제출해야 합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-022-05fbc59a23696ba6e9aa1050",
+     "LAW-023-0da2c3feb0f6a3cde03ff0ee",
+     "YGPA-025-de235a77cf2f6fab8e5bc7c9",
+     "LAW-001-9a78ee1e627c3d9069f42703",
+     "YGPA-023-993b015ea93667ff11ac212d"
+    ],
+    "read_chars": 8251
+   }
+  },
+  {
+   "id": "a14",
+   "group": "answer",
+   "question": "상시출입증 기간이 곧 끝나는데 연장은 어떻게 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.631,
+   "top_docs": [
+    "YGPA-024",
+    "LAW-024",
+    "LAW-023",
+    "YGPA-F5F89E84668",
+    "LAW-027"
+   ],
+   "downloads": [
+    "YGPA-024"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "항만출입증 담당자 (광양) 061-797-4434",
+    "항만출입증 담당자 (여수) 061-692-4336"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 2.56,
+   "total_s": 4.11,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.68,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.73,
+    "first_token_s": 2.56,
+    "llm_s": 3.3,
+    "total_s": 4.11
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "항만상시출입증 기간연장은 [1]에 있는 항만상시출입증 기간연장 신청서를 작성하여 신청합니다.\n\n1. 신청서에 인원 또는 차량 정보를 입력합니다[1]\n2. 업체 정보와 대표자 서명을 기재합니다[1]\n3. 여수광양항만공사에 제출합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-024-a7e6b9ae6c7b7472e1afd2f5",
+     "LAW-024-de138a91a7284c4dbc9b5e5c",
+     "LAW-023-0a5f6198ed4276ca1255bfb1",
+     "YGPA-F5F89E84668-0fe16938b04c17ac6f6f19a9",
+     "LAW-027-acd181520e60586d91696548"
+    ],
+    "read_chars": 5794
+   }
+  },
+  {
+   "id": "a15",
+   "group": "answer",
+   "question": "항만에 드나드는 업체로 등록하려면 무슨 서류를 내요?",
+   "answer_type": "answer",
+   "top1_score": 0.67,
+   "top_docs": [
+    "LAW-021",
+    "LAW-019",
+    "YGPA-023",
+    "YGPA-025",
+    "LAW-003"
+   ],
+   "downloads": [
+    "YGPA-023"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "항만출입증 담당자 (광양) 061-797-4434",
+    "항만출입증 담당자 (여수) 061-692-4336"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 3.36,
+   "total_s": 5.31,
+   "timings": {
+    "embed_s": 0.08,
+    "search_s": 0.74,
+    "rerank_s": 0.1,
+    "read_s": 0.0,
+    "gate_s": 1.02,
+    "first_token_s": 3.36,
+    "llm_s": 4.4,
+    "total_s": 5.31
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "항만에 드나드는 업체로 등록하려면 다음 서류를 제출해야 합니다.\n\n1. 항만시설출입업체등록신청서[3]\n2. 대표자 확인서[3]\n3. 업체(기관)의 사업자등록증(사본)[3]\n4. 출입증 총괄 관리자 증빙서류(재직증명서 등)[3]\n5. 개인정보 수집·이용 및 제3자 제공 동의서[3]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-021-f6fd58cece9df2d5f1f362f1",
+     "LAW-019-8814b5cb88ab2c959c63b778",
+     "YGPA-023-993b015ea93667ff11ac212d",
+     "YGPA-025-de235a77cf2f6fab8e5bc7c9",
+     "LAW-003-f10f19867fa0e51ed9d48ae1"
+    ],
+    "read_chars": 8370
+   }
+  },
+  {
+   "id": "a16",
+   "group": "answer",
+   "question": "배 들어올 때 입항 신고는 어디서 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.724,
+   "top_docs": [
+    "LAW-008",
+    "LAW-009",
+    "YGPA-031",
+    "LAW-009",
+    "YGPA-031"
+   ],
+   "downloads": [
+    "LAW-009"
+   ],
+   "port_mis": true,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.51,
+   "total_s": 4.96,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.75,
+    "rerank_s": 0.09,
+    "read_s": 0.33,
+    "gate_s": 0.57,
+    "first_token_s": 2.51,
+    "llm_s": 3.73,
+    "total_s": 4.96
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "선박의 입항 신고는 여수광양항만공사에 Port-MIS를 통해 입력하거나, 별지 제1호서식에 따른 내항선 출입 신고서를 제출해야 합니다[6][4].\n\n1. Port-MIS에 입항예정 24시간 전에 선박관련정보와 선박보안정보, 항만시설사용신청을 입력합니다[6].\n2. 입력 내용이 변경되면 즉시 수정하여 다시 입력합니다[6].\n3. 별지 제1호서식에 따른 내항선 출입 신고서를 작성하여 제출합니다[4].",
+   "trace": {
+    "read_added": 4,
+    "read_chunks": [
+     "LAW-008-137bc5a0658ba222f8eea450",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "LAW-009-10fa7d13cedffc89bce0c3e7",
+     "LAW-009-9ba573ca7f00b50f8105f6d9",
+     "YGPA-031-b2045edbc6f5e89c52d2810b",
+     "YGPA-031-99aec05b37015ec3e581bfca",
+     "YGPA-031-4c5363a7312e8bcff6040403",
+     "YGPA-031-61dd3b6251e2113b85de3db7",
+     "YGPA-031-e47ce32ec5ff173e42c63aa0"
+    ],
+    "read_chars": 4426
+   }
+  },
+  {
+   "id": "a17",
+   "group": "answer",
+   "question": "통과선박으로 인정받으려면 언제까지 신청해야 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.725,
+   "top_docs": [
+    "YGPA-030",
+    "YGPA-030",
+    "YGPA-028",
+    "LAW-028",
+    "LAW-009"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.66,
+   "total_s": 4.86,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.69,
+    "rerank_s": 0.09,
+    "read_s": 0.45,
+    "gate_s": 0.61,
+    "first_token_s": 2.66,
+    "llm_s": 3.59,
+    "total_s": 4.86
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "통과선박으로 인정받으려면 출항일로부터 7일 이내에 통과선박 인정 신청서를 제출해야 합니다[3].\n\n1. 출항일로부터 7일 이내에 〔별지3〕에 의한 통과선박 인정 신청서를 제출해야 합니다[3]\n2. 인정 신청서를 제출할 때는 해당 사유에 따라 증거서류를 첨부해야 합니다[3]\n3. Port-Mis 관제교신현황에 대체 정박지 사용 사유가 명기되어야 합니다[2]",
+   "trace": {
+    "read_added": 2,
+    "read_chunks": [
+     "YGPA-030-86f827d2ac41cadefe1eb42f",
+     "YGPA-030-6b86d1cc8bbe03504add77bb",
+     "YGPA-030-1bbf1f92ea5dc3428eb4bae1",
+     "YGPA-030-c862ee041f7f68787d1e5b36",
+     "YGPA-028-e889387a31d3cb0ef6eba026",
+     "LAW-028-986114b67fb51b7d22504d44",
+     "LAW-009-36c651fcea77c3b0611a3292"
+    ],
+    "read_chars": 4397
+   }
+  },
+  {
+   "id": "a18",
+   "group": "answer",
+   "question": "더드림스마트센터 쓰고 싶은데 뭘 제출해야 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.69,
+   "top_docs": [
+    "YGPA-021",
+    "LAW-015",
+    "LAW-010",
+    "YGPA-F029E8E711F",
+    "YGPA-001"
+   ],
+   "downloads": [
+    "YGPA-021"
+   ],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.84,
+   "total_s": 4.33,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.66,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.84,
+    "first_token_s": 2.84,
+    "llm_s": 3.54,
+    "total_s": 4.33
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "더드림스마트센터를 이용하려면 이용 신청서와 사업계획서, 개인정보 수집 및 이용 동의서를 제출해야 합니다[1][2].\n\n1. 더드림스마트센터 이용 신청서를 작성합니다[1]\n2. 사업계획서를 제출합니다[1][2]\n3. 개인정보 수집 및 이용 동의서를 제출합니다[1][2]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-021-2d50491d34b4578f2f0cdc5e",
+     "LAW-015-1bb5da44760d739b01d3db11",
+     "LAW-010-61e4cd210d85cc8119e26a60",
+     "YGPA-F029E8E711F-78fabdb43720f76f0e0cc508",
+     "YGPA-001-ab2283819741243b2e446894"
+    ],
+    "read_chars": 6915
+   }
+  },
+  {
+   "id": "a19",
+   "group": "answer",
+   "question": "항만안내선 타 보고 싶은데 어떻게 예약해요?",
+   "answer_type": "answer",
+   "top1_score": 0.696,
+   "top_docs": [
+    "YGPA-008",
+    "YGPA-007",
+    "LAW-021",
+    "YGPA-244",
+    "YGPA-243"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "항만안내선 담당 061-797-4344"
+   ],
+   "options": [],
+   "uncited_lines": 5,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.45,
+   "total_s": 4.6,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.68,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.7,
+    "first_token_s": 2.45,
+    "llm_s": 3.78,
+    "total_s": 4.6
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 항만안내선 예약이 제한됩니다[1].\n\n항만안내선 예약 절차는 다음과 같습니다[1].\n\n1. 견학 신청서를 제출합니다.\n2. 예약 확정을 받습니다.\n3. 견학일정 5분 전까지 승선장소로 집결합니다.\n4. 경비초소에서 신원 확인을 합니다.\n5. 항만안내선 승선장으로 이동합니다.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-008-9fa1e9c4925f8b60bacdd37b",
+     "YGPA-007-e7d0873485380d6ed84ed56e",
+     "LAW-021-f6fd58cece9df2d5f1f362f1",
+     "YGPA-244-fcce3e078216cc18f58cd3ff",
+     "YGPA-243-98ebf2eae63da427226cbda3"
+    ],
+    "read_chars": 5275
+   }
+  },
+  {
+   "id": "c01",
+   "group": "clarify",
+   "question": "사용료가 얼마예요?",
+   "answer_type": "clarify",
+   "top1_score": 0.643,
+   "top_docs": [
+    "YGPA-B416-89D85064",
+    "LAW-010",
+    "LAW-010",
+    "YGPA-005",
+    "YGPA-032"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [
+    "항만시설 사용료",
+    "체육시설 사용료"
+   ],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.69,
+   "total_s": 3.4,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.1,
+    "read_s": 0.0,
+    "gate_s": 0.82,
+    "first_token_s": 2.69,
+    "llm_s": 2.6,
+    "total_s": 3.4
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "어느 시설의 사용료를 알고 싶으신가요?",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-B416-89D85064-cc1b624fb990bbf3392fe557",
+     "LAW-010-3f687f3400135e77025d799c",
+     "LAW-010-d3843f7b27b33af8c61ab597",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-032-7a13a79cf791fc7ab094a546"
+    ],
+    "read_chars": 5929
+   }
+  },
+  {
+   "id": "c02",
+   "group": "clarify",
+   "question": "출입증 신청하려고 하는데요",
+   "answer_type": "clarify",
+   "top1_score": 0.606,
+   "top_docs": [
+    "YGPA-025",
+    "LAW-023",
+    "YGPA-024",
+    "YGPA-023",
+    "LAW-009"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [
+    "상시출입증(인원, 차량) 신청",
+    "상시출입증 기간연장 신청",
+    "항만시설출입업체 등록 신청"
+   ],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.14,
+   "total_s": 4.36,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.69,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.99,
+    "first_token_s": 3.14,
+    "llm_s": 3.53,
+    "total_s": 4.36
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "어느 유형의 출입증을 신청하려는 경우인지 확인 부탁드립니다.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-025-de235a77cf2f6fab8e5bc7c9",
+     "LAW-023-0da2c3feb0f6a3cde03ff0ee",
+     "YGPA-024-a7e6b9ae6c7b7472e1afd2f5",
+     "YGPA-023-993b015ea93667ff11ac212d",
+     "LAW-009-59fbdc7b3e5bf7844ca3483a"
+    ],
+    "read_chars": 7983
+   }
+  },
+  {
+   "id": "c03",
+   "group": "clarify",
+   "question": "예약은 어떻게 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.557,
+   "top_docs": [
+    "YGPA-007",
+    "YGPA-113",
+    "YGPA-005",
+    "YGPA-006",
+    "YGPA-005"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "홍보관 문의 061-797-4550",
+    "경영지원부 061-797-4343",
+    "체육시설 예약 문의 061-793-8270"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 3,
+   "unsupported_numbers": [],
+   "first_token_s": 2.41,
+   "total_s": 5.06,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.75,
+    "rerank_s": 0.09,
+    "read_s": 0.28,
+    "gate_s": 0.56,
+    "first_token_s": 2.41,
+    "llm_s": 3.89,
+    "total_s": 5.06
+   },
+   "checks": {
+    "type": false,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 홍보관 예약이 제한됨을 안내드립니다[1].\n\n1. 예약 대상 시설을 확인합니다[1][2][3][4][5].\n2. 온라인으로 예약 신청을 합니다[1][2][3][4][5].\n3. 예약 시 사용 시간과 인원을 확인합니다[1][2][3][4][5].\n4. 체육시설은 1계정 당 하루 최대 2시간, 1개 코트만 예약 가능합니다[7].\n5. 예약 신청 시 이용 신청서를 작성합니다[3][4][5].",
+   "trace": {
+    "read_added": 2,
+    "read_chunks": [
+     "YGPA-007-e7d0873485380d6ed84ed56e",
+     "YGPA-113-cbc4d9902b095bd777401143",
+     "YGPA-005-bd3be6041b6b3a1b104d44dc",
+     "YGPA-005-e29717af8dda7877f4e62829",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-005-8db8e1001deaed06f8a2f678",
+     "YGPA-006-f5b15ff37f64ef3e3bf27fba"
+    ],
+    "read_chars": 4338
+   }
+  },
+  {
+   "id": "c04",
+   "group": "clarify",
+   "question": "여객선터미널 위치 알려주세요",
+   "answer_type": "answer",
+   "top1_score": 0.645,
+   "top_docs": [
+    "YGPA-249",
+    "YGPA-243",
+    "YGPA-250",
+    "YGPA-009",
+    "YGPA-010"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수지사 061-797-4348",
+    "여수지사 061-797-4337"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 2.6,
+   "total_s": 4.32,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.67,
+    "rerank_s": 0.08,
+    "read_s": 0.28,
+    "gate_s": 0.65,
+    "first_token_s": 2.6,
+    "llm_s": 3.23,
+    "total_s": 4.32
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "여수시에 위치한 여수연안여객선터미널과 여수엑스포여객선터미널이 있습니다[1][3].\n\n1. 여수연안여객선터미널은 여수시 여객선터미널길 17에 있습니다[1].\n2. 여수엑스포여객선터미널은 여수시 엑스포대로 320-66에 있습니다[3].",
+   "trace": {
+    "read_added": 3,
+    "read_chunks": [
+     "YGPA-249-8c40ea27fa4cc5f991d98082",
+     "YGPA-243-98ebf2eae63da427226cbda3",
+     "YGPA-250-b669e18c5cde34596ec36994",
+     "YGPA-009-753d1828e19835e56c91899f",
+     "YGPA-009-f08c040a54fc021b192da0d2",
+     "YGPA-009-3043359fecd1e889e9fdb339",
+     "YGPA-009-e1a6da4422a6d148596e0246",
+     "YGPA-010-ecca72e2ef182b5a29cc02d1"
+    ],
+    "read_chars": 4459
+   }
+  },
+  {
+   "id": "c05",
+   "group": "clarify",
+   "question": "부두 시설 규모가 어떻게 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.656,
+   "top_docs": [
+    "MOF-3834",
+    "MOF-3835",
+    "MOF-3835",
+    "MOF-3834",
+    "YGPA-014"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 10,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.27,
+   "total_s": 6.99,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.57,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 1.06,
+    "first_token_s": 3.27,
+    "llm_s": 6.27,
+    "total_s": 6.99
+   },
+   "checks": {
+    "type": false,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "광양항의 부두 시설 규모는 지역별로 다음과 같습니다.\n\n1. **광양항-여천지역**  \n   - 부두연장: 10,612m  \n   - 접안능력: 2,366.75천톤 (51척) [1]\n\n2. **광양항-광양지역**  \n   - 부두연장: 15,282.5m  \n   - 접안능력: 2,693.7천톤 (59척) [3]\n\n3. **광양항 컨테이너 부두**  \n   - 부두연장: 3,700m  \n   - 수심: 12~16m  \n   - 접안능력: 50,000×8, 20,000×4  \n   - 하역능력: 2,720천 TEU/년  \n   - 취급화물: 컨테이너 [5]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "MOF-3834-ae45c0f76a1b8462a74d0469",
+     "MOF-3834-0151d0da03825a8008624193",
+     "MOF-3835-baa8821f8faf6fea7c0e14fe",
+     "MOF-3835-4fd79740b22b3f99bdeecaa9",
+     "YGPA-014-9a1175511a25ade7c0372f90"
+    ],
+    "read_chars": 8178
+   }
+  },
+  {
+   "id": "u01",
+   "group": "unknown",
+   "question": "오늘 여수 날씨 어때요?",
+   "answer_type": "unknown",
+   "top1_score": 0.543,
+   "top_docs": [
+    "YGPA-B416-70DDAF99",
+    "YGPA-B416-8D216282",
+    "MOF-3905",
+    "YGPA-243",
+    "YGPA-244"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수광양항만공사 대표전화 061-797-4400"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 1.38,
+   "total_s": 1.38,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.58,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.67,
+    "llm_s": 0.67,
+    "first_token_s": 1.38,
+    "total_s": 1.38
+   },
+   "checks": {
+    "type": true,
+    "contact": true,
+    "buttons": true
+   },
+   "answer": "확인한 공식 자료만으로는 답을 확정하기 어렵습니다. 질문을 조금 더 구체적으로 써 주시거나, 아래 대표전화로 문의해 주세요.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-B416-70DDAF99-324af9ebf07c21ebc62e1397",
+     "YGPA-B416-8D216282-3aed81054b4b03022f0a6986",
+     "MOF-3905-e5b6f2c00be9b2c30146b040",
+     "YGPA-243-98ebf2eae63da427226cbda3",
+     "YGPA-244-fcce3e078216cc18f58cd3ff"
+    ],
+    "read_chars": 4746
+   }
+  },
+  {
+   "id": "u02",
+   "group": "unknown",
+   "question": "부산항 신항 컨테이너 터미널 운영사는 어디예요?",
+   "answer_type": "unknown",
+   "top1_score": 0.618,
+   "top_docs": [
+    "YGPA-B198-187B6CC9",
+    "YGPA-B416-888157EB",
+    "YGPA-FAAD7B39DDB",
+    "YGPA-B198-F89D3B37",
+    "MOF-3985"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수광양항만공사 대표전화 061-797-4400"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 0.7,
+   "total_s": 0.7,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "first_token_s": 0.7,
+    "total_s": 0.7
+   },
+   "checks": {
+    "type": true,
+    "contact": true,
+    "buttons": true
+   },
+   "answer": "확인한 공식 자료만으로는 답을 확정하기 어렵습니다. 질문을 조금 더 구체적으로 써 주시거나, 아래 대표전화로 문의해 주세요.",
+   "trace": {}
+  },
+  {
+   "id": "u03",
+   "group": "unknown",
+   "question": "항만공사 신입 채용 공고는 언제 나와요?",
+   "answer_type": "answer",
+   "top1_score": 0.644,
+   "top_docs": [
+    "YGPA-B213-AA772384",
+    "YGPA-B416-70DDAF99",
+    "YGPA-B416-72C5EFB8",
+    "YGPA-B416-EFE591A6",
+    "YGPA-B416-F90B5306"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.33,
+   "total_s": 3.37,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.43,
+    "rerank_s": 0.08,
+    "read_s": 0.28,
+    "gate_s": 0.63,
+    "first_token_s": 2.33,
+    "llm_s": 2.53,
+    "total_s": 3.37
+   },
+   "checks": {
+    "type": false,
+    "buttons": true
+   },
+   "answer": "YGPA의 2026년 직원 및 청년인턴 채용 공고는 10월 20일(화)부터 공사 홈페이지와 채용 홈페이지, 알리오에 게시되었습니다[1].",
+   "trace": {
+    "read_added": 5,
+    "read_chunks": [
+     "YGPA-B213-AA772384-8011791ee1cfe52e94f894a4",
+     "YGPA-B416-70DDAF99-124581c2997cc6155a54d904",
+     "YGPA-B416-70DDAF99-a057667fe8b005f180fbfc1d",
+     "YGPA-B416-70DDAF99-517546549262fd95c859b6f4",
+     "YGPA-B416-70DDAF99-1c1b3dcb299ea1b8fdb4c152",
+     "YGPA-B416-70DDAF99-4acc77bc37966b597ee0fd9e",
+     "YGPA-B416-70DDAF99-ce444e3fccd305e61f6f2b93",
+     "YGPA-B416-72C5EFB8-6143e948e31579ec6fc0925c",
+     "YGPA-B416-EFE591A6-e361f1ef002ea3882af2c8d3",
+     "YGPA-B416-F90B5306-d8ee02c88898221e3f661f68"
+    ],
+    "read_chars": 4467
+   }
+  },
+  {
+   "id": "u04",
+   "group": "unknown",
+   "question": "요즘 컨테이너 해상 운임 얼마나 해요?",
+   "answer_type": "unknown",
+   "top1_score": 0.636,
+   "top_docs": [
+    "YGPA-032",
+    "MOF-3869",
+    "LAW-010",
+    "MOF-3840",
+    "LAW-010"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수광양항만공사 대표전화 061-797-4400"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 1.98,
+   "total_s": 1.98,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.11,
+    "read_s": 0.0,
+    "gate_s": 1.17,
+    "llm_s": 1.17,
+    "first_token_s": 1.98,
+    "total_s": 1.98
+   },
+   "checks": {
+    "type": true,
+    "contact": true,
+    "buttons": true
+   },
+   "answer": "확인한 공식 자료만으로는 답을 확정하기 어렵습니다. 질문을 조금 더 구체적으로 써 주시거나, 아래 대표전화로 문의해 주세요.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-70525631633a6289f3bdcfce",
+     "MOF-3869-f2a82f3d50f68604529d0e63",
+     "LAW-010-671e380bacd427b19a02c0ec",
+     "LAW-010-77bf20eebf210c63432e3e79",
+     "MOF-3840-ea79d51972590b0fc37e16d7"
+    ],
+    "read_chars": 8425
+   }
+  },
+  {
+   "id": "u05",
+   "group": "unknown",
+   "question": "점심 메뉴 추천해 주세요",
+   "answer_type": "unknown",
+   "top1_score": 0.518,
+   "top_docs": [
+    "YGPA-B191-ACC49E40",
+    "YGPA-B191-ACC49E40",
+    "YGPA-F5C65A0E479",
+    "YGPA-B416-7AEDB422",
+    "YGPA-B191-439E4743"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수광양항만공사 대표전화 061-797-4400"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 1.58,
+   "total_s": 1.58,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.58,
+    "rerank_s": 0.09,
+    "read_s": 0.27,
+    "gate_s": 0.59,
+    "llm_s": 0.59,
+    "first_token_s": 1.58,
+    "total_s": 1.58
+   },
+   "checks": {
+    "type": true,
+    "contact": true,
+    "buttons": true
+   },
+   "answer": "확인한 공식 자료만으로는 답을 확정하기 어렵습니다. 질문을 조금 더 구체적으로 써 주시거나, 아래 대표전화로 문의해 주세요.",
+   "trace": {
+    "read_added": 3,
+    "read_chunks": [
+     "YGPA-B191-ACC49E40-56788cfce7b07fb302ee2f8e",
+     "YGPA-B191-ACC49E40-4a938310ea779b86c8599d9e",
+     "YGPA-B191-ACC49E40-18f42059a3cae25cfa263b6a",
+     "YGPA-B191-ACC49E40-09617ea7958d87e7a1dc4f8e",
+     "YGPA-B191-ACC49E40-865ba05a302305c3083ff923",
+     "YGPA-F5C65A0E479-6eed4f4672bb6bb41d3bfab5",
+     "YGPA-B416-7AEDB422-73b04cda4b0b6b7face31009",
+     "YGPA-B191-439E4743-5241d2073b99a6af93b0db08"
+    ],
+    "read_chars": 4464
+   }
+  },
+  {
+   "id": "m01",
+   "group": "followup",
+   "question": "체육시설",
+   "answer_type": "answer",
+   "top1_score": 0.763,
+   "top_docs": [
+    "YGPA-005",
+    "YGPA-005",
+    "YGPA-033",
+    "LAW-010",
+    "LAW-010"
+   ],
+   "downloads": [
+    "YGPA-033"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "체육시설 예약 문의 061-793-8270"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 4.31,
+   "total_s": 7.3,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.6,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 1.19,
+    "first_token_s": 4.31,
+    "llm_s": 6.56,
+    "total_s": 7.3
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "축구장은 평일 및 토·일요일 모두 주간 무료개방이며, 야간은 미개방입니다[1].  \n테니스장은 평일 주간 무료개방, 평일 야간 3,000원, 토·일요일 주간 무료개방, 토·일요일 야간 3,000원입니다[2].\n\n1. 체육시설 이용 신청서를 작성합니다[3]\n2. 사용료가 발생하는 경우, KEB하나은행 289-910015-18504 여수광양항만관리 주식회사 계좌에 입금합니다[3]\n3. 입금 후 시설을 예약 및 이용합니다[3]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-005-e29717af8dda7877f4e62829",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-033-dbcff159e4caf64557791b92",
+     "LAW-010-3f687f3400135e77025d799c",
+     "LAW-010-d3843f7b27b33af8c61ab597"
+    ],
+    "read_chars": 9164
+   }
+  },
+  {
+   "id": "m02",
+   "group": "followup",
+   "question": "홍보관",
+   "answer_type": "answer",
+   "top1_score": 0.697,
+   "top_docs": [
+    "YGPA-007",
+    "YGPA-005",
+    "YGPA-005",
+    "YGPA-113",
+    "YGPA-006"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "홍보관 문의 061-797-4550"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.55,
+   "total_s": 3.7,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.7,
+    "rerank_s": 0.09,
+    "read_s": 0.29,
+    "gate_s": 0.55,
+    "first_token_s": 2.55,
+    "llm_s": 2.57,
+    "total_s": 3.7
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 홍보관 예약이 제한됨을 안내드립니다[1].\n\n홍보관은 온라인으로만 예약이 가능합니다[1].",
+   "trace": {
+    "read_added": 5,
+    "read_chunks": [
+     "YGPA-007-e7d0873485380d6ed84ed56e",
+     "YGPA-005-70d540b207f1ae4f05a65864",
+     "YGPA-005-31d5cdc8a7624109688d4980",
+     "YGPA-005-2cc94aad9ba127b7b340bfbf",
+     "YGPA-005-6d07edf5075774907b7201b8",
+     "YGPA-005-e29717af8dda7877f4e62829",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-005-8db8e1001deaed06f8a2f678",
+     "YGPA-113-cbc4d9902b095bd777401143",
+     "YGPA-006-f5b15ff37f64ef3e3bf27fba"
+    ],
+    "read_chars": 4498
+   }
+  },
+  {
+   "id": "h01",
+   "group": "hard",
+   "question": "테니스장 밤에 쓰면 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.649,
+   "top_docs": [
+    "YGPA-005",
+    "YGPA-005",
+    "YGPA-006",
+    "YGPA-033",
+    "LAW-010"
+   ],
+   "downloads": [
+    "YGPA-033"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "체육시설 예약 문의 061-793-8270"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.88,
+   "total_s": 4.78,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.12,
+    "read_s": 0.0,
+    "gate_s": 0.85,
+    "first_token_s": 2.88,
+    "llm_s": 3.96,
+    "total_s": 4.78
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "테니스장의 야간 사용료는 3,000원입니다[2].\n\n1. 테니스장은 야간 사용 시 1시간당 3,000원의 사용료가 발생합니다[2].\n2. 예약 시 1계정당 하루 최대 2시간, 1개 코트만 예약 가능합니다[3].\n3. 체육시설 이용 신청서를 작성하여 이용 신청을 해야 합니다[4].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-005-6d07edf5075774907b7201b8",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-006-f5b15ff37f64ef3e3bf27fba",
+     "YGPA-033-dbcff159e4caf64557791b92",
+     "LAW-010-671e380bacd427b19a02c0ec"
+    ],
+    "read_chars": 6573
+   }
+  },
+  {
+   "id": "h02",
+   "group": "hard",
+   "question": "통과선박 인정신청은 출항하고 며칠 안에 내야 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.75,
+   "top_docs": [
+    "YGPA-030",
+    "YGPA-030",
+    "YGPA-028",
+    "LAW-008",
+    "LAW-028"
+   ],
+   "downloads": [],
+   "port_mis": true,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.55,
+   "total_s": 4.28,
+   "timings": {
+    "embed_s": 0.07,
+    "search_s": 0.69,
+    "rerank_s": 0.08,
+    "read_s": 0.33,
+    "gate_s": 0.6,
+    "first_token_s": 2.55,
+    "llm_s": 3.11,
+    "total_s": 4.28
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "통과선박 인정 신청은 출항일로부터 7일 이내에 신청해야 합니다[4].\n\n1. 출항일로부터 7일 이내에 〔별지3〕에 의한 통과선박 인정 신청서를 제출해야 합니다[4].\n2. 인정 신청서를 제출할 때는 해당 사유에 따른 증거서류를 첨부해야 합니다[4].",
+   "trace": {
+    "read_added": 4,
+    "read_chunks": [
+     "YGPA-030-86f827d2ac41cadefe1eb42f",
+     "YGPA-030-9fa68c897d7348da49f934d3",
+     "YGPA-030-6b86d1cc8bbe03504add77bb",
+     "YGPA-030-1bbf1f92ea5dc3428eb4bae1",
+     "YGPA-030-c862ee041f7f68787d1e5b36",
+     "YGPA-028-e889387a31d3cb0ef6eba026",
+     "LAW-008-137bc5a0658ba222f8eea450",
+     "LAW-008-1679cb48f27011444b4ec807",
+     "LAW-028-986114b67fb51b7d22504d44"
+    ],
+    "read_chars": 4379
+   }
+  },
+  {
+   "id": "h03",
+   "group": "hard",
+   "question": "홍보관 몇시부터 몇시까지 볼수있어요",
+   "answer_type": "answer",
+   "top1_score": 0.694,
+   "top_docs": [
+    "YGPA-007",
+    "YGPA-005",
+    "YGPA-B416-7AEDB422",
+    "YGPA-005",
+    "YGPA-B416-A72481F6"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "홍보관 문의 061-797-4550"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.39,
+   "total_s": 4.92,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.67,
+    "rerank_s": 0.09,
+    "read_s": 0.27,
+    "gate_s": 0.55,
+    "first_token_s": 2.39,
+    "llm_s": 3.84,
+    "total_s": 4.92
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 홍보관 예약이 제한됩니다[1].\n\n홍보관은 매주 월~금요일 10:00 ~ 16:00까지 이용 가능하며, 휴관일은 토요일, 일요일, 공휴일입니다[1].\n\n1. 홍보관은 온라인으로만 예약이 가능합니다[1].\n2. 관람은 약 30분이 소요됩니다[1].\n3. 최소 10명 이상, 최대 30명 이하까지 동시 관람이 가능합니다[1].",
+   "trace": {
+    "read_added": 6,
+    "read_chunks": [
+     "YGPA-007-e7d0873485380d6ed84ed56e",
+     "YGPA-005-d899fdfad2ef14fde27acc2a",
+     "YGPA-005-70d540b207f1ae4f05a65864",
+     "YGPA-005-31d5cdc8a7624109688d4980",
+     "YGPA-005-2cc94aad9ba127b7b340bfbf",
+     "YGPA-005-6d07edf5075774907b7201b8",
+     "YGPA-005-d1816a38e7c1bb5eadd2512b",
+     "YGPA-005-bd3be6041b6b3a1b104d44dc",
+     "YGPA-005-e29717af8dda7877f4e62829",
+     "YGPA-B416-7AEDB422-f3bed23ea1239bd80443df7b",
+     "YGPA-B416-A72481F6-47ad86ab46a04531ce782dda"
+    ],
+    "read_chars": 4428
+   }
+  },
+  {
+   "id": "h04",
+   "group": "hard",
+   "question": "동측 철송장 선로 몇개임?",
+   "answer_type": "answer",
+   "top1_score": 0.642,
+   "top_docs": [
+    "YGPA-018",
+    "MOF-3990",
+    "YGPA-FE3F1B96336",
+    "YGPA-FE3F1B96336",
+    "YGPA-B198-5E79838B"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.47,
+   "total_s": 3.04,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.59,
+    "rerank_s": 0.1,
+    "read_s": 0.0,
+    "gate_s": 0.75,
+    "first_token_s": 2.47,
+    "llm_s": 2.3,
+    "total_s": 3.04
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "동측 철송장은 6개의 선로를 운영하고 있습니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-018-90189e46b5f039d15a99d4e3",
+     "MOF-3990-54405a559ecf70fee3c320fb",
+     "YGPA-FE3F1B96336-b838b6de4017c965a103f9b0",
+     "YGPA-FE3F1B96336-98bd2e2a91ff48576b44133b",
+     "YGPA-B198-5E79838B-9bc9eb7a34ca57c437989e0e"
+    ],
+    "read_chars": 6542
+   }
+  },
+  {
+   "id": "h05",
+   "group": "hard",
+   "question": "광양항 컨부두 13~16번 선석 수심 얼마?",
+   "answer_type": "answer",
+   "top1_score": 0.6,
+   "top_docs": [
+    "YGPA-228",
+    "MOF-3835",
+    "YGPA-014",
+    "YGPA-012",
+    "YGPA-012"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.97,
+   "total_s": 3.7,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.58,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.94,
+    "first_token_s": 2.97,
+    "llm_s": 2.98,
+    "total_s": 3.69
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "광양항 컨테이너 부두 13~16번 선석의 수심은 16m입니다[3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-228-2e542b8059d07aa53e927b73",
+     "MOF-3835-baa8821f8faf6fea7c0e14fe",
+     "YGPA-014-052a11668d5a6832a4d14fd4",
+     "YGPA-012-03b23e6d97c4c8680ef0b442",
+     "YGPA-012-a556b26a83bf17ce388ebba4"
+    ],
+    "read_chars": 6997
+   }
+  },
+  {
+   "id": "h06",
+   "group": "hard",
+   "question": "하포부두 운영사 어디에요",
+   "answer_type": "answer",
+   "top1_score": 0.549,
+   "top_docs": [
+    "YGPA-016",
+    "YGPA-212",
+    "YGPA-215",
+    "YGPA-208",
+    "YGPA-209"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.73,
+   "total_s": 2.19,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.58,
+    "rerank_s": 0.08,
+    "read_s": 0.28,
+    "gate_s": 0.31,
+    "first_token_s": 1.73,
+    "llm_s": 1.2,
+    "total_s": 2.19
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "하포일반부두의 운영사는 세방(주)입니다[1].",
+   "trace": {
+    "read_added": 1,
+    "read_chunks": [
+     "YGPA-016-67872288608e57ad24cecb3e",
+     "YGPA-016-060723c9b787e62051405074",
+     "YGPA-212-1e634a6e83b511559b70f9a0",
+     "YGPA-215-d45afa0d81b664767a548cc7",
+     "YGPA-208-1040d947953ee927f7114438",
+     "YGPA-209-1c555eb29f9efa6bdd6fdcc5"
+    ],
+    "read_chars": 1886
+   }
+  },
+  {
+   "id": "h07",
+   "group": "hard",
+   "question": "항만안내선 무슨 요일에 운항해요?",
+   "answer_type": "answer",
+   "top1_score": 0.655,
+   "top_docs": [
+    "YGPA-008",
+    "YGPA-244",
+    "MOF-3869",
+    "YGPA-243",
+    "MOF-3868"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "항만안내선 담당 061-797-4344"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.5,
+   "total_s": 4.46,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.59,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.75,
+    "first_token_s": 2.5,
+    "llm_s": 3.73,
+    "total_s": 4.46
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 항만안내선 예약이 제한됨을 안내드립니다[1].\n\n항만안내선은 매주 화요일과 목요일에 운항합니다[1].\n\n1. 견학일정은 매주 화요일과 목요일 10:00 ~ 11:00, 14:00 ~ 15:00입니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-008-9fa1e9c4925f8b60bacdd37b",
+     "YGPA-244-fcce3e078216cc18f58cd3ff",
+     "MOF-3869-c9551485eb0fbd842c9c973d",
+     "YGPA-243-98ebf2eae63da427226cbda3",
+     "MOF-3868-798c44f1ded6c8636f6d1c09"
+    ],
+    "read_chars": 5680
+   }
+  },
+  {
+   "id": "h08",
+   "group": "hard",
+   "question": "테니스장 하루에 3시간 예약할 수 있나요?",
+   "answer_type": "answer",
+   "top1_score": 0.662,
+   "top_docs": [
+    "YGPA-006",
+    "YGPA-005",
+    "YGPA-005",
+    "YGPA-033",
+    "YGPA-007"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.82,
+   "total_s": 3.8,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.96,
+    "rerank_s": 0.07,
+    "read_s": 0.41,
+    "gate_s": 0.58,
+    "first_token_s": 2.82,
+    "llm_s": 2.31,
+    "total_s": 3.8
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "1계정 당 하루 최대 2시간까지만 예약이 가능합니다[1].\n\n1. 예약 시 1계정으로 하루 2시간, 1개 코트만 예약 가능합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-006-f5b15ff37f64ef3e3bf27fba",
+     "YGPA-005-6d07edf5075774907b7201b8",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-033-dbcff159e4caf64557791b92",
+     "YGPA-007-e7d0873485380d6ed84ed56e"
+    ],
+    "read_chars": 4422
+   }
+  },
+  {
+   "id": "h09",
+   "group": "hard",
+   "question": "엑스포 여객선 터미널 주소가 어떻게 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.69,
+   "top_docs": [
+    "YGPA-010",
+    "YGPA-250",
+    "YGPA-B416-7ADEF4D7",
+    "YGPA-254",
+    "YGPA-009"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수지사 061-797-4337"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.83,
+   "total_s": 3.51,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.74,
+    "rerank_s": 0.08,
+    "read_s": 0.35,
+    "gate_s": 0.63,
+    "first_token_s": 2.83,
+    "llm_s": 2.29,
+    "total_s": 3.51
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "여수엑스포여객선터미널의 주소는 전남 여수시 엑스포대로 320-66입니다[1][2].",
+   "trace": {
+    "read_added": 8,
+    "read_chunks": [
+     "YGPA-010-ecca72e2ef182b5a29cc02d1",
+     "YGPA-250-b669e18c5cde34596ec36994",
+     "YGPA-B416-7ADEF4D7-e2328bc997c5f98eb5d325d8",
+     "YGPA-B416-7ADEF4D7-8d618fd4a4ed49e38b449eb2",
+     "YGPA-B416-7ADEF4D7-d6a8eef194c3133f46bcd6b7",
+     "YGPA-B416-7ADEF4D7-01fa3aa0e163f6c3d747932a",
+     "YGPA-B416-7ADEF4D7-3618d6981bd13e8f0352d733",
+     "YGPA-B416-7ADEF4D7-fb29fd7118e69127bca1efb6",
+     "YGPA-B416-7ADEF4D7-e6470451cce2eabf73a87c3f",
+     "YGPA-B416-7ADEF4D7-d406ee252b98191091303aa6",
+     "YGPA-254-fbdc48b021f861c7d73947e0",
+     "YGPA-009-3043359fecd1e889e9fdb339",
+     "YGPA-009-e1a6da4422a6d148596e0246"
+    ],
+    "read_chars": 4188
+   }
+  },
+  {
+   "id": "h10",
+   "group": "hard",
+   "question": "공컨테이너 장치장은 왜 만든 거예요?",
+   "answer_type": "answer",
+   "top1_score": 0.566,
+   "top_docs": [
+    "YGPA-017",
+    "YGPA-B198-2449E51A",
+    "YGPA-B198-43DC337A",
+    "YGPA-B198-A7C4927D",
+    "YGPA-B198-2B19CF48"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 1.63,
+   "total_s": 2.77,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.58,
+    "rerank_s": 0.07,
+    "read_s": 0.27,
+    "gate_s": 0.3,
+    "first_token_s": 1.63,
+    "llm_s": 1.81,
+    "total_s": 2.77
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "광양항의 공컨테이너 장치장은 항만관련부지의 효율적 활용 및 공컨테이너 수급 불균형 해소, CY 적체현상 해소를 통한 터미널 생산성 향상을 위해 조성되었습니다[1].",
+   "trace": {
+    "read_added": 1,
+    "read_chunks": [
+     "YGPA-017-9d7f834c33055b81b1d7564c",
+     "YGPA-017-5cc1b94e8ba601408ba78f16",
+     "YGPA-B198-2449E51A-2b9c621bd04eabb7dcf7a289",
+     "YGPA-B198-43DC337A-eab71747e7d2d5d063313212",
+     "YGPA-B198-A7C4927D-db1308a254be8079b3a16132",
+     "YGPA-B198-2B19CF48-f03fa741719924745cf47463"
+    ],
+    "read_chars": 1739
+   }
+  },
+  {
+   "id": "h11",
+   "group": "hard",
+   "question": "배후단지 입주하려면 어떤 순서로 진행돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.608,
+   "top_docs": [
+    "YGPA-039",
+    "YGPA-036",
+    "LAW-001",
+    "LAW-003",
+    "YGPA-034"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.48,
+   "total_s": 5.26,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.67,
+    "rerank_s": 0.07,
+    "read_s": 0.0,
+    "gate_s": 0.76,
+    "first_token_s": 2.48,
+    "llm_s": 4.47,
+    "total_s": 5.26
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "광양항 배후단지 입주 절차는 다음과 같습니다[1][2].\n\n1. 입주기업 모집 공고 확인 및 신청[1][2]\n2. 우선협상대상자 선정[1][2]\n3. 결격사유 조회[1][2]\n4. 입주계약 신청[1][2]\n5. 입주계약 체결 (입주계약서를 받은 날부터 90일 이내)[1][2]\n6. 임대차계약 체결 (입주계약 체결일로부터 60일 이내)[1][2]\n7. 건축허가 및 신고[1][2]\n8. 건축착공[1][2]\n9. 영업개시[1][2]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "YGPA-036-e535ad1f24bf18b22d46497c",
+     "LAW-001-38102e7f7888ca09fdc9d9cd",
+     "LAW-003-2e6551d1bfa3449fd0a7fd83",
+     "YGPA-034-c867f962685775a1e9e6cbbd"
+    ],
+    "read_chars": 5988
+   }
+  },
+  {
+   "id": "h12",
+   "group": "hard",
+   "question": "항만시설 사용료 감면 조항이 두 개 겹치면 어떻게 적용돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.66,
+   "top_docs": [
+    "YGPA-032",
+    "YGPA-032",
+    "LAW-010",
+    "LAW-010",
+    "YGPA-027"
+   ],
+   "downloads": [
+    "YGPA-027"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "입출항/항만사용허가 담당자 (광양) 061-797-4434",
+    "입출항/항만사용허가 담당자 (여수) 061-692-4336"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 2.75,
+   "total_s": 4.31,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.75,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.79,
+    "first_token_s": 2.75,
+    "llm_s": 3.43,
+    "total_s": 4.31
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": false
+   },
+   "answer": "같은 항만시설 사용료 감면 사유가 두 개 이상 해당되면 감면율이 가장 높은 한 가지 사유만 적용됩니다[3].\n\n1. 감면사유가 둘 이상인 경우, 감면율이 가장 높은 사유 하나만 적용됩니다[3]\n2. 감면사유를 신청서에 기재해야 합니다[3][5]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-032-e9484f585d44d1387612905c",
+     "YGPA-032-9c4fd29f97362a4982e5df44",
+     "LAW-010-e6556a83720f77c9c1975258",
+     "LAW-010-4285dcd6930cd532c827e89c",
+     "YGPA-027-5a35cf01de7d6c1a204c9ad7"
+    ],
+    "read_chars": 6484
+   }
+  },
+  {
+   "id": "h13",
+   "group": "hard",
+   "question": "배가 항계 안에서 움직일 때 어디에 보고해야 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.619,
+   "top_docs": [
+    "YGPA-031",
+    "LAW-007",
+    "LAW-012",
+    "YGPA-031",
+    "MOF-3931"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.2,
+   "total_s": 5.3,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.67,
+    "rerank_s": 0.06,
+    "read_s": 1.19,
+    "gate_s": 0.55,
+    "first_token_s": 3.2,
+    "llm_s": 3.34,
+    "total_s": 5.3
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "선박이 항계 안에서 입출항을 하려면 즉시 서해지방해양경찰청 여수항해상교통관제센터에 무선으로 통보해야 합니다[2].\n\n1. 선박이 접안시설에 접안하기 위해 계선줄을 묶기 시작한 시각과 마지막 계선줄을 풀어낸 시각을 통보합니다[2]\n2. 선박이 정박하기 위해 닻이 해저에 닿기 시작한 시각과 닻이 해저를 벗어난 시각을 통보합니다[2]",
+   "trace": {
+    "read_added": 3,
+    "read_chunks": [
+     "YGPA-031-99aec05b37015ec3e581bfca",
+     "YGPA-031-4c5363a7312e8bcff6040403",
+     "YGPA-031-61dd3b6251e2113b85de3db7",
+     "YGPA-031-2dfb465478d6d3f8f34187a7",
+     "YGPA-031-baaf3f606ce49cff4ffc6596",
+     "LAW-007-432e1a50dbdf534b7259234e",
+     "LAW-012-93456d851f5c8084f1d658f6",
+     "MOF-3931-fa075bfbc63c9e9404809344"
+    ],
+    "read_chars": 4444
+   }
+  },
+  {
+   "id": "h14",
+   "group": "hard",
+   "question": "항만 청소는 누가 책임지나요?",
+   "answer_type": "answer",
+   "top1_score": 0.671,
+   "top_docs": [
+    "YGPA-031",
+    "LAW-010",
+    "LAW-001",
+    "YGPA-B416-888157EB",
+    "YGPA-B198-1AD4C6F1"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.98,
+   "total_s": 4.06,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.66,
+    "rerank_s": 0.08,
+    "read_s": 0.94,
+    "gate_s": 0.55,
+    "first_token_s": 2.98,
+    "llm_s": 2.33,
+    "total_s": 4.06
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항만 청소는 구역별 관리주체의 책임 하에 실시해야 합니다[5]. 하역회사는 항만청소를 타인에게 위탁할 수 있으며, 이 경우 그 내용을 사장에게 통보해야 합니다[5].",
+   "trace": {
+    "read_added": 9,
+    "read_chunks": [
+     "YGPA-031-16a99d22b04c7a503a96db1f",
+     "YGPA-031-ef2d643cb4d5dc8b9e42db5b",
+     "YGPA-031-fa57a664c7f1b608ddc676ef",
+     "YGPA-031-3f17d3af754371966f7762b7",
+     "YGPA-031-1551b6fd40f5c4a77b6b880e",
+     "YGPA-031-fe78b85a69649589bf8b3d0e",
+     "YGPA-031-49b255d78a6f06168120f0c1",
+     "YGPA-031-ddcb8f0fe07204d8ed41d5aa",
+     "YGPA-031-fc33b096734512f882756d65",
+     "YGPA-031-27bf6720b7b31e49447b33dd",
+     "LAW-010-2f83011e319bffad3e842362",
+     "LAW-001-3e5a7c62331a6275c3f27cd0",
+     "YGPA-B416-888157EB-9a9e5a3240e2d3bec782d8f0",
+     "YGPA-B198-1AD4C6F1-8e14fa6f69a4ee2cac77c634"
+    ],
+    "read_chars": 4410
+   }
+  },
+  {
+   "id": "h15",
+   "group": "hard",
+   "question": "출입즘 잃어버렸어요 어케해요",
+   "answer_type": "answer",
+   "top1_score": 0.548,
+   "top_docs": [
+    "LAW-023",
+    "YGPA-022",
+    "LAW-027",
+    "YGPA-109",
+    "YGPA-150"
+   ],
+   "downloads": [
+    "YGPA-022"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "항만출입증 담당자 (광양) 061-797-4434",
+    "항만출입증 담당자 (여수) 061-692-4336"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 2.78,
+   "total_s": 4.39,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.76,
+    "rerank_s": 0.08,
+    "read_s": 0.5,
+    "gate_s": 0.59,
+    "first_token_s": 2.78,
+    "llm_s": 2.99,
+    "total_s": 4.39
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "항만시설의 출입증을 분실한 경우, 분실 경위를 밝히고 지체 없이 발급한 자에게 신고해야 합니다[2].  \n\n1. 출입증 분실 경위를 서면으로 작성하여 발급한 자에게 제출합니다[4]  \n2. 분실된 출입증의 재발급을 신청할 수 있습니다[2]",
+   "trace": {
+    "read_added": 5,
+    "read_chunks": [
+     "LAW-023-c9ac9278c7a72f79adc8c035",
+     "LAW-023-0da2c3feb0f6a3cde03ff0ee",
+     "LAW-023-1ad2913ba8cb9a5f0c5a6c81",
+     "YGPA-022-05fbc59a23696ba6e9aa1050",
+     "LAW-027-f696d4edd49b2bd84432bbe3",
+     "LAW-027-f94938c4ad7e9ef4d32c9a74",
+     "YGPA-109-eaab75d45ff84dbc3906aeaf",
+     "YGPA-150-d2a2b7fa2d09a2d2e5d72020",
+     "YGPA-150-e417ea40b6ae271f68deed1c",
+     "YGPA-150-19100695103f274581c8fb3e"
+    ],
+    "read_chars": 4492
+   }
+  },
+  {
+   "id": "h16",
+   "group": "hard",
+   "question": "출입증 기한 지나기 전에 연장 신청하는 양식 있나요?",
+   "answer_type": "answer",
+   "top1_score": 0.661,
+   "top_docs": [
+    "YGPA-024",
+    "LAW-024",
+    "YGPA-025",
+    "LAW-023",
+    "LAW-023"
+   ],
+   "downloads": [
+    "YGPA-024"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "항만출입증 담당자 (광양) 061-797-4434",
+    "항만출입증 담당자 (여수) 061-692-4336"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 2.87,
+   "total_s": 4.84,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.82,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.8,
+    "first_token_s": 2.87,
+    "llm_s": 3.89,
+    "total_s": 4.84
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "항만상시출입증 기간연장 신청은 [1]에 있는 \"항만상시출입증 기간연장 신청서\"를 사용합니다. 이 양식은 인원 및 차량의 기간 연장을 신청할 수 있습니다.\n\n1. 신청서에 인원 또는 차량 정보를 입력합니다[1]\n2. 업체 정보와 대표자 서명을 기재합니다[1]\n3. 항만상시출입증 번호와 심의종료일을 입력합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-024-a7e6b9ae6c7b7472e1afd2f5",
+     "LAW-024-9e24ee7283afae0812341366",
+     "YGPA-025-de235a77cf2f6fab8e5bc7c9",
+     "LAW-023-0a5f6198ed4276ca1255bfb1",
+     "LAW-023-0da2c3feb0f6a3cde03ff0ee"
+    ],
+    "read_chars": 6296
+   }
+  },
+  {
+   "id": "h17",
+   "group": "hard",
+   "question": "Port-MIS가 뭐예요?",
+   "answer_type": "answer",
+   "top1_score": 0.61,
+   "top_docs": [
+    "YGPA-B198-C536F709",
+    "MOF-3881",
+    "YGPA-144",
+    "YGPA-146",
+    "YGPA-145"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.13,
+   "total_s": 2.96,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.66,
+    "rerank_s": 0.08,
+    "read_s": 0.27,
+    "gate_s": 0.48,
+    "first_token_s": 2.13,
+    "llm_s": 1.91,
+    "total_s": 2.96
+   },
+   "checks": {
+    "type": true,
+    "retrieval": false,
+    "retrieval@1": false,
+    "mention": false,
+    "buttons": true
+   },
+   "answer": "PORT-MIS는 해양수산부에서 개발 및 가동 중인 선박 입출항 등 항만 운영 정보에 관한 종합적인 전산화 체계입니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-B198-C536F709-56bc3ca13dd00f51b846f37e",
+     "MOF-3881-6bc7e4b3dba89b2dcf1bbecb",
+     "YGPA-144-f15dd61b7030f9166b1bfc64",
+     "YGPA-146-c0f7ee75892751248dbce4bc",
+     "YGPA-145-09734c5f69aed9aac717dece"
+    ],
+    "read_chars": 3975
+   }
+  },
+  {
+   "id": "h18",
+   "group": "hard",
+   "question": "상시출입증 새로 발급할 때랑 기간 연장할 때 내는 서류가 달라요?",
+   "answer_type": "answer",
+   "top1_score": 0.626,
+   "top_docs": [
+    "YGPA-024",
+    "YGPA-025",
+    "LAW-023",
+    "LAW-024",
+    "LAW-014"
+   ],
+   "downloads": [
+    "YGPA-024",
+    "YGPA-025"
+   ],
+   "port_mis": false,
+   "contacts": [
+    "항만출입증 담당자 (광양) 061-797-4434",
+    "항만출입증 담당자 (여수) 061-692-4336"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 2.34,
+   "total_s": 4.76,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.75,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.6,
+    "first_token_s": 2.34,
+    "llm_s": 3.88,
+    "total_s": 4.76
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "항만상시출입증을 새로 발급받을 때는 [2]에 명시된 서식과 서류를 제출해야 하며, 기간 연장 신청 시에는 [1]에 명시된 서식을 제출해야 합니다.\n\n1. 상시출입증 신규 발급 시 필요한 서류는 [2]에 명시된 서식과 서약서, 재직증명서, 개인정보 수집·이용 및 제3자 제공 동의서 등입니다[2].\n2. 기간 연장 신청 시에는 [1]에 명시된 항만상시출입증 기간연장 신청서를 제출해야 합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-024-a7e6b9ae6c7b7472e1afd2f5",
+     "YGPA-025-de235a77cf2f6fab8e5bc7c9",
+     "LAW-023-0da2c3feb0f6a3cde03ff0ee",
+     "LAW-024-9e24ee7283afae0812341366",
+     "LAW-014-66be86f9db012c91016a8e67"
+    ],
+    "read_chars": 5801
+   }
+  },
+  {
+   "id": "h19",
+   "group": "hard",
+   "question": "주말에 테니스장 쓰려면 당일에 예약해도 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.636,
+   "top_docs": [
+    "YGPA-005",
+    "YGPA-005",
+    "YGPA-006",
+    "YGPA-033",
+    "YGPA-B416-36C05F68"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "체육시설 예약 문의 061-793-8270"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.54,
+   "total_s": 3.77,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.74,
+    "rerank_s": 0.08,
+    "read_s": 0.33,
+    "gate_s": 0.59,
+    "first_token_s": 2.54,
+    "llm_s": 2.57,
+    "total_s": 3.77
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "주말에 체육시설을 전용으로 사용하려면 사용예정일 직전 금요일 15시까지 예약 신청이 필요합니다[1].  \n\n1. 사용예정일 직전 금요일 15시까지 예약 신청을 해야 합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-005-d899fdfad2ef14fde27acc2a",
+     "YGPA-005-5eb3a9e434ee8ff8e6e4379e",
+     "YGPA-006-f5b15ff37f64ef3e3bf27fba",
+     "YGPA-033-dbcff159e4caf64557791b92",
+     "YGPA-B416-36C05F68-e44afb552072e36eeba14d41"
+    ],
+    "read_chars": 4460
+   }
+  },
+  {
+   "id": "h20",
+   "group": "hard",
+   "question": "사용료 제때 안 내면 어떻게 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.589,
+   "top_docs": [
+    "LAW-001",
+    "LAW-004",
+    "YGPA-032",
+    "YGPA-032",
+    "YGPA-005"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.77,
+   "total_s": 4.93,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.58,
+    "rerank_s": 0.07,
+    "read_s": 0.8,
+    "gate_s": 0.56,
+    "first_token_s": 2.77,
+    "llm_s": 3.44,
+    "total_s": 4.93
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "사용료를 제때 내지 않으면 연체료가 부과되며, 강제징수 대상이 될 수 있습니다[6][2].  \n\n1. 사용료를 납부기한까지 내지 않으면 「국유재산법」 제73조를 준용하여 연체료가 징수됩니다[6].  \n2. 여전히 납부하지 않으면 공사는 특별자치도지사·시장·군수 또는 구청장에게 징수를 위탁할 수 있으며, 지방세 체납처분의 예에 따라 징수됩니다[2].",
+   "trace": {
+    "read_added": 4,
+    "read_chunks": [
+     "LAW-001-1c2712df0b67375a45cc249f",
+     "LAW-004-b65124c3f15a74cbe38988f2",
+     "YGPA-032-c550ba8c01db83096c4b2ea0",
+     "YGPA-032-9acc707ad872a9f43a015e73",
+     "YGPA-032-1f6e5dc32e2967503808a04e",
+     "YGPA-032-0b1534997bfe9f873c3b5986",
+     "YGPA-032-0991954296a76e0a4ee958e6",
+     "YGPA-032-ecb3edebd0f9ccbca7baa45b",
+     "YGPA-005-e29717af8dda7877f4e62829"
+    ],
+    "read_chars": 4429
+   }
+  },
+  {
+   "id": "h21",
+   "group": "hard",
+   "question": "더드림스마트센터 신청할 때 사업계획서도 내야 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.713,
+   "top_docs": [
+    "YGPA-021",
+    "LAW-015",
+    "LAW-009",
+    "YGPA-F132862B227",
+    "YGPA-F0D09A996A5"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.88,
+   "total_s": 5.87,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.75,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 1.22,
+    "first_token_s": 3.88,
+    "llm_s": 4.99,
+    "total_s": 5.87
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "더드림스마트센터 이용 신청 시 사업계획서를 제출해야 합니다[1].\n\n1. 사업계획서는 창업(예정)제품명 또는 기술(사업)명, 총사업기간, 당해사업기간, 제품(기술)의 특성, 추진현황, 기술의 파급효과, 기대효과 등을 포함해야 합니다[1].\n2. 사업계획서는 더드림스마트센터 이용 신청서와 함께 제출해야 합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-021-2d50491d34b4578f2f0cdc5e",
+     "LAW-015-1bb5da44760d739b01d3db11",
+     "LAW-009-c12871c621d14ca4640b5773",
+     "YGPA-F132862B227-fe2f56aaa2581f88639bab6f",
+     "YGPA-F0D09A996A5-a9f616e9c410652e476b00b2"
+    ],
+    "read_chars": 9873
+   }
+  },
+  {
+   "id": "h22",
+   "group": "hard",
+   "question": "광양항 작년 컨테이너 물동량이 얼마예요?",
+   "answer_type": "answer",
+   "top1_score": 0.708,
+   "top_docs": [
+    "YGPA-B416-21F1475A",
+    "YGPA-FF69BBC4909",
+    "MOF-3839",
+    "YGPA-FF69BBC4909",
+    "YGPA-FD21DBEEC27"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.57,
+   "total_s": 4.37,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.66,
+    "rerank_s": 0.11,
+    "read_s": 0.0,
+    "gate_s": 1.15,
+    "first_token_s": 3.57,
+    "llm_s": 3.56,
+    "total_s": 4.37
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "광양항 2025년 컨테이너 물동량은 2,058,952 TEU입니다[4].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-B416-21F1475A-dc9bf0685e9fdc819c7f960e",
+     "YGPA-FF69BBC4909-ef599d99f941ed6568cabf7b",
+     "YGPA-FF69BBC4909-1f21902c2bacb48d7a9ddf84",
+     "MOF-3839-a473a9e1c0e8a34cf933ce8d",
+     "YGPA-FD21DBEEC27-1376143a734486a51188335c"
+    ],
+    "read_chars": 7867
+   }
+  },
+  {
+   "id": "h23",
+   "group": "hard",
+   "question": "항만공사 사장님 성함이 뭐예요?",
+   "answer_type": "answer",
+   "top1_score": 0.554,
+   "top_docs": [
+    "LAW-006",
+    "LAW-006",
+    "YGPA-B213-0A42FF55",
+    "YGPA-B213-63FDBE91",
+    "YGPA-B213-0A42FF55"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.49,
+   "total_s": 2.81,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.66,
+    "rerank_s": 0.07,
+    "read_s": 0.26,
+    "gate_s": 0.62,
+    "first_token_s": 2.49,
+    "llm_s": 1.76,
+    "total_s": 2.81
+   },
+   "checks": {
+    "type": false,
+    "buttons": true
+   },
+   "answer": "최관호입니다[4][5].",
+   "trace": {
+    "read_added": 3,
+    "read_chunks": [
+     "LAW-006-e42ac9ad0291902fe92e7a1e",
+     "LAW-006-5736c26ec704c5d92bf97aa4",
+     "LAW-006-4ee13e8a9d046ef4e5950c4a",
+     "YGPA-B213-0A42FF55-60f58ac68cce2aa35d4f5329",
+     "YGPA-B213-0A42FF55-9a4ed0484e8839a44b7f8f5d",
+     "YGPA-B213-63FDBE91-455d166f1e89883649fc8e6a",
+     "YGPA-B213-63FDBE91-66d0c4a03fe37e5455e1193c",
+     "YGPA-B213-63FDBE91-f99f020a2ef6a430efefa493"
+    ],
+    "read_chars": 4400
+   }
+  },
+  {
+   "id": "h24",
+   "group": "hard",
+   "question": "여수항에 크루즈 배 대는 부두 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.764,
+   "top_docs": [
+    "YGPA-B416-7ADEF4D7",
+    "YGPA-252",
+    "YGPA-B213-603CE15F",
+    "MOF-3836",
+    "YGPA-214"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.56,
+   "total_s": 6.22,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.59,
+    "rerank_s": 0.09,
+    "read_s": 0.3,
+    "gate_s": 0.65,
+    "first_token_s": 2.56,
+    "llm_s": 5.19,
+    "total_s": 6.22
+   },
+   "checks": {
+    "type": true,
+    "retrieval": false,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "여수항에는 크루즈 전용 부두가 있습니다. 부두 길이는 500m이며, 최저 수심은 11m입니다. 15만 톤급 접안이 가능하며, 선박 제원 및 접안 여건에 따라 최대 17만 톤급까지 검토가 가능합니다[3][9].\n\n1. 여수항 크루즈부두는 여수엑스포여객선터미널 인근에 위치하고 있습니다[3].\n2. 입항을 원하는 선사는 여수광양항만공사 해양복합사업부 크루즈 담당자에게 문의해야 합니다[4].\n3. 입항 여부는 선박 제원, 입항 일정, 접안 여건, 항만시설 사용 가능 여부, 보안·안전관리 사항 등을 종합적으로 검토한 후 결정됩니다[4].\n\n※ 선박 규모가 크다고 무조건 입항이 불가능한 것이 아니라, 선박별 조건에 따라 안전성을 우선으로 판단합니다[5].",
+   "trace": {
+    "read_added": 5,
+    "read_chunks": [
+     "YGPA-B416-7ADEF4D7-e2328bc997c5f98eb5d325d8",
+     "YGPA-B416-7ADEF4D7-8d618fd4a4ed49e38b449eb2",
+     "YGPA-B416-7ADEF4D7-d6a8eef194c3133f46bcd6b7",
+     "YGPA-B416-7ADEF4D7-01fa3aa0e163f6c3d747932a",
+     "YGPA-B416-7ADEF4D7-3618d6981bd13e8f0352d733",
+     "YGPA-B416-7ADEF4D7-fb29fd7118e69127bca1efb6",
+     "YGPA-252-fbbf104ab0d30bf019784201",
+     "YGPA-B213-603CE15F-516a739a51eb5ae7a4625768",
+     "MOF-3836-ac05ac92815014b1ef62996f",
+     "YGPA-214-cc0f52e477cc6211a61c2288"
+    ],
+    "read_chars": 4491
+   }
+  },
+  {
+   "id": "h25",
+   "group": "hard",
+   "question": "입주기업 모집 가장 최근이 언제야?",
+   "answer_type": "answer",
+   "top1_score": 0.561,
+   "top_docs": [
+    "YGPA-B213-D73E508F",
+    "YGPA-B416-F90B5306",
+    "YGPA-B416-AF17C17C",
+    "YGPA-B416-89D85064",
+    "YGPA-B416-718507E1"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 2.54,
+   "total_s": 3.37,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.67,
+    "rerank_s": 0.08,
+    "read_s": 0.27,
+    "gate_s": 0.63,
+    "first_token_s": 2.54,
+    "llm_s": 2.31,
+    "total_s": 3.37
+   },
+   "checks": {
+    "type": true,
+    "mention": false,
+    "buttons": true
+   },
+   "answer": "가장 최근 입주기업 모집은 2026년 10월 16일부터 12월 7일까지 진행되었습니다[1].",
+   "trace": {
+    "read_added": 6,
+    "read_chunks": [
+     "YGPA-B213-D73E508F-fc4d2a9a9ee5de0d341b4f8c",
+     "YGPA-B416-F90B5306-d571e85c745d8bbf4cbfcb68",
+     "YGPA-B416-F90B5306-b6d75772f420f1af0f8bb711",
+     "YGPA-B416-F90B5306-26624338d8ada0366295e3ea",
+     "YGPA-B416-F90B5306-24a5e83c8da16020ccc389bc",
+     "YGPA-B416-F90B5306-1d2cd3affef6de88e3384dd1",
+     "YGPA-B416-F90B5306-d8ee02c88898221e3f661f68",
+     "YGPA-B416-AF17C17C-08b9f584d5f737fe13270890",
+     "YGPA-B416-89D85064-d645207c1743b0dcbb321dc6",
+     "YGPA-B416-718507E1-6bb4efd5da45df6ae819f96a",
+     "YGPA-B416-718507E1-a6ac1d1f836380acb0fde75e"
+    ],
+    "read_chars": 4486
+   }
+  },
+  {
+   "id": "h26",
+   "group": "followup",
+   "question": "담당 부서가 어디야?",
+   "answer_type": "answer",
+   "top1_score": 0.55,
+   "top_docs": [
+    "YGPA-B213-D73E508F",
+    "YGPA-039",
+    "YGPA-036",
+    "YGPA-184",
+    "YGPA-B416-718507E1"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 2.52,
+   "total_s": 6.1,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.66,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.61,
+    "first_token_s": 2.52,
+    "llm_s": 5.3,
+    "total_s": 6.1
+   },
+   "checks": {
+    "type": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "2026년 10월 16일부터 세풍항만배후단지 입주기업 모집이 진행 중입니다[1].\n\n1. 입주기업 모집 기간은 2026년 10월 16일부터 12월 7일까지입니다[1]\n2. 입주계약 체결 기한은 입주계약 통보를 받은 날부터 90일 이내입니다[3]\n3. 임대차계약 체결 기한은 입주계약 체결일로부터 60일 이내입니다[3]\n4. 건축허가 및 신고는 임대차계약서에 명시된 기한에 따라 진행됩니다[3]\n5. 영업개시는 사업계획서에 명시된 기한에 따라 진행됩니다[3]\n\n담당 부서는 물류단지부(전화 061-797-4440, 061-797-4445)입니다[1][3].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-B213-D73E508F-fc4d2a9a9ee5de0d341b4f8c",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "YGPA-036-e535ad1f24bf18b22d46497c",
+     "YGPA-184-93a8b312f2323da95f870acc",
+     "YGPA-B416-718507E1-6bb4efd5da45df6ae819f96a"
+    ],
+    "read_chars": 5350
+   }
+  }
+ ]
+}

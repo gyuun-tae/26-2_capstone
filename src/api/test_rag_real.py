@@ -19,7 +19,7 @@ from app.db import SessionLocal  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import ChatLog  # noqa: E402
 from app.schemas import Message  # noqa: E402
-from test_sources import form, html_text  # noqa: E402
+from test_sources import form, html_text, pdf_article  # noqa: E402
 
 c = TestClient(app)
 HITS = [{"chunk": html_text | {"chunk_id": "h1", "text": html_text["text"] + "\n- Port-MIS로 신고"}, "score": 0.7},
@@ -333,10 +333,18 @@ def verdict(*pieces):
     return f
 
 
+os.environ.pop("RAG_GATE_RULE", None)  # 셸에 남은 실험 값이 기본 지시문 시험을 흔들지 않게
 msgs = [Message(role="user", content="해상 운임은 얼마예요?")]
 for pieces, expected in ((["없", "음"], False), (["있음"], True), ([gpu.GpuError("생성 실패 502")], True)):
     with patch.object(gpu, "chat_stream", verdict(*pieces)):
         assert asyncio.run(gate.answerable(msgs, HITS)) is expected, pieces
+
+# 실험 스위치 RAG_GATE_RULE: strict면 대상·항목 지시문, 그 밖의 값·기본은 지금 지시문 그대로
+assert gate.build(msgs, HITS)[0]["content"] == gate.SYSTEM
+for value, expected in (("strict", gate.STRICT), ("STRICT", gate.STRICT), ("off", gate.SYSTEM), ("엉뚱한 값", gate.SYSTEM)):
+    with patch.dict(os.environ, {"RAG_GATE_RULE": value}):
+        assert gate.build(msgs, HITS)[0]["content"] == expected, value
+assert gate.STRICT != gate.SYSTEM and "있음" in gate.STRICT and "없음" in gate.STRICT
 
 os.environ["RAG_GATE"] = "on"
 def judge(ok, delay=0.0):
@@ -438,5 +446,157 @@ assert prompt.FOREIGN_NOTE in korean
 # 한국어 질문은 그대로
 ev = run("오늘 날씨 어때?", ["부르면 안 됨"], hits=[{"chunk": html_text, "score": 0.40}])
 assert text_of(ev) == rag_real.UNKNOWN_TEXT and ev[-1][1]["actions"][0]["label"] == "여수광양항만공사 대표전화"
+
+# 16. 법령 근거 표시 (RAG_LAW_NOTE, 기본 off): 법령·고시 조문 근거 머리에 '일반 기준' 표시를 붙이고 질문 옆에서 한 번 짚는다.
+#     법령 서식(내려받을 서식)과 YGPA 자료에는 붙이지 않는다
+law = dict(pdf_article, doc_id="LAW-001", chunk_id="l1", title="항만법", text='제2조(정의) 이 법에서 사용하는 용어의 뜻은 다음과 같다.')
+law_form = dict(form, doc_id="LAW-008", chunk_id="lf1")
+mixed = [{"chunk": law, "score": 0.7}, {"chunk": html_text, "score": 0.6}, {"chunk": law_form, "score": 0.5}]
+def user_part(hits):
+    return prompt.build_messages([Message(role="user", content="광양항에는 어떤 항만시설이 있나요?")], hits)[-1]["content"]
+assert prompt.LAW_FLAG not in user_part(mixed) and "법령·고시 근거" not in user_part(mixed)  # 기본은 끔
+os.environ["RAG_LAW_NOTE"] = "on"
+heads = [line for line in prompt.evidence(mixed).splitlines() if line.startswith(("[1]", "[2]", "[3]"))]
+assert [prompt.LAW_FLAG in h for h in heads] == [True, False, False], heads
+assert "(주의: 법령·고시 근거 [1] — " in user_part(mixed)
+assert "(주의: 법령·고시 근거 [1][2] — " in user_part([mixed[0], {"chunk": dict(law, chunk_id="l2"), "score": 0.6}])
+assert "법령·고시 근거" not in user_part([mixed[1], mixed[2]])  # 법령 조문이 없으면 짚지 않는다
+del os.environ["RAG_LAW_NOTE"]
+
+# 17. 정의 조문 범위 (RAG_DEF_SCOPE, 기본 off): 뜻을 묻지 않는 한국어 질문에는 법령 '제n조(정의)' 조문을 검색 후보에서 뺀다
+assert search.is_definition(law) and search.is_definition(dict(law, text="제2조(정의)\n① 이 법에서 …", parent_chunk_id="l1"))
+assert not search.is_definition(dict(law, text="제3조(항만의 구분) 항만은 …"))
+assert not search.is_definition(dict(pdf_article, text="제2조(정의) 이 규정에서 …"))  # YGPA 규정은 대상이 아님
+for q in ("도선사가 뭐예요?", "보안등급이란 무엇인가요?", "배출규제해역이 무슨 뜻이에요?", "위험물취급자는 누구를 말하나요?",
+          "검수사는 뭐 하는 사람이에요?", "항만시설의 정의가 궁금합니다"):
+    assert search.asks_definition(q), q
+for q in ("여수광양항에서 일하는 도선사는 몇 명인가요?", "지금 광양항 보안등급은 몇 단계예요?", "광양항에는 어떤 항만시설이 있나요?",
+          "항만구역 안에 공공시설은 뭐가 있어요?"):
+    assert not search.asks_definition(q), q
+assert not search.skip_definitions("광양항에는 어떤 항만시설이 있나요?")  # 기본은 끔
+os.environ["RAG_DEF_SCOPE"] = "on"
+assert search.skip_definitions("광양항에는 어떤 항만시설이 있나요?")
+assert not search.skip_definitions("도선사가 뭐예요?")
+assert not search.skip_definitions("What port facilities are there in Gwangyang?")  # 외국어 질문은 판단하지 않고 그대로
+assert not search.skip_definitions("")
+del os.environ["RAG_DEF_SCOPE"]
+
+# 18~22. 인용 구절 대조 (RAG_QUOTE, 기본 off): 확인된 구절이 있는 근거 번호의 줄만 남기고 번호를 다시 매긴다
+META = '@@META {"type": "answer", "options": [], "actions": [], "forms": %s, "quotes": %s}'
+# 각 근거 글에 있는 구절. Q2: 서식 청크의 "표 밖 안내:" 줄은 LLM에 가는 글(evidence_text)에서 빠지므로 남는 줄에서 고른다
+Q1, Q2 = "Port-MIS로 신고", "【별지 제3호 서식】"
+assert Q2 in prompt.evidence_text(form, prompt.CHUNK_CHARS)
+
+# 18. 구절 대조: 확인된 번호만 남고, 출처도 그것만
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n\n1. 신고서 작성[2]\n", META % ("[]", json.dumps({"1": Q1}, ensure_ascii=False))])
+assert text_of(ev) == "Port-MIS로 신고합니다[1].", text_of(ev)
+assert [s["chunk_id"] for s in ev[-2][1]] == ["h1"] and ev[-1][1]["answer_type"] == "answer"
+assert len([1 for e, _ in ev if e == "token"]) == 1  # 모았다가 한 번에
+
+# 19. 번호 다시 매기기: [2]만 남으면 [1]이 되고 서식 버튼도 1을 가리킨다
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("선박제원 신고서는?", ["신고서를 작성합니다[2].\n", META % ("[2]", json.dumps({"2": Q2}, ensure_ascii=False))])
+assert text_of(ev).startswith("신고서를 작성합니다[1].") and "[2]" not in text_of(ev)  # 서식에 따라 Port-MIS 안내가 덧붙을 수 있다
+assert [s["chunk_id"] for s in ev[-2][1]] == ["f1"]
+assert [(a["type"], a.get("source_ref")) for a in ev[-1][1]["actions"] if a["type"] == "download"] == [("download", 1)]
+
+# 20. 확인된 구절이 없으면 확인 불가
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("선박제원 신고는?", ["지어낸 답입니다[1].\n", META % ("[]", '{"1": "근거에 없는 구절입니다"}')])
+assert ev[-1][1]["answer_type"] == "unknown" and ev[-2][1] == [] and text_of(ev) == rag_real.UNKNOWN_TEXT
+
+# 21. 정리 줄이 깨지면 그대로 통과
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n\n1. 신고서 작성[2]\n", '@@META {"type": "answ'])
+assert "[2]" in text_of(ev) and [s["chunk_id"] for s in ev[-2][1]] == ["h1", "f1"]
+
+# 22. 되묻기는 구절 없이 통과
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("신고", ["어느 신고를 말씀하시나요?\n", '@@META {"type": "clarify", "options": ["입항 신고", "출항 신고"], "actions": [], "forms": [], "quotes": {}}'])
+assert ev[-1][1]["answer_type"] == "clarify" and len(ev[-1][1]["options"]) == 2
+
+# 23. 문서 통째 읽기: 더한 근거가 [2]로 LLM에 가고 인용할 수 있다
+# 시험 조각에는 위치 값이 없어 문서 안 순서를 seq로 준다. 서식(f1)은 다른 문서로 둬서 넓힌 뒤 순서가 h1, h2, f1이 되게 한다
+doc_hits = [{"chunk": HITS[0]["chunk"] | {"seq": 1}, "score": 0.7}, {"chunk": HITS[1]["chunk"] | {"doc_id": "YGPA-Y"}, "score": 0.6}]
+extra = html_text | {"chunk_id": "h2", "text": "추가 안내 문단입니다.", "seq": 2}
+with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chunks", lambda docs, q="": {html_text["doc_id"]: [HITS[0]["chunk"], extra]}):
+    ev = run("선박제원 신고는?", ["추가 안내입니다[2].\n", '@@META {"type": "answer", "options": [], "actions": [], "forms": []}'], hits=doc_hits)
+assert "[2] 문서 · 신청자격 · 신청절차\n추가 안내 문단입니다." in calls["chat"][-1][-1]["content"]
+assert [s["chunk_id"] for s in ev[-2][1]] == ["h1", "h2", "f1"]
+with SessionLocal() as db:
+    assert "read_s" in db.scalars(select(ChatLog).order_by(ChatLog.id.desc())).first().timings
+# 문서를 읽다 DB 오류가 나도 고른 근거만으로 답한다
+def broken(docs, q=""):
+    raise RuntimeError("DB 끊김")
+with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chunks", broken):
+    ev = run("선박제원 신고는?", ["신고합니다[1].\n", '@@META {"type": "answer", "options": [], "actions": [], "forms": []}'])
+assert ev[-1][0] == "done" and [s["chunk_id"] for s in ev[-2][1]] == ["h1", "f1"]
+
+
+def direct(question, llm_pieces, hits=HITS):
+    """/chat 대신 rag_real.answer를 직접 불러 (본문, Answer)를 돌려준다. trace는 화면·로그에 나가지 않아 이렇게 본다"""
+    async def fake_embed(text):
+        return [0.1] * 1024
+
+    async def fake_chat(messages, max_tokens, temperature, model=gpu.LLM_MODEL):
+        if model != gpu.LLM_MODEL:
+            yield "있음"
+            return
+        calls["chat"].append(messages)
+        for p in llm_pieces:
+            yield p
+
+    async def go():
+        result = rag_real.answer([Message(role="user", content=question)])
+        return "".join([p async for p in result.tokens]), result
+
+    with patch.object(gpu, "embed", fake_embed), patch.object(gpu, "chat_stream", fake_chat), \
+            patch.object(search, "search", lambda v, k, q="", max_law=None: hits):
+        return asyncio.run(go())
+
+
+PLAIN = ["신고합니다[1].\n", '@@META {"type": "answer", "options": [], "actions": [], "forms": []}']
+# 24. 읽기 기록: 더한 조각 수(read_added)는 늘 남고, 넓히기가 실패하면 그 오류 이름(read_error)도 남는다
+_, r = direct("선박제원 신고는?", PLAIN)
+assert r.trace["read_added"] == 0 and "read_error" not in r.trace, r.trace  # 끄면 0
+with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chunks", lambda docs, q="": {html_text["doc_id"]: [HITS[0]["chunk"], extra]}):
+    _, r = direct("선박제원 신고는?", PLAIN, hits=doc_hits)
+assert r.trace["read_added"] == 1 and r.trace["read_chunks"] == ["h1", "h2", "f1"] and "read_error" not in r.trace, r.trace
+with patch.dict(os.environ, {"RAG_READ": "doc"}), patch.object(search, "doc_chunks", broken):
+    _, r = direct("선박제원 신고는?", PLAIN)
+assert r.trace["read_error"] == "RuntimeError" and r.trace["read_added"] == 0, r.trace
+
+# 25. 구절 기록은 정리 줄이 깨져도 같은 칸을 갖는다 (없는 값은 0)
+QUOTE_KEYS = {"kept", "dropped_unverified", "dropped_uncited", "dropped_sentences", "stripped_citations", "kept_openers", "total", "verified", "moved",
+              "format_fail", "blocked"}
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    _, broken_meta = direct("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n", '@@META {"type": "answ'])
+    _, good = direct("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n", META % ("[]", json.dumps({"1": Q1}, ensure_ascii=False))])
+assert set(broken_meta.trace["quotes"]) == QUOTE_KEYS and broken_meta.trace["quotes"]["format_fail"], broken_meta.trace
+assert all(broken_meta.trace["quotes"][k] == 0 for k in QUOTE_KEYS - {"format_fail", "blocked"}), broken_meta.trace
+assert set(good.trace["quotes"]) == QUOTE_KEYS and good.trace["quotes"]["verified"] == 1, good.trace
+
+# 26. 읽기 + 구절을 함께: 더한 조각(h2)을 인용하고 구절도 그 조각에서 확인되면, 출처·번호가 그 조각을 가리킨다
+with patch.dict(os.environ, {"RAG_READ": "doc", "RAG_QUOTE": "on"}), \
+        patch.object(search, "doc_chunks", lambda docs, q="": {html_text["doc_id"]: [HITS[0]["chunk"], extra]}):
+    ev = run("선박제원 신고는?", ["추가 안내입니다[2].\n", META % ("[]", json.dumps({"2": "추가 안내 문단입니다"}, ensure_ascii=False))], hits=doc_hits)
+    text, r = direct("선박제원 신고는?", ["추가 안내입니다[2].\n", META % ("[]", json.dumps({"2": "추가 안내 문단입니다"}, ensure_ascii=False))], hits=doc_hits)
+assert text_of(ev) == "추가 안내입니다[1]." and [s["chunk_id"] for s in ev[-2][1]] == ["h2"], (text_of(ev), ev[-2][1])
+assert r.trace["read_added"] == 1 and r.trace["quotes"]["verified"] == 1 and not r.trace["quotes"]["blocked"], r.trace
+
+# 27. 판정 통과 + 구절: 판정이 있음이면 구절 대조를 거친 답이 한 번에 나간다
+with patch.dict(os.environ, {"RAG_GATE": "on", "RAG_QUOTE": "on"}), patch.object(gate, "answerable", judge(True, 0.01)):
+    ev = run("선박제원 신고는?", ["Port-MIS로 신고합니다[1].\n\n1. 신고서 작성[2]\n", META % ("[]", json.dumps({"1": Q1}, ensure_ascii=False))])
+assert text_of(ev) == "Port-MIS로 신고합니다[1]." and [s["chunk_id"] for s in ev[-2][1]] == ["h1"], text_of(ev)
+assert len([1 for e, _ in ev if e == "token"]) == 1 and ev[-1][1]["answer_type"] == "answer"
+
+# 28. Port-MIS 안내의 근거 번호도 다시 매긴 번호로: 서식이 [2]였다가 [1]이 되면 안내도 [1]
+pm_form = form | {"chunk_id": "pm1", "text": "[별지 제1호서식] 내항선 출입 신고서\n온라인 신청: 항만운영정보시스템(Port-MIS)에서도 신청할 수 있습니다."}
+pm_hits = [{"chunk": html_text | {"chunk_id": "h0"}, "score": 0.7}, {"chunk": pm_form, "score": 0.6}]
+with patch.dict(os.environ, {"RAG_QUOTE": "on"}):
+    ev = run("출입 신고서 어디서 받아요?", ["신고서를 작성합니다[2].\n", META % ("[]", json.dumps({"2": "내항선 출입 신고서"}, ensure_ascii=False))], hits=pm_hits)
+assert text_of(ev) == "신고서를 작성합니다[1]." + rag_real.PORT_MIS_NOTE.format(n=1), text_of(ev)
+assert [s["chunk_id"] for s in ev[-2][1]] == ["pm1"]
 
 print("OK")

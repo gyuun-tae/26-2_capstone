@@ -31,10 +31,11 @@ def install(index: str):
         max_law = search.law_cap() if max_law is None else max_law
         excluded = set(search.excluded_docs(question))
         allowed = set(search.chunk_languages(question))
+        skip_def = search.skip_definitions(question)
         best = {}
         for i in np.argsort(dist):
             c = chunks[i]
-            if c["doc_id"] in excluded or langs[i] not in allowed:
+            if c["doc_id"] in excluded or langs[i] not in allowed or (skip_def and search.is_definition(c)):
                 continue
             u = units[i]
             if u not in best:
@@ -54,7 +55,17 @@ def install(index: str):
                 break
         return out
 
+    def doc_chunks(doc_ids, question=""):
+        """search.doc_chunks와 같은 일을 로컬 색인으로: 그 문서들의 부모 청크, 질문 언어 제한"""
+        want, allowed = set(doc_ids), set(search.chunk_languages(question))
+        out = {}
+        for c, lang in zip(chunks, langs):
+            if c["doc_id"] in want and not c.get("parent_chunk_id") and lang in allowed:
+                out.setdefault(c["doc_id"], []).append(c)
+        return out
+
     search.search = local
+    search.doc_chunks = doc_chunks
     os.environ["INDEX_VERSION"] = index
 
 

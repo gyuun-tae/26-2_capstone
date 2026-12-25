@@ -1,0 +1,586 @@
+{
+ "dataset": "dev_questions_laws2_v1.jsonl",
+ "index_version": "bge-m3-dense-afcb8083efbe",
+ "run_at": "2026-11-29T16:56:26.911070+00:00",
+ "summary": {
+  "retrieval": "8/8",
+  "retrieval@1": "7/8",
+  "type": "8/8",
+  "buttons": "8/8",
+  "mention": "4/5",
+  "lead": "0/0",
+  "absent": "0/0",
+  "contact_btn": "0/0",
+  "contact": "0/0",
+  "type_by_group": {
+   "law2": "8/8"
+  },
+  "uncited_lines_total": 0,
+  "violations_total": 0,
+  "unsupported_numbers_total": 0,
+  "first_token_s": {
+   "mean": 6.7,
+   "median": 7.01,
+   "max": 8.8
+  },
+  "format_fail": 0,
+  "blocked": 0,
+  "dropped_lines": 12,
+  "dropped_sentences": 1,
+  "stripped_citations": 0,
+  "moved_citations": 5,
+  "kept_openers": 0,
+  "read_error": 0,
+  "unknown": 0,
+  "total_s_mean": 6.7
+ },
+ "rows": [
+  {
+   "id": "m01",
+   "group": "law2",
+   "question": "항만하역 사업을 하려면 어디에 등록해야 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.72,
+   "top_docs": [
+    "LAW-019",
+    "LAW-019",
+    "LAW-003",
+    "YGPA-031",
+    "YGPA-023"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 7.28,
+   "total_s": 7.28,
+   "timings": {
+    "embed_s": 0.25,
+    "search_s": 1.85,
+    "rerank_s": 0.09,
+    "gate_s": 0.71,
+    "llm_s": 5.08,
+    "first_token_s": 7.28,
+    "total_s": 7.28
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "1. 등록 신청서에 사용하려는 장비 목록이 포함된 사업계획서 등을 첨부하여 관리청에 제출해야 합니다[1]\n2. 등록을 받은 날부터 6일 이내에 신고수리 여부를 통지받습니다[1]\n3. 등록 및 신고에 필요한 자본금, 시설, 장비 등에 관한 기준은 대통령령으로 정합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-019-d5958367e8418c2f29142580",
+     "LAW-019-a74774fb5f6720a78791a16d",
+     "LAW-003-9450855c9066f792953477cb",
+     "YGPA-031-5c5c87f5af6c9cc72f894d3f",
+     "YGPA-023-993b015ea93667ff11ac212d"
+    ],
+    "read_chars": 5714,
+    "quotes": {
+     "kept": 3,
+     "dropped_unverified": 2,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "LAW-019-a74774fb5f6720a78791a16d"
+   ]
+  },
+  {
+   "id": "m02",
+   "group": "law2",
+   "question": "하역 요금은 마음대로 정해도 되나요?",
+   "answer_type": "answer",
+   "top1_score": 0.607,
+   "top_docs": [
+    "LAW-019",
+    "LAW-021",
+    "LAW-021",
+    "YGPA-031",
+    "YGPA-031"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 6.31,
+   "total_s": 6.31,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.08,
+    "gate_s": 0.42,
+    "llm_s": 5.53,
+    "first_token_s": 6.31,
+    "total_s": 6.31
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항만하역사업자는 해양수산부령에 따라 운임과 요금을 정하고 관리청의 인가를 받아야 하며, 변경 시에도 동일합니다[1].  \n\n1. 운임 및 요금의 설정 또는 변경은 별지 제9호서식의 인가(변경인가) 신청서 또는 별지 제10호서식의 신고(변경신고)서를 제출해야 합니다[2].  \n2. 신청서에는 운임 및 요금의 산출기초, 화물별 세부내역, 수입·지출 예산서, 신·구 대조표(변경 시) 등을 첨부해야 합니다[2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-019-ce36b2e57726695db1e2ff0f",
+     "LAW-021-1b69d169bdb1ffad92ee0a3e",
+     "LAW-021-c0cbddf4abed8242762268ec",
+     "YGPA-031-3a99535452aaf258e1a1709a",
+     "YGPA-031-b02ab441dde0799ee72533b7"
+    ],
+    "read_chars": 3075,
+    "quotes": {
+     "kept": 3,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 3,
+     "verified": 3,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "LAW-019-ce36b2e57726695db1e2ff0f",
+    "LAW-021-1b69d169bdb1ffad92ee0a3e"
+   ]
+  },
+  {
+   "id": "m03",
+   "group": "law2",
+   "question": "항만하역사업자가 세워야 하는 안전관리계획이 있나요?",
+   "answer_type": "answer",
+   "top1_score": 0.751,
+   "top_docs": [
+    "LAW-016",
+    "LAW-017",
+    "YGPA-031",
+    "YGPA-031",
+    "YGPA-128"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 6.82,
+   "total_s": 6.82,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.07,
+    "gate_s": 0.48,
+    "llm_s": 6.04,
+    "first_token_s": 6.82,
+    "total_s": 6.82
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항만하역사업자는 항만안전특별법 제9조에 따라 자체안전관리계획을 수립하고 관리청의 승인을 받아야 합니다[1]. 이 계획은 항만 내 안전사고 예방을 위한 항만 내 출입통제, 시설 안전확보, 안전장비 지급 등의 내용을 포함해야 하며, 변경 시에도 승인을 받아야 합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-016-3f58b21f43bf8350ca19f1e3",
+     "LAW-017-cc2af014846bda1dc096ab7c",
+     "YGPA-031-fe78b85a69649589bf8b3d0e",
+     "YGPA-031-2dfb465478d6d3f8f34187a7",
+     "YGPA-128-14ff21e75ad70247dab30d7e"
+    ],
+    "read_chars": 3654,
+    "quotes": {
+     "kept": 1,
+     "dropped_unverified": 3,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 1,
+     "moved": 2,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "LAW-017-cc2af014846bda1dc096ab7c"
+   ]
+  },
+  {
+   "id": "m04",
+   "group": "law2",
+   "question": "항만 작업자 안전교육은 누가 해야 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.694,
+   "top_docs": [
+    "LAW-017",
+    "LAW-016",
+    "YGPA-128",
+    "YGPA-129",
+    "YGPA-130"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 6.12,
+   "total_s": 6.12,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.08,
+    "gate_s": 0.58,
+    "llm_s": 5.33,
+    "first_token_s": 6.12,
+    "total_s": 6.12
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": false,
+    "buttons": true
+   },
+   "answer": "1. 안전교육은 「항만운송사업법」 제27조의4에 따른 교육훈련기관(안전교육실시기관)이 실시합니다[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-017-8bc0c58a3e2ac8b13fea4ccb",
+     "LAW-016-38d7a1ef0b15783fd1ed3fda",
+     "YGPA-128-14ff21e75ad70247dab30d7e",
+     "YGPA-129-899388c78c87f54e18384629",
+     "YGPA-130-016fbc613037ef1e0e86a4ca"
+    ],
+    "read_chars": 4587,
+    "quotes": {
+     "kept": 1,
+     "dropped_unverified": 4,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "LAW-017-8bc0c58a3e2ac8b13fea4ccb"
+   ]
+  },
+  {
+   "id": "m05",
+   "group": "law2",
+   "question": "자유무역지역에는 어떤 업체가 입주할 수 있어요?",
+   "answer_type": "answer",
+   "top1_score": 0.712,
+   "top_docs": [
+    "LAW-015",
+    "LAW-013",
+    "MOF-3989",
+    "YGPA-B416-89D85064",
+    "LAW-015"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 8.8,
+   "total_s": 8.8,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.09,
+    "gate_s": 0.64,
+    "llm_s": 8.01,
+    "first_token_s": 8.8,
+    "total_s": 8.8
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "자유무역지역에 입주할 수 있는 자는 수출을 주목적으로 하는 제조업종, 외국인투자기업, 수출입 거래를 주목적으로 하는 도매업종, 물류 관련 사업을 영위하는 기업 등입니다[1].\n\n1. 수출을 주목적으로 하는 제조업종의 사업을 하려는 자[1]\n2. 수출입 거래를 주목적으로 하는 도매업종의 사업을 하려는 자[1]\n3. 물품의 하역, 운송, 보관, 전시, 포장, 보수, 가공, 조립, 선박의 수리·정비·조립 등 물류 관련 사업을 영위하는 기업[2]\n4. 입주기업체의 사업을 지원하는 업종으로서 대통령령으로 정하는 업종의 사업을 하려는 자[1]\n5. 대통령령으로 정하는 공공기관[1]\n6. 국가기관[1]\n7. 외국인투자기업으로서 외국인 투자비중 및 수출비중 등이 대통령령으로 정하는 기준을 충족하는 자[1]\n8. 「해외진출기업의 국내복귀 지원에 관한 법률」에 따른 국내복귀기업[1]\n9. 지식서비스산업에 해당하는 업종의 사업을 하려는 자[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-015-398ac082ce80f520fcef8d26",
+     "LAW-013-4ea30ccd94578119be5d9f55",
+     "MOF-3989-163d0a4ed7a91bd551ceaf5f",
+     "YGPA-B416-89D85064-8945acc435481068d82a5c6f",
+     "LAW-015-0dae28cd22a98f6696e7f68b"
+    ],
+    "read_chars": 5118,
+    "quotes": {
+     "kept": 10,
+     "dropped_unverified": 1,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 2,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "LAW-013-4ea30ccd94578119be5d9f55",
+    "MOF-3989-163d0a4ed7a91bd551ceaf5f"
+   ]
+  },
+  {
+   "id": "m06",
+   "group": "law2",
+   "question": "선박에 위험물을 실어도 되는 경우가 정해져 있나요?",
+   "answer_type": "answer",
+   "top1_score": 0.737,
+   "top_docs": [
+    "LAW-012",
+    "LAW-012",
+    "YGPA-031",
+    "YGPA-031",
+    "YGPA-B198-2449E51A"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 3.49,
+   "total_s": 3.49,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.07,
+    "gate_s": 0.28,
+    "llm_s": 2.72,
+    "first_token_s": 3.49,
+    "total_s": 3.49
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "선박에 위험물을 반입할 수 있는 경우는 법령에서 정한 특정 상황에 한정됩니다[1].\n\n1. 위험물을 운송하거나 저장하기 위해 선박에 반입하는 경우[1]\n2. 해양수산부장관이 정하는 위험물을 선장의 허가를 받아 반입하는 경우[1]\n3. 법령으로 정하는 다른 경우[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-012-a335da89a5b65bd14a5d2697",
+     "LAW-012-c7ec39288add273c2d31373e",
+     "YGPA-031-5805a67aa00d2e2aeefafe76",
+     "YGPA-031-0d8ad1ac858c8d43dcd98aad",
+     "YGPA-B198-2449E51A-2b9c621bd04eabb7dcf7a289"
+    ],
+    "read_chars": 1781,
+    "quotes": {
+     "kept": 4,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "LAW-012-a335da89a5b65bd14a5d2697"
+   ]
+  },
+  {
+   "id": "m07",
+   "group": "law2",
+   "question": "자유무역지역 입주계약은 누구랑 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.732,
+   "top_docs": [
+    "LAW-013",
+    "LAW-015",
+    "YGPA-039",
+    "YGPA-171",
+    "YGPA-036"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 7.59,
+   "total_s": 7.59,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.66,
+    "rerank_s": 0.08,
+    "gate_s": 0.62,
+    "llm_s": 6.8,
+    "first_token_s": 7.59,
+    "total_s": 7.59
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "자유무역지역에 입주하여 사업을 하려는 자는 관리권자와 입주계약을 체결해야 합니다[1]. 관리권자는 입주계약을 체결할 때 입주 목적 달성을 위한 조건을 붙일 수 있습니다[1].\n\n1. 자유무역지역 입주계약은 여수광양항만공사와 체결해야 합니다[2][3]  \n2. 입주계약을 체결하는 기한은 입주계약을 안내받은 날부터 90일 이내입니다[3]  \n3. 입주계약 체결 시 필요한 서류는 자유무역지역 입주계약 신청서, 사업계획서, 결격사유 조회서 등입니다[2]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-013-7c043377878f5ce1ea9fed2b",
+     "LAW-015-398ac082ce80f520fcef8d26",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "YGPA-171-76bdbe10c3eb1d0f51c25fd4",
+     "YGPA-036-e535ad1f24bf18b22d46497c"
+    ],
+    "read_chars": 4868,
+    "quotes": {
+     "kept": 4,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 3,
+     "verified": 3,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "LAW-013-7c043377878f5ce1ea9fed2b",
+    "YGPA-039-fb2e33f85e71d6078a1548ec",
+    "YGPA-036-e535ad1f24bf18b22d46497c"
+   ]
+  },
+  {
+   "id": "m08",
+   "group": "law2",
+   "question": "부두운영회사는 어떻게 선정해요?",
+   "answer_type": "answer",
+   "top1_score": 0.73,
+   "top_docs": [
+    "LAW-021",
+    "LAW-021",
+    "YGPA-B195-6A35A086",
+    "YGPA-B198-87749D4E",
+    "YGPA-F13AA90BFE3"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 7.19,
+   "total_s": 7.19,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.08,
+    "gate_s": 0.66,
+    "llm_s": 6.39,
+    "first_token_s": 7.19,
+    "total_s": 7.19
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "부두운영회사는 선정기준에 따라 평가 점수가 70점 이상인 업체를 선정합니다[1]. 1개사가 참여한 경우에도 70점 이상이면 선정됩니다[1]. \n\n1. 부두운영회사는 선정기준에 따라 평가 점수가 70점 이상이어야 합니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "LAW-021-6f86be443500c935b10d2cc1",
+     "LAW-021-aae89c1ea28f3dceef8c4604",
+     "YGPA-B195-6A35A086-c63f229515407f751112db32",
+     "YGPA-B198-87749D4E-577b82af8a1dba9a635cad2c",
+     "YGPA-F13AA90BFE3-02f49113f19ebb064398e794"
+    ],
+    "read_chars": 5263,
+    "quotes": {
+     "kept": 2,
+     "dropped_unverified": 2,
+     "dropped_uncited": 0,
+     "dropped_sentences": 1,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 1,
+     "moved": 3,
+     "format_fail": false,
+     "blocked": false
+    }
+   },
+   "source_chunks": [
+    "YGPA-B195-6A35A086-c63f229515407f751112db32"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,852 @@
+{
+ "dataset": "dev_questions_org_v1.jsonl",
+ "index_version": "bge-m3-dense-afcb8083efbe",
+ "run_at": "2026-11-29T13:35:11.147116+00:00",
+ "summary": {
+  "retrieval": "8/12",
+  "retrieval@1": "6/12",
+  "type": "10/12",
+  "buttons": "11/12",
+  "mention": "8/10",
+  "lead": "0/0",
+  "absent": "0/0",
+  "contact_btn": "4/5",
+  "contact": "2/2",
+  "type_by_group": {
+   "dept": "6/7",
+   "hinterland": "4/5"
+  },
+  "uncited_lines_total": 1,
+  "violations_total": 0,
+  "unsupported_numbers_total": 0,
+  "first_token_s": {
+   "mean": 6.09,
+   "median": 5.6,
+   "max": 9.51
+  },
+  "format_fail": 0,
+  "blocked": 2,
+  "dropped_lines": 11,
+  "dropped_sentences": 0,
+  "stripped_citations": 4,
+  "moved_citations": 0,
+  "kept_openers": 1,
+  "read_error": 0,
+  "unknown": 2,
+  "total_s_mean": 6.09
+ },
+ "rows": [
+  {
+   "id": "o01",
+   "group": "hinterland",
+   "question": "배후단지 입주 절차를 알려주세요.",
+   "answer_type": "answer",
+   "top1_score": 0.701,
+   "top_docs": [
+    "YGPA-036",
+    "YGPA-039",
+    "LAW-003",
+    "LAW-001",
+    "YGPA-B416-718507E1"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 9.29,
+   "total_s": 9.29,
+   "timings": {
+    "embed_s": 0.2,
+    "search_s": 1.82,
+    "rerank_s": 0.09,
+    "read_s": 0.47,
+    "gate_s": 0.59,
+    "llm_s": 6.7,
+    "first_token_s": 9.29,
+    "total_s": 9.29
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "contact_btn": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "광양항 배후단지 입주 절차는 다음과 같습니다[1].\n\n1. 입주기업 모집 — 기한: 공고기간; 담당: 항만공사[1]\n2. 우선협상대상자 선정 — 기한: 〃; 담당: 항만공사[1]\n3. 결격사유 조회 — 기한: 〃; 담당: 관련기관 등[1]\n4. 입주계약 신청 — 기한: 〃; 담당: 입주대상기업 → 항만공사[1]\n5. 입주계약 체결 — 기한: 입주계약 아내 받은 날부터 90일 이내; 담당: 입주대상기업 ↔ 항만공사[1]\n6. 임대차계약 체결 — 기한: 입주계약 체결일로부터 60일 이내; 담당: 입주대상기업 ↔ 항만공사[1]\n7. 건축허가 및 신고 — 기한: 임대차계약서 명시; 담당: 입주기업 → 여수청[1]\n8. 건축착공 — 기한: 사업계획서 명시; 담당: 입주기업[1]\n9. 영업개시 — 기한: -; 담당: 입주기업 → 항만공사[1]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-036-e535ad1f24bf18b22d46497c",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "LAW-003-2e6551d1bfa3449fd0a7fd83",
+     "LAW-001-600282c7b9807b2818526ee9",
+     "YGPA-B416-718507E1-6bb4efd5da45df6ae819f96a"
+    ],
+    "read_chars": 4392,
+    "quotes": {
+     "kept": 10,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 2,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o02",
+   "group": "hinterland",
+   "question": "광양항 배후단지 임대료는 얼마예요?",
+   "answer_type": "unknown",
+   "top1_score": 0.79,
+   "top_docs": [
+    "YGPA-034",
+    "YGPA-B416-AF17C17C",
+    "YGPA-176",
+    "YGPA-169",
+    "YGPA-B416-718507E1"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수광양항만공사 대표전화 061-797-4400"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 8.9,
+   "total_s": 8.9,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.57,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.78,
+    "llm_s": 8.19,
+    "first_token_s": 8.9,
+    "total_s": 8.9
+   },
+   "checks": {
+    "type": false,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": false,
+    "contact": true,
+    "buttons": true
+   },
+   "answer": "확인한 공식 자료만으로는 답을 확정하기 어렵습니다. 질문을 조금 더 구체적으로 써 주시거나, 아래 대표전화로 문의해 주세요.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-034-c867f962685775a1e9e6cbbd",
+     "YGPA-B416-AF17C17C-3b5d6cc53ca440f5a5480129",
+     "YGPA-176-df2674b6d1174ef16662f204",
+     "YGPA-169-28c97070a8ae1218cd9d8d0b",
+     "YGPA-B416-718507E1-8980d3f5718b21292462eac1"
+    ],
+    "read_chars": 5572,
+    "quotes": {
+     "kept": 0,
+     "dropped_unverified": 5,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 0,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": true
+    }
+   }
+  },
+  {
+   "id": "o03",
+   "group": "hinterland",
+   "question": "배후단지 입주계약 신청할 때 내야 하는 서류가 뭐예요?",
+   "answer_type": "answer",
+   "top1_score": 0.709,
+   "top_docs": [
+    "LAW-003",
+    "LAW-003",
+    "YGPA-039",
+    "LAW-001",
+    "YGPA-036"
+   ],
+   "downloads": [
+    "LAW-003"
+   ],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 6.18,
+   "total_s": 6.18,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.07,
+    "read_s": 0.42,
+    "gate_s": 0.59,
+    "llm_s": 4.98,
+    "first_token_s": 6.18,
+    "total_s": 6.18
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "mention": true,
+    "buttons": false
+   },
+   "answer": "배후단지 입주계약 신청 시 제출해야 하는 서류는 다음과 같습니다.\n\n1. 입주계약 또는 변경계약 신청서 [1][2]  \n2. 사업계획서 [1][2]  \n3. 「항만법」 제69조제1항 각 호의 어느 하나에 해당함을 증명하는 서류 [1][2]  \n4. 해당 사업에 관한 인가·허가·면허·등록 등을 받았음을 증명하는 서류 [1][2]  \n5. 개인정보 수집 및 활용 동의서 [1][2]  \n6. 관련 법령에 따른 입주자격의 확인 등에 필요한 서류 [1][2]",
+   "trace": {
+    "read_added": 1,
+    "read_chunks": [
+     "LAW-003-5f0ca7e28d70db397f8200d2",
+     "LAW-003-40d48a97982dbcac1640193e",
+     "LAW-003-2e6551d1bfa3449fd0a7fd83",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "LAW-001-600282c7b9807b2818526ee9",
+     "YGPA-036-e535ad1f24bf18b22d46497c"
+    ],
+    "read_chars": 4452,
+    "quotes": {
+     "kept": 7,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 1,
+     "total": 2,
+     "verified": 2,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o04",
+   "group": "hinterland",
+   "question": "배후단지 입주기업은 어떤 기준으로 선정해요?",
+   "answer_type": "answer",
+   "top1_score": 0.673,
+   "top_docs": [
+    "YGPA-037",
+    "YGPA-B195-BD2FB006",
+    "YGPA-039",
+    "LAW-001",
+    "YGPA-B416-AF17C17C"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 9.51,
+   "total_s": 9.51,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.65,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.83,
+    "llm_s": 8.72,
+    "first_token_s": 9.51,
+    "total_s": 9.51
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "광양항 배후단지 입주기업은 해양수산부 고시 제2026-24호에 따라 평가하며, 총 100점 만점으로 평가하고 가점을 더하여 순위별로 선정합니다[1].\n\n1. 사업능력(10점): 사업 신청인 구성의 적정성과 기업 재무의 적정성을 평가합니다[1].\n2. 사업 및 운영계획(60점): 사업비전, 전문성, 조직 및 관리 운영계획, 고용창출 및 안전관리계획, 부가가치 창출계획, 추정재무제표 등을 평가합니다[1].\n3. 화물유치(창출)계획(35점): 화물규모, Biz-Model의 타당성, 외국화물 비중 등을 평가합니다[1].\n4. 투자 및 자금 조달 계획(25점): 시설 규모 및 투자금액의 적정성, 투자자금 조달 계획 등을 평가합니다[1].\n5. 건설계획(5점): 토지이용 및 시설건축계획, 건설공정 적정성 등을 평가합니다[1].\n6. 가점(최대 5점): 외국인 투자기업, 수출 제조기업, 우수물류기업 인증, 해외진출 기업 국내복귀 등에 따라 가점이 부여됩니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-037-e89e973432c23c5ebc74d8ce",
+     "YGPA-B195-BD2FB006-ddcd128bf9648156157c7755",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "LAW-001-38102e7f7888ca09fdc9d9cd",
+     "YGPA-B416-AF17C17C-f7bdad4ca07207a1b13db556"
+    ],
+    "read_chars": 7000,
+    "quotes": {
+     "kept": 7,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o05",
+   "group": "hinterland",
+   "question": "배후단지 입주하면 세금 감면 혜택이 있나요?",
+   "answer_type": "answer",
+   "top1_score": 0.693,
+   "top_docs": [
+    "YGPA-038",
+    "YGPA-039",
+    "YGPA-B416-AF17C17C",
+    "YGPA-184",
+    "LAW-014"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 6.91,
+   "total_s": 6.91,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.68,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.73,
+    "llm_s": 6.08,
+    "first_token_s": 6.91,
+    "total_s": 6.91
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "buttons": true
+   },
+   "answer": "광양항 배후단지에 입주하면 세금 감면 혜택이 있습니다[1][2].\n\n1. 취득세, 등록세, 재산세, 지방세 등이 감면됩니다[1][2].\n2. 외국인 투자기업은 법인세 및 소득세 감면 혜택이 있습니다[1].\n3. 세제감면은 「전남광주통합특별시 도세 감면조례」 및 「광양시 시세 감면조례」에 따라 적용됩니다[1].\n4. 담당 부서는 물류단지부이며, 전화 061-797-4456으로 문의할 수 있습니다[1][2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-038-1771d02e1fe3ddc374d715e9",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "YGPA-B416-AF17C17C-41e98e094795e763e7033b1d",
+     "YGPA-184-93a8b312f2323da95f870acc",
+     "LAW-014-218a88a427713dad288ad0af"
+    ],
+    "read_chars": 5654,
+    "quotes": {
+     "kept": 5,
+     "dropped_unverified": 1,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 4,
+     "kept_openers": 0,
+     "total": 3,
+     "verified": 2,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o06",
+   "group": "dept",
+   "question": "담당부서를 찾고 싶어요.",
+   "answer_type": "clarify",
+   "top1_score": 0.613,
+   "top_docs": [
+    "YGPA-154",
+    "YGPA-155",
+    "YGPA-108",
+    "YGPA-112",
+    "YGPA-125"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [
+    "경영지원부",
+    "AI디지털부",
+    "재난안전실"
+   ],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 4.12,
+   "total_s": 4.12,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.57,
+    "rerank_s": 0.09,
+    "read_s": 0.27,
+    "gate_s": 0.38,
+    "llm_s": 3.13,
+    "first_token_s": 4.12,
+    "total_s": 4.12
+   },
+   "checks": {
+    "type": true,
+    "retrieval": false,
+    "retrieval@1": false,
+    "buttons": true
+   },
+   "answer": "어느 부서를 찾고 싶으신가요?",
+   "trace": {
+    "read_added": 1,
+    "read_chunks": [
+     "YGPA-154-cba1a61a05ae9d7c3db8685d",
+     "YGPA-155-62eaaab2740478ae95dee051",
+     "YGPA-108-d5d3c65e1bcb90d29ef0c200",
+     "YGPA-108-3fab846f3333777296d61248",
+     "YGPA-112-3dbf0bb027d87d0fab9356d2",
+     "YGPA-125-0277057dee1641a58d4e07fe"
+    ],
+    "read_chars": 2911
+   }
+  },
+  {
+   "id": "o07",
+   "group": "dept",
+   "question": "항만 보안 담당 부서가 어디예요?",
+   "answer_type": "answer",
+   "top1_score": 0.614,
+   "top_docs": [
+    "LAW-022",
+    "LAW-023",
+    "MOF-3923",
+    "ORG-001",
+    "YGPA-243"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "재난안전실 061-797-4480"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 3.78,
+   "total_s": 3.78,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.69,
+    "rerank_s": 0.09,
+    "read_s": 0.33,
+    "gate_s": 0.59,
+    "llm_s": 2.62,
+    "first_token_s": 3.78,
+    "total_s": 3.78
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": false,
+    "contact_btn": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "항만 보안은 여수광양항만공사 재난안전실 항만보안팀이 담당합니다[1].",
+   "trace": {
+    "read_added": 1,
+    "read_chunks": [
+     "LAW-022-b810838c45ca2d8ab198523d",
+     "LAW-022-45a588ba440e9c6feb4b1f69",
+     "LAW-023-d46ca1e7f8b16735ae14da81",
+     "MOF-3923-aab1be3c9c749640d1ab8f13",
+     "ORG-001-0ef4a1423ae8ebc7ae7c49ae",
+     "YGPA-243-98ebf2eae63da427226cbda3"
+    ],
+    "read_chars": 4371,
+    "quotes": {
+     "kept": 1,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o08",
+   "group": "dept",
+   "question": "배후단지 임대 문의는 어느 부서에 해야 해요?",
+   "answer_type": "answer",
+   "top1_score": 0.612,
+   "top_docs": [
+    "YGPA-034",
+    "YGPA-036",
+    "YGPA-039",
+    "LAW-014",
+    "YGPA-005"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "물류단지부 (배후단지 담당) 061-797-4456"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 3.35,
+   "total_s": 3.35,
+   "timings": {
+    "embed_s": 0.06,
+    "search_s": 0.66,
+    "rerank_s": 0.08,
+    "read_s": 0.0,
+    "gate_s": 0.62,
+    "llm_s": 2.54,
+    "first_token_s": 3.35,
+    "total_s": 3.35
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "contact_btn": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "배후단지 임대 문의는 물류단지부에 하시면 됩니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-034-c867f962685775a1e9e6cbbd",
+     "YGPA-036-e535ad1f24bf18b22d46497c",
+     "YGPA-039-fb2e33f85e71d6078a1548ec",
+     "LAW-014-218a88a427713dad288ad0af",
+     "YGPA-005-31d5cdc8a7624109688d4980"
+    ],
+    "read_chars": 5859,
+    "quotes": {
+     "kept": 1,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o09",
+   "group": "dept",
+   "question": "항만안내선은 어느 부서에서 담당해요?",
+   "answer_type": "answer",
+   "top1_score": 0.632,
+   "top_docs": [
+    "YGPA-008",
+    "YGPA-112",
+    "LAW-020",
+    "YGPA-243",
+    "YGPA-244"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "항만안내선 담당 061-797-4344"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 4.44,
+   "total_s": 4.44,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.64,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.72,
+    "llm_s": 3.65,
+    "first_token_s": 4.44,
+    "total_s": 4.44
+   },
+   "checks": {
+    "type": true,
+    "retrieval": true,
+    "retrieval@1": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "※ 정부의 자원안보 위기 주의단계 경보 발령에 따라, 경보 해제 시까지 항만안내선 예약이 제한됨을 안내드립니다[1].\n\n항만안내선은 항만안내선 담당자에게 문의하시면 됩니다[1].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-008-9fa1e9c4925f8b60bacdd37b",
+     "YGPA-112-3dbf0bb027d87d0fab9356d2",
+     "LAW-020-0b05f46534395091f8b55664",
+     "YGPA-243-98ebf2eae63da427226cbda3",
+     "YGPA-244-fcce3e078216cc18f58cd3ff"
+    ],
+    "read_chars": 5464,
+    "quotes": {
+     "kept": 2,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 1,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o10",
+   "group": "dept",
+   "question": "크루즈 관련 문의는 어느 부서로 하면 돼요?",
+   "answer_type": "answer",
+   "top1_score": 0.621,
+   "top_docs": [
+    "YGPA-B416-7ADEF4D7",
+    "YGPA-B416-7ADEF4D7",
+    "YGPA-B213-3C67CED5",
+    "MOF-3910",
+    "YGPA-108"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 0,
+   "unsupported_numbers": [],
+   "first_token_s": 4.67,
+   "total_s": 4.67,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.58,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.62,
+    "llm_s": 3.95,
+    "first_token_s": 4.67,
+    "total_s": 4.67
+   },
+   "checks": {
+    "type": true,
+    "retrieval": false,
+    "retrieval@1": false,
+    "contact_btn": false,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "크루즈 관련 문의는 해양복합사업부 크루즈 담당자에게 하시면 됩니다[1][2].\n\n1. 해양복합사업부 크루즈 담당자에게 문의합니다[1][2]\n2. 2026년 9월 이후에는 해양복합전략실 크루즈 담당자에게 문의합니다[1]\n3. 문의 전화번호는 061-797-4542입니다[2]",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-B416-7ADEF4D7-01fa3aa0e163f6c3d747932a",
+     "YGPA-B416-7ADEF4D7-e6470451cce2eabf73a87c3f",
+     "YGPA-B213-3C67CED5-aafbd434e74d0840177cbd0f",
+     "MOF-3910-26d46e6534217c4c3c8fe743",
+     "YGPA-108-9c25091571b61d4ee07dc114"
+    ],
+    "read_chars": 4732,
+    "quotes": {
+     "kept": 4,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 2,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o11",
+   "group": "dept",
+   "question": "채용이나 인사 담당 부서는 어디예요?",
+   "answer_type": "answer",
+   "top1_score": 0.573,
+   "top_docs": [
+    "YGPA-111",
+    "YGPA-112",
+    "YGPA-142",
+    "YGPA-B191-B09E6654",
+    "YGPA-110"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "경영지원부 061-797-4353",
+    "경영지원부 061-797-4356"
+   ],
+   "options": [],
+   "uncited_lines": 0,
+   "violations": [],
+   "contacts_from_evidence": 2,
+   "unsupported_numbers": [],
+   "first_token_s": 5.02,
+   "total_s": 5.02,
+   "timings": {
+    "embed_s": 0.04,
+    "search_s": 0.64,
+    "rerank_s": 0.1,
+    "read_s": 0.28,
+    "gate_s": 0.52,
+    "llm_s": 3.96,
+    "first_token_s": 5.02,
+    "total_s": 5.02
+   },
+   "checks": {
+    "type": true,
+    "retrieval": false,
+    "retrieval@1": false,
+    "contact_btn": true,
+    "mention": true,
+    "buttons": true
+   },
+   "answer": "YGPA의 인사 담당 부서는 경영지원부입니다[1].  \n\n1. 채용 관련 문의는 경영지원부 (전화 061-797-4353)로 하시면 됩니다[1].  \n2. 인재상 및 인재육성 비전 관련 문의는 경영지원부 (전화 061-797-4356)로 하시면 됩니다[2].",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-111-4e3627487a97564319201179",
+     "YGPA-112-3dbf0bb027d87d0fab9356d2",
+     "YGPA-142-22b77018ed91de8c50c699b1",
+     "YGPA-B191-B09E6654-fe31ced6087c3db678f30d74",
+     "YGPA-110-77f1e4aa55e9774323b93bd0"
+    ],
+    "read_chars": 3786,
+    "quotes": {
+     "kept": 3,
+     "dropped_unverified": 0,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 2,
+     "verified": 2,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": false
+    }
+   }
+  },
+  {
+   "id": "o12",
+   "group": "dept",
+   "question": "항만 장비 유지보수는 어느 부서 담당이에요?",
+   "answer_type": "unknown",
+   "top1_score": 0.588,
+   "top_docs": [
+    "YGPA-031",
+    "YGPA-F0D09A996A5",
+    "LAW-001",
+    "LAW-022",
+    "YGPA-242"
+   ],
+   "downloads": [],
+   "port_mis": false,
+   "contacts": [
+    "여수광양항만공사 대표전화 061-797-4400"
+   ],
+   "options": [],
+   "uncited_lines": 1,
+   "violations": [],
+   "contacts_from_evidence": 1,
+   "unsupported_numbers": [],
+   "first_token_s": 6.86,
+   "total_s": 6.86,
+   "timings": {
+    "embed_s": 0.05,
+    "search_s": 0.66,
+    "rerank_s": 0.09,
+    "read_s": 0.0,
+    "gate_s": 0.69,
+    "llm_s": 6.05,
+    "first_token_s": 6.86,
+    "total_s": 6.86
+   },
+   "checks": {
+    "type": false,
+    "retrieval": false,
+    "retrieval@1": false,
+    "mention": false,
+    "contact": true,
+    "buttons": true
+   },
+   "answer": "확인한 공식 자료만으로는 답을 확정하기 어렵습니다. 질문을 조금 더 구체적으로 써 주시거나, 아래 대표전화로 문의해 주세요.",
+   "trace": {
+    "read_added": 0,
+    "read_chunks": [
+     "YGPA-031-16a99d22b04c7a503a96db1f",
+     "YGPA-F0D09A996A5-a5187f8c36f57cce807944e2",
+     "LAW-001-72695ead3bb63e70faa4a975",
+     "LAW-022-8da536aa842b49aef63bedc1",
+     "YGPA-242-fabd9c8cf35ed0e847366a7b"
+    ],
+    "read_chars": 5043,
+    "quotes": {
+     "kept": 0,
+     "dropped_unverified": 5,
+     "dropped_uncited": 0,
+     "dropped_sentences": 0,
+     "stripped_citations": 0,
+     "kept_openers": 0,
+     "total": 1,
+     "verified": 0,
+     "moved": 0,
+     "format_fail": false,
+     "blocked": true
+    }
+   }
+  }
+ ]
+}

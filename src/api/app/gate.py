@@ -12,7 +12,8 @@
 판정 요청을 생성 요청과 앞부분이 같게 만들어 vLLM 계산 재사용 — 답변 지시문이 앞에 있으면 판정이 '있음'으로 기울어 u04·h22를 놓침.
 판정이 실패하거나 TIMEOUT을 넘기면 판정 없이 답한다 (판정 때문에 답이 막히지 않게).
 
-환경변수: RAG_GATE(on/off, 기본 off), RAG_GATE_MODEL(기본 gate-llm), RAG_GATE_CHARS(실험용: 청크당 글자 수, 기본 답변과 같음)
+환경변수: RAG_GATE(on/off, 기본 off), RAG_GATE_MODEL(기본 gate-llm), RAG_GATE_CHARS(실험용: 청크당 글자 수, 기본 답변과 같음),
+RAG_GATE_RULE(실험용: strict면 대상·항목까지 보는 지시문, 기본 off)
 """
 import asyncio
 import logging
@@ -33,7 +34,22 @@ SYSTEM = """당신은 검색된 [근거]가 사용자 [질문]의 주제를 다�
 - 없음: 근거가 질문의 대상을 다루지 않고 비슷한 낱말만 겹친다. 예: 다른 항만(부산항 등)에 관한 질문, 근거에 없는 제도·요금·수치·날씨를 묻는 질문.
 반드시 "있음" 또는 "없음" 한 단어로만 답하세요."""
 
+# 실험 (RAG_GATE_RULE=strict, 기본 off): 주제가 아니라 "질문이 묻는 대상의 그 항목"을 근거가 다루는지 본다.
+# 배후단지 평가 개발 반에서 거부해야 하는데 답한 답이 모두 주제는 같고 대상·항목이 다른 경우였다
+# (단지 전체 대신 개별 기업 수치, 반환 대신 납부 조건, 다른 부지). evaluation_metrics.md 6절, improve/PLAN.md
+STRICT = """당신은 검색된 [근거]가 사용자 [질문]이 묻는 것을 직접 다루는지 판정합니다. 질문에 답하지 말고 판정만 하세요.
+질문이 묻는 것을 대상(어느 단지·부지·시설·기업·제도)과 항목(면적·금액·기한·절차·기관·자격·개수 등)으로 나눠 보세요.
+- 있음: 근거 중 하나라도 그 대상의 그 항목을 다룬다. 일부만 있어도, 질문이 모호해서 되물어야 해도, 답이 "안 된다"여도, 계산에 쓸 값이 근거에 있어도 있음.
+- 없음: 근거가 질문과 다른 대상만 다룬다(다른 단지·부지·항만, 단지 전체가 아닌 개별 기업 등). 또는 같은 대상이라도 질문이 묻는 항목이 근거에 없다(예: 전체 수치를 묻는데 개별 수치만 있음, 반환을 묻는데 납부만 있음).
+반드시 "있음" 또는 "없음" 한 단어로만 답하세요."""
+VARIANTS = {"strict": STRICT}
+
 logger = logging.getLogger(__name__)
+
+
+def system() -> str:
+    """판정 지시문. RAG_GATE_RULE이 VARIANTS에 없는 값(기본 off)이면 지금 지시문"""
+    return VARIANTS.get(os.getenv("RAG_GATE_RULE", "off").lower(), SYSTEM)
 
 
 class Blocked(Exception):
@@ -46,7 +62,7 @@ def enabled() -> bool:
 
 def build(messages, hits: list[dict], follow_up: bool = False) -> list[dict]:
     asked = effective_question(messages, follow_up)
-    return [{"role": "system", "content": SYSTEM},
+    return [{"role": "system", "content": system()},
             {"role": "user", "content": f"[근거]\n{evidence(hits, CHARS)}\n\n[질문]\n{asked}\n\n판정(있음/없음):"}]
 
 
